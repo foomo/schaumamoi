@@ -40,7 +40,7 @@ category. A category's weights name exactly its own part of the vector space, th
 dimensions its products carry: anything they don't name counts for nothing, and a
 weight no product could use would only skew the scaling, so tests keep both sides
 exact. They're scaled to average 1, so they set emphasis rather than scale, and a
-listing that mixes categories still ranks on one scale.
+category listing that mixes categories still ranks on one scale.
 
 | Category | Leads with |
 |---|---|

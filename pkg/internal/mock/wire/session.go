@@ -10,7 +10,7 @@ import (
 // Session is one visit as a client sends it: one request per event, in order, each with
 // its own timestamp and all with the visit's session id. A real GA4 client does not hold
 // a visit back and ship it in one envelope; it sends each interaction as it happens — the
-// listing when the page loads, the click when the shopper clicks.
+// category listing when the page loads, the click when the shopper clicks.
 type Session []mpv2.Payload[any]
 
 // Events are the visit's events in the order they were sent.

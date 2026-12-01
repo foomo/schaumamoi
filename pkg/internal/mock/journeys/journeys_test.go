@@ -66,10 +66,11 @@ func TestJourneyIsMixed(t *testing.T) {
 	}, names)
 }
 
-// TestEveryListIsInteractedWith pins that no listing is passed by: in every journey,
-// converting or not, each view_item_list is followed by a select_item from that same
-// list — the same list id, and an item the listing actually showed. The one exception is
-// the last: a visit ends on the listing of all products, with nothing opened from it.
+// TestEveryListIsInteractedWith pins that no category listing is passed by: in every
+// journey, converting or not, each view_item_list is followed by a select_item from that
+// same list — the same list id, and an item the category listing actually showed. The
+// one exception is the last: a visit ends on the All Products category, with nothing
+// opened from it.
 func TestEveryListIsInteractedWith(t *testing.T) {
 	t.Parallel()
 
@@ -218,7 +219,8 @@ func TestHistoryOrdersVisits(t *testing.T) {
 	}
 }
 
-// listings returns the params of every view_item_list in events, in order.
+// listings returns the params of every category listing (view_item_list) in events, in
+// order.
 func listings(t *testing.T, events []sesamy.Event[any]) []shop.ItemListParams {
 	t.Helper()
 
@@ -237,8 +239,9 @@ func listings(t *testing.T, events []sesamy.Event[any]) []shop.ItemListParams {
 	return out
 }
 
-// TestEveryListIsPersonalized pins that the shop never renders an unranked listing: in
-// every fixture, journey and history, each view_item_list is sorted by affinity.
+// TestEveryListIsPersonalized pins that the shop never renders an unranked category
+// listing: in every fixture, journey and history, each view_item_list is sorted by
+// affinity.
 func TestEveryListIsPersonalized(t *testing.T) {
 	t.Parallel()
 
@@ -271,8 +274,8 @@ func TestEveryListIsPersonalized(t *testing.T) {
 }
 
 // TestJourneyStartsNeutral is a first visit: the shop knows nothing, so the landing page
-// is ranked by a neutral profile — catalog order — and every listing after it by one more
-// pick than the last.
+// is ranked by a neutral profile — catalog order — and every category after it by one
+// more pick than the last.
 func TestJourneyStartsNeutral(t *testing.T) {
 	t.Parallel()
 
@@ -283,11 +286,11 @@ func TestJourneyStartsNeutral(t *testing.T) {
 		assert.Equal(t, itemIDs(catalog.Fashion()), itemIDs(lists[0].Items), "%s lands on the catalog order", p.Name)
 
 		for i, list := range lists[:4] {
-			assert.Equal(t, i, list.TasteSignals, "%s, listing %d (%s)", p.Name, i+1, list.ItemListID)
+			assert.Equal(t, i, list.TasteSignals, "%s, category listing %d (%s)", p.Name, i+1, list.ItemListID)
 		}
 
 		// four picks, the view and the cart
-		assert.Equal(t, 6, lists[4].TasteSignals, "%s, closing listing", p.Name)
+		assert.Equal(t, 6, lists[4].TasteSignals, "%s, closing category listing", p.Name)
 	}
 }
 
@@ -324,7 +327,7 @@ func TestHistoryLearns(t *testing.T) {
 }
 
 // replayListings feeds events in order into a shopper's affinity still, as the shop
-// does, and calls check with every listing and the vector it should have been ranked by:
+// does, and calls check with every category and the vector it should have been ranked by:
 // what the still distilled just before it. Hand it the same still for every visit of a
 // history and the vector carries over, as it does in the shop.
 func replayListings(t *testing.T, c *affinity.Still, events []sesamy.Event[any], check func(shop.ItemListParams, shop.Profile)) {
@@ -341,9 +344,10 @@ func replayListings(t *testing.T, c *affinity.Still, events []sesamy.Event[any],
 	}
 }
 
-// assertSortedBy checks a listing against the profile replayed for it, without going
-// through Filter.Apply: the signal count must match, the scores must never rise down the
-// list, and the order must be the listing's products sorted by score, ties by item id.
+// assertSortedBy checks a category listing against the profile replayed for it, without
+// going through Filter.Apply: the signal count must match, the scores must never rise
+// down the list, and the order must be the category listing's products sorted by score,
+// ties by item id.
 func assertSortedBy(t *testing.T, list shop.ItemListParams, prof shop.Profile, label string) {
 	t.Helper()
 
@@ -371,11 +375,11 @@ func assertSortedBy(t *testing.T, list shop.ItemListParams, prof shop.Profile, l
 	assert.Equal(t, itemIDs(want), itemIDs(list.Items), "%s: order", label)
 }
 
-// TestListingsAreSortedByWhatWasLearned verifies the sorting of every listing — the
-// closing look at the department above all — against a profile rebuilt from the
+// TestCategoryListingsAreSortedByWhatWasLearned verifies the sorting of every category
+// — the closing look at the department above all — against a profile rebuilt from the
 // journey's own events, for single journeys and for whole histories, where the profile
 // carries from visit to visit.
-func TestListingsAreSortedByWhatWasLearned(t *testing.T) {
+func TestCategoryListingsAreSortedByWhatWasLearned(t *testing.T) {
 	t.Parallel()
 
 	for _, p := range persona.All() {
@@ -386,7 +390,7 @@ func TestListingsAreSortedByWhatWasLearned(t *testing.T) {
 				n := 0
 				replayListings(t, affinity.New(nil), journey.Events(), func(list shop.ItemListParams, prof shop.Profile) {
 					n++
-					assertSortedBy(t, list, prof, fmt.Sprintf("%s listing %d (%s)", name, n, list.ItemListID))
+					assertSortedBy(t, list, prof, fmt.Sprintf("%s category listing %d (%s)", name, n, list.ItemListID))
 				})
 			}
 
@@ -395,7 +399,7 @@ func TestListingsAreSortedByWhatWasLearned(t *testing.T) {
 				n := 0
 				replayListings(t, c, session.Events(), func(list shop.ItemListParams, prof shop.Profile) {
 					n++
-					assertSortedBy(t, list, prof, fmt.Sprintf("visit %d listing %d (%s)", i+1, n, list.ItemListID))
+					assertSortedBy(t, list, prof, fmt.Sprintf("visit %d category listing %d (%s)", i+1, n, list.ItemListID))
 				})
 			}
 		})
@@ -448,13 +452,14 @@ func chosenCategories(t *testing.T, events []sesamy.Event[any]) []string {
 }
 
 // TestJourneyEndsOnAllProducts reads the shop's final ranking of a visit: every visit
-// ends on the top-level listing of all products, ranked by everything learned — its
-// order is checked against a replayed profile by TestListingsAreSortedByWhatWasLearned.
-// Read per category, it has to be right where the shopper chose: in every category it
-// selected, viewed or bought from, that category's first product in the final ranking is
-// one the persona likes. Not necessarily its favourite — the shop learns from what the
-// shopper opened, and the shopper does not always open its favourite. The visit ends
-// there: the listing is the last event.
+// ends on All Products, the root of the category tree, ranked by everything learned —
+// its order is checked against a replayed profile by
+// TestCategoryListingsAreSortedByWhatWasLearned. Read per category, it has to be right
+// where the shopper chose: in every category it selected, viewed or bought from, that
+// category's first product in the final ranking is one the persona likes. Not necessarily
+// its favourite — the shop learns from what the shopper opened, and the shopper does
+// not always open its favourite. The visit ends there: the category listing is the last
+// event.
 func TestJourneyEndsOnAllProducts(t *testing.T) {
 	t.Parallel()
 
@@ -475,7 +480,7 @@ func TestJourneyEndsOnAllProducts(t *testing.T) {
 				final := lists[len(lists)-1]
 
 				require.Equal(t, shop.AllProductsListID, final.ItemListID, name)
-				assert.Equal(t, sesamy.EventNameViewItemList, events[len(events)-1].Name, "%s ends on a listing", name)
+				assert.Equal(t, sesamy.EventNameViewItemList, events[len(events)-1].Name, "%s ends on a category listing", name)
 				assert.Equal(t, shop.AllProductsListName, final.ItemListName, name)
 				require.Len(t, final.Items, len(catalog.All()), name)
 
@@ -502,10 +507,10 @@ func inCategory(items []catalog.Item, category string) []catalog.Item {
 }
 
 // TestVisitsAreSentRequestByRequest pins how a visit reaches the wire: as a client sends
-// it, one request per event, not one envelope for the whole visit. The requests of a visit
-// share its session id and client, follow each other in time at the pace a shopper takes
-// — seconds to scan a listing, longer to look at a product — and each reports as its
-// engagement time the time since the request before.
+// it, one request per event, not one envelope for the whole visit. The requests of a
+// visit share its session id and client, follow each other in time at the pace a shopper
+// takes — seconds to scan a category listing, longer to look at a product — and each
+// reports as its engagement time the time since the request before.
 func TestVisitsAreSentRequestByRequest(t *testing.T) {
 	t.Parallel()
 

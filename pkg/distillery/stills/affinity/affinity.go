@@ -3,9 +3,9 @@
 // views and buys.
 //
 // It is a distillery.Still with a fixed setup: a cut that keeps only choices, a chain of
-// infusers that folds each choice into its contribution to taste, and recipes that
-// read the vector back — flat, decayed by time, or faded per event with a reset on a
-// change of intent (Fade). The shop ranks its listings with the vector this still distills;
+// infusers that folds each choice into its contribution to taste, and recipes that read
+// the vector back — flat, decayed by time, or faded per event with a reset on a change
+// of intent (Fade). The shop ranks its categories with the vector this still distills;
 // there is no second learner.
 package affinity
 
@@ -63,7 +63,7 @@ var Weights = map[sesamy.EventName]personalization.Value{
 
 // Choices is the still's own cut: it keeps what the shopper did — selected, viewed,
 // put in the cart — and nothing else. It cuts positively, keeping the events it learns
-// from: listings are where products are offered, what the shop chose to show says
+// from: category listings are where products are offered, what the shop chose to show says
 // nothing about the shopper, and a new kind of event stays out until there is a use for
 // it.
 func Choices(_ Envelope, e sesamy.Event[any]) bool {

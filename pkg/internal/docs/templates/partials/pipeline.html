@@ -15,7 +15,7 @@ below are read off the chain the tests use, in order.</p>
     <h4>2 · Cut</h4>
     <p><code>Config.Cut</code> keeps or cuts each event. It sees the envelope, so it can cut by where an event came from as
     well as by what it is.</p>
-    <p class="meta">affinity still: keeps selections, views and carts — nothing else, no listings · consent still: those, and only from batches with personalization consent</p>
+    <p class="meta">affinity still: keeps selections, views and carts — nothing else, no category listings · consent still: those, and only from batches with personalization consent</p>
   </div>
   <div class="arrow">→</div>
   <div class="stage wide">
@@ -47,7 +47,7 @@ below are read off the chain the tests use, in order.</p>
 <h3 style="margin-top:20px">One visit, request by request</h3>
 <p class="note">{{.Batch}}, run through the chain above one infuser at a time. Each column is what that infuser made
 of the event: the envelope stamped on, the taste its items carry — one vector, dresses, trousers and lamps alike — and
-finally the weight it is scaled by: a selection in full, the cart three times over. Listings never get that far: the
+finally the weight it is scaled by: a selection in full, the cart three times over. Category listings never get that far: the
 affinity still keeps only the choices it learns from, and cuts everything else at the door.</p>
 <p class="meta">first request: At {{date .Envelope.Stamped.At}} · Session <code>{{.Envelope.SessionID}}</code> · personalization consent {{if .Envelope.Personalization}}granted{{else}}not granted{{end}}</p>
 <div class="scroll">

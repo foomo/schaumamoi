@@ -72,10 +72,11 @@ func kateJourney() []testEvent {
 }
 
 // nearestIn is the product of one category that ranks first for a taste: how that
-// category's listing would open for it. It ranks with the shop's own scorer, catalog.Score —
-// the taste weighed by the category's weights — through Persona.TopMatch. With listings
-// cut and choices weighed as the shop weighs them, a flat affinity is the shop's
-// profile, so this is exactly the listing the shop would show. Cosine stays for comparing a taste with a persona, where the
+// category's listing would open for it. It ranks with the shop's own scorer,
+// catalog.Score — the taste weighed by the category's weights — through
+// Persona.TopMatch. With category listings cut and choices weighed as the shop weighs
+// them, a flat affinity is the shop's profile, so this is exactly the category listing
+// the shop would show. Cosine stays for comparing a taste with a persona, where the
 // magnitude must not count; for ranking it disagrees with the shop on near ties — the
 // sequin flares and the velvet palazzo, for Sofia.
 func nearestIn(aff personalization.Vector, category string) catalog.Item {
@@ -83,8 +84,8 @@ func nearestIn(aff personalization.Vector, category string) catalog.Item {
 }
 
 // touchedCategories are the categories of the products a shopper selected, viewed or put
-// in the cart, in the order first touched. Listings do not count: a category the shopper
-// only scrolled through is one it was offered, not one it chose from.
+// in the cart, in the order first touched. Category listings do not count: a category the
+// shopper only scrolled through is one it was offered, not one it chose from.
 func touchedCategories(t *testing.T, events []testEvent) []string {
 	t.Helper()
 
@@ -263,9 +264,9 @@ func TestAffinityNearestItemIsPurchase(t *testing.T) {
 	}
 }
 
-// TestFeedAppliesCut pins the affinity still's positive cut: of a whole journey it
-// keeps only the choices — no listing gets in — and those alone say who the shopper is.
-// A cut handed to newAffinityStill narrows that further, never widens it.
+// TestFeedAppliesCut pins the affinity still's positive cut: of a whole journey it keeps
+// only the choices — no category listing gets in — and those alone say who the
+// shopper is. A cut handed to newAffinityStill narrows that further, never widens it.
 func TestFeedAppliesCut(t *testing.T) {
 	t.Parallel()
 
@@ -282,7 +283,7 @@ func TestFeedAppliesCut(t *testing.T) {
 
 	carts := newAffinityStill(only(sesamy.EventNameAddToCart, sesamy.EventNameViewItemList))
 	carts.Feed(envelope{}, kateJourney()...)
-	assert.Equal(t, map[sesamy.EventName]int{sesamy.EventNameAddToCart: 1}, carts.Distill(funnel), "an extra cut cannot let listings back in")
+	assert.Equal(t, map[sesamy.EventName]int{sesamy.EventNameAddToCart: 1}, carts.Distill(funnel), "an extra cut cannot let category listings back in")
 }
 
 // choicesIn is what the affinity still keeps of events: the choices, in order.
@@ -599,9 +600,10 @@ func TestDecayFollowsRecentTaste(t *testing.T) {
 // a shopper who has moved on still reads as who they were.
 //
 // Flat sums used to have a third failure: Lena then Kate read as Mira, an average of two
-// tastes that was neither. That came from listings outweighing choices, and went once
-// listings stopped counting (see choices); across all twelve drifts, a flat sum now
-// reads one of the two real tastes, just too often the old one — four times in twelve.
+// tastes that was neither. That came from category listings outweighing choices, and went
+// once category listings stopped counting (see choices); across all twelve drifts, a flat
+// sum now reads one of the two real tastes, just too often the old one — four times in
+// twelve.
 func TestUndecayedMisreadsDrift(t *testing.T) {
 	t.Parallel()
 

@@ -138,14 +138,14 @@ how far their visits get) go under `stills/`, next to `affinity`.
   `session_id`) and `Personalization()` (whether the consent grants personalization
   storage).
 - **Cut:** it keeps only a shopper's choices (`select_item`, `view_item`,
-  `add_to_cart`), never listings. Listings are what the shop offered, not what the
-  shopper chose.
+  `add_to_cart`), never category listings. Category listings are what the shop offered,
+  not what the shopper chose.
 - **Infusers:** `Stamp` copies each choice's time and session off the envelope (the
   shared `stamp.Infuse`), `AddAttractors` sums the attractors of its items into one taste
   vector, and `WeighByIntent` weighs it: a selection or view counts once, a cart three times.
 - **Recipes:** `Flat` sums everything, `Decayed` fades by time, and `Fade.Vector`
   fades per choice. `Fade.Vector` is [the personalization vector](/guide/vector) the
-  shop ranks every listing with. `Phases` cuts a history into [phases of steady
+  shop ranks every category with. `Phases` cuts a history into [phases of steady
   taste](/guide/visits).
 - **Draw off:** it holds the newest `DefaultKeep` (1000) choices, and draws off the rest
   after every feed.

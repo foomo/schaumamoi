@@ -1,6 +1,6 @@
 ---
 title: "Shop"
-description: "The listings the shop renders, filtered out of the catalog and ranked by nothing but what a shopper has done."
+description: "The category listings the shop renders, filtered out of the catalog and ranked by nothing but what a shopper has done."
 pageClass: exhibit-page
 aside: false
 editLink: false

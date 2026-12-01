@@ -11,7 +11,7 @@ import (
 	"github.com/foomo/schaumamoi/pkg/personalization"
 )
 
-// Sort orders a product listing can be rendered in.
+// Sort orders a category listing can be rendered in.
 const (
 	SortDefault   = ""
 	SortPriceAsc  = "price_asc"
@@ -38,7 +38,7 @@ const (
 	PathVases          = "home-decoration/vases"
 )
 
-// The listing at the root of the tree, above both departments.
+// The category listing at the root of the tree, above both departments.
 const (
 	AllProductsListID   = "all-products"
 	AllProductsListName = "All Products"
@@ -73,19 +73,19 @@ func (f Filters) matches(item catalog.Item) bool {
 	}
 }
 
-// Sorting is how a listing is ordered: By one of the Sort constants, and for
+// Sorting is how a category listing is ordered: By one of the Sort constants, and for
 // SortAffinity, the profile the shop has learned for this shopper.
 type Sorting struct {
 	By      string
 	Profile Profile
 }
 
-// ByAffinity ranks a listing by what the shop has learned of the shopper so far.
+// ByAffinity ranks a category listing by what the shop has learned of the shopper so far.
 func ByAffinity(p Profile) Sorting {
 	return Sorting{By: SortAffinity, Profile: p}
 }
 
-// Neutral is how every listing ranks for a new shopper: personalized, with nothing to
+// Neutral is how every category ranks for a new shopper: personalized, with nothing to
 // go on yet, which leaves the catalog order.
 var Neutral = ByAffinity(Profile{})
 
@@ -188,15 +188,15 @@ func byAffinity(items []catalog.Item, p Profile) {
 	})
 }
 
-// Personalized reports whether the listing is ranked by the shopper's learned taste — even
-// a neutral one: the first listing a new shopper sees is personalized, the shop just has
-// nothing to go on yet.
+// Personalized reports whether the category listing is ranked by the shopper's learned
+// taste — even a neutral one: the first category listing a new shopper sees is
+// personalized, the shop just has nothing to go on yet.
 func (l Listing) Personalized() bool {
 	return l.Sorting.By == SortAffinity
 }
 
-// ID is the identifier of the listing: the category's path, or all-products for the
-// root. Filters deliberately stay out of it: they travel as their own fields, so a
+// ID is the identifier of the category listing: the category's path, or all-products for
+// the root. Filters deliberately stay out of it: they travel as their own fields, so a
 // consumer can aggregate over them without having to parse a string back apart.
 func (l Listing) ID() string {
 	if l.Path == PathAllProducts {
@@ -206,7 +206,7 @@ func (l Listing) ID() string {
 	return l.Path
 }
 
-// Name is the human readable name of the listing.
+// Name is the human readable name of the category listing.
 func (l Listing) Name() string {
 	if l.Category == "" {
 		return AllProductsListName
@@ -249,7 +249,7 @@ func slug(v string) string {
 }
 
 // ItemListParams are the params of a view_item_list event, extended with the category,
-// filters and sorting the listing was produced by.
+// filters and sorting the category listing was produced by.
 //
 // sesamy.Event[P] is generic over any param type, and sesamy-go documents pairing a
 // custom struct with a built-in event name ("Custom typed params" in its events guide),

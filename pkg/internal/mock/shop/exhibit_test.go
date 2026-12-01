@@ -14,13 +14,14 @@ import (
 )
 
 type (
-	listing struct {
+	categoryListing struct {
 		ID, Name, Query string
 		Items           []catalog.Item
 	}
 
-	// learned is the department listing as the shop ranks it for a shopper after one
-	// visit. Who is for the reader only: the shop never saw the persona, only the events.
+	// learned is the Women's Fashion category listing as the shop ranks it for a shopper
+	// after one visit. Who is for the reader only: the shop never saw the persona, only the
+	// events.
 	learned struct {
 		Who     persona.Persona
 		Signals int
@@ -28,20 +29,20 @@ type (
 	}
 )
 
-// TestExhibit writes the shop exhibit: every listing of the category tree as a new shopper
-// sees it, and the department listing re-ranked for four shoppers after one visit each,
-// by nothing but the vector their events add up to.
+// TestExhibit writes the shop exhibit: every category of the tree as a new shopper sees
+// it, and the Women's Fashion category listing re-ranked for four shoppers after one
+// visit each, by nothing but the vector their events add up to.
 func TestExhibit(t *testing.T) {
 	t.Parallel()
 
-	var listings []listing
+	var categories []categoryListing
 	for _, path := range []string{
 		shop.PathAllProducts,
 		shop.PathWomensFashion, shop.PathDresses, shop.PathTrousers,
 		shop.PathHomeDecoration, shop.PathCushions, shop.PathLamps, shop.PathVases,
 	} {
 		l := shop.Category(path, shop.Filters{}, shop.Neutral)
-		listings = append(listings, listing{ID: l.ID(), Name: l.Name(), Query: l.Query(), Items: l.Items})
+		categories = append(categories, categoryListing{ID: l.ID(), Name: l.Name(), Query: l.Query(), Items: l.Items})
 	}
 
 	var after []learned
@@ -55,8 +56,8 @@ func TestExhibit(t *testing.T) {
 	}
 
 	require.NoError(t, docs.Exhibit("shop", map[string]any{
-		"Listings": listings,
-		"Learned":  after,
+		"Categories": categories,
+		"Learned":    after,
 	}, nil))
 
 	t.Logf("wrote %s", filepath.Join(docs.Dir(), docs.FragmentDir, "shop.md"))

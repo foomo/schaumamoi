@@ -35,17 +35,18 @@ favourite among items, by `catalog.Score`.
 ## How a persona chooses
 
 A persona decides what a shopper picks, and nothing else: the shop never sees it. A
-shopper doesn't read a listing to the end and take the optimum. `Persona.Choose` scans
-the first `ScanDepth` (6) positions, considers what it likes well enough (at least
-`GoodEnough`, 80%, of its favourite's score in that listing) and picks one, the earlier
-positions more likely: position *n* weighs 1/*n*. If nothing near the top suits it, it
-scrolls on to its favourite. The pick is seeded, so the traffic stays reproducible.
+shopper doesn't read a category listing to the end and take the optimum.
+`Persona.Choose` scans the first `ScanDepth` (6) positions, considers what it likes well
+enough (at least `GoodEnough`, 80%, of its favourite's score in that category listing)
+and picks one, the earlier positions more likely: position *n* weighs 1/*n*. If nothing
+near the top suits it, it scrolls on to its favourite. The pick is seeded, so the traffic
+stays reproducible.
 
-So a shopper does not always open the first product, nor, from a listing not yet ranked
-for it, necessarily its best match. Because the shop learns from what was opened, a pick
-that is not the favourite feeds back into the ranking: Sofia lands on the sequin
-cocktail dress on her first visit and the shop shows it first for a while, until she
-finds her way to the tulle ballgown.
+So a shopper does not always open the first product, nor, from a category listing not yet
+ranked for it, necessarily its best match. Because the shop learns from what was opened, a
+pick that is not the favourite feeds back into the ranking: Sofia lands on the sequin
+cocktail dress on her first visit and the shop shows it first for a while, until she finds
+her way to the tulle ballgown.
 
 ## Avatars
 

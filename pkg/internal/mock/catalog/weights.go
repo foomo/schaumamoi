@@ -25,8 +25,8 @@ import (
 // They are defined per department and refined per category: a category starts from its
 // department's weights and overrides only what differs. Each category's weights are then
 // scaled to average 1 over the dimensions they name, so they set emphasis, not scale —
-// a perfect match scores on the same scale in every category, and a listing that mixes
-// categories (a department, all products) can rank them against each other.
+// a perfect match scores on the same scale in every category, and a category listing that
+// mixes categories (a department, all products) can rank them against each other.
 
 // departmentWeights is what each department looks at.
 var departmentWeights = map[string]personalization.Vector{

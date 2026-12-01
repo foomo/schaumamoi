@@ -1,10 +1,10 @@
 # Journeys
 
 `pkg/internal/mock/journeys` takes a [persona](./personas) through [the shop](./shop):
-the only package that knows both. The persona picks; the shop ranks every listing with
+the only package that knows both. The persona picks; the shop ranks every category with
 the vector the shopper's events add up to at that moment. Each event goes into the
 shopper's affinity still (`pkg/distillery/stills/affinity`) as it happens, so the
-next listing is already ranked with it. The [journeys exhibit](/exhibits/journeys) shows
+next category is already ranked with it. The [journeys exhibit](/exhibits/journeys) shows
 every journey step by step, every month, and the shop's final rankings.
 
 ```go
@@ -28,17 +28,18 @@ flowchart TD
   h -- "select, view" --> i["all-products<br/>the shop's final ranking, everything learned"]
 ```
 
-Every listing but the last is followed by a `select_item` carrying its list id: what
-the persona [chooses](./personas#how-a-persona-chooses) from it, and what it views and
-buys is what it opened. A browsing visit takes the same route and leaves after the view.
+Every category listing but the last is followed by a `select_item` carrying its list id:
+what the persona [chooses](./personas#how-a-persona-chooses) from it, and what it views
+and buys is what it opened. A browsing visit takes the same route and leaves after the
+view.
 
-A first visit, with no events yet, lands on the catalog order, and each listing after it
-is ranked with one more pick. Every visit closes back on the top-level department,
-ranked by all the visit has shown, and ends on the listing of all products, without
-another click: the shop's whole ranking for this shopper, across both departments. Read
-per category, in every category the shopper chose from, that category's first product
-is one the persona likes. A test replays each journey's own events into a fresh still
-and checks every listing's order against the vector it distills.
+A first visit, with no events yet, lands on the catalog order, and each category listing
+after it is ranked with one more pick. Every visit closes back on the top-level
+department, ranked by all the visit has shown, and ends on the All Products category,
+without another click: the shop's whole ranking for this shopper, across both departments.
+Read per category, in every category the shopper chose from, that category's first product
+is one the persona likes. A test replays each journey's own events into a fresh still and
+checks every category's order against the vector it distills.
 
 Nothing is hardcoded per persona: the occasion comes from the persona's strongest
 occasion dimension and the product from its highest affinity score. Change a persona's
@@ -54,7 +55,7 @@ fixtures don't churn:
 
 | After | Next request |
 |---|---|
-| a listing | 5–25 s (scanning it) |
+| a category listing | 5–25 s (scanning it) |
 | a selection | 20–75 s (looking at the product) |
 | a product view | 15–60 s |
 | an add to cart | 5–15 s |

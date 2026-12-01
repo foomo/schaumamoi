@@ -40,7 +40,7 @@ func FilteredItemListPayload(opts ...wire.Option) mpv2.Payload[shop.ItemListPara
 }
 
 // PersonalizedItemListPayload is the persona's section as its first visit reaches it:
-// ranked by what the shop learned from the three listings before.
+// ranked by what the shop learned from the three category listings before.
 func PersonalizedItemListPayload(p persona.Persona, opts ...wire.Option) mpv2.Payload[shop.ItemListParams] {
 	return wire.Payload([]sesamy.Event[shop.ItemListParams]{shop.ViewItemList(journeys.FirstSection(p))}, opts...)
 }
@@ -121,7 +121,8 @@ func FixtureNames() []string {
 	return names
 }
 
-// narrowed is the dress listing after the shopper filters it to festive maxi dresses.
+// narrowed is the Dresses category listing after the shopper filters it to festive maxi
+// dresses.
 func narrowed() shop.Listing {
 	return shop.Category(shop.PathDresses, shop.Filters{Occasion: catalog.OccasionFestive, Length: catalog.LengthMaxi}, shop.Neutral)
 }

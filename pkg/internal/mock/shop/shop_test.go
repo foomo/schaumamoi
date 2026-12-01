@@ -27,8 +27,9 @@ func TestValueMatchesItems(t *testing.T) {
 	assert.InDelta(t, want, e.Params.Value, 0.01)
 }
 
-// TestCategoryTree pins the listings the tree gives: the department lists everything,
-// each category its own rail, and each list id is the category's path through the tree.
+// TestCategoryTree pins the category listings the tree gives: the department lists
+// everything, each category its own rail, and each list id is the category's path through
+// the tree.
 func TestCategoryTree(t *testing.T) {
 	t.Parallel()
 
@@ -100,8 +101,8 @@ func TestAffinitySort(t *testing.T) {
 }
 
 // TestNeutralProfileKeepsCatalogOrder is where every shopper starts: a profile that has
-// learned nothing scores every product the same, and the listing falls back to the
-// catalog order rather than to anything arbitrary.
+// learned nothing scores every product the same, and the category listing falls back to
+// the catalog order rather than to anything arbitrary.
 func TestNeutralProfileKeepsCatalogOrder(t *testing.T) {
 	t.Parallel()
 
@@ -109,11 +110,11 @@ func TestNeutralProfileKeepsCatalogOrder(t *testing.T) {
 	assert.Equal(t, itemIDs(catalog.Fashion()), itemIDs(got))
 }
 
-// narrowed is the dress listing filtered to festive maxi dresses.
+// narrowed is the Dresses category listing filtered to festive maxi dresses.
 var narrowed = shop.Filters{Occasion: catalog.OccasionFestive, Length: catalog.LengthMaxi}
 
-// TestFilters pins that a listing is genuinely the output of its category and filters,
-// rather than a hand-picked set that could contradict the filters it reports.
+// TestFilters pins that a category listing is genuinely the output of its category and
+// filters, rather than a hand-picked set that could contradict the filters it reports.
 func TestFilters(t *testing.T) {
 	t.Parallel()
 
@@ -122,12 +123,12 @@ func TestFilters(t *testing.T) {
 	narrow := shop.ViewItemList(listing)
 
 	assert.Equal(t, itemIDs(listing.Items), itemIDs(narrow.Params.Items))
-	assert.Empty(t, listing.Items[0].ItemListID, "reporting a listing leaves its items untouched")
+	assert.Empty(t, listing.Items[0].ItemListID, "reporting a category listing leaves its items untouched")
 
 	assert.Equal(t, len(narrow.Params.Items), narrow.Params.ResultCount)
 	assert.Subset(t, itemIDs(broad.Params.Items), itemIDs(narrow.Params.Items))
 	assert.Less(t, len(narrow.Params.Items), len(broad.Params.Items),
-		"the facets should actually narrow the listing")
+		"the filters should actually narrow the category listing")
 
 	for _, item := range narrow.Params.Items {
 		assert.Equal(t, catalog.CategoryDresses, item.Category())

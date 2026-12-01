@@ -71,8 +71,9 @@ visit as the client sends it, one envelope per event, with `Events()`, `Start()`
 Three properties the mocks guarantee, because they are what makes the traffic usable as
 aggregation input:
 
-- **A listing is its filter's output.** Items come from `Filter.Apply`, never
-  hand-picked, so a fixture cannot report items that contradict the facets it claims.
+- **A category listing is its category's output.** Items come from `shop.Category`,
+  never hand-picked, so a fixture cannot report items that contradict the filters it
+  claims.
 - **Totals agree with line items.** `Value` is computed from the items, never hardcoded.
 - **Output is deterministic.** Fixed ids, `wire.BaseTime`, and order-stable ranking.
   (`mpv2.NewPayload` stamps `time.Now()` and is deliberately unused.)

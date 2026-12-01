@@ -1,15 +1,16 @@
 # Shop
 
-`pkg/internal/mock/shop` is the shop's side of the traffic: the listings it renders,
-and the GA4 events reporting them — `view_item_list`, `select_item`, `view_item`,
-`add_to_cart`. It ranks by what a shopper has done, never by who the shopper is: the
-package does not import a persona. The [shop exhibit](/exhibits/shop) shows every
-listing, and the same department ranked for four shoppers after one visit each.
+`pkg/internal/mock/shop` is the shop's side of the traffic: the category listings it
+renders, and the GA4 events reporting them — `view_item_list`, `select_item`,
+`view_item`, `add_to_cart`. It ranks by what a shopper has done, never by who the shopper
+is: the package does not import a persona. The [shop exhibit](/exhibits/shop) shows every
+category listing, and the same department ranked for four shoppers after one visit each.
 
-## Listings
+## Categories
 
-A listing is a category, not a filter: the shopper browses to a category by its path in
-the tree, narrows it with filters, and the shop sorts it.
+A category is a set of products, not a filter on them: the shopper browses to a category
+by its path in the tree, narrows it with filters, and the shop sorts it into a category
+listing.
 
 ```go
 l := shop.Category(shop.PathDresses, shop.Filters{Occasion: "festive"}, shop.Neutral)
@@ -20,9 +21,9 @@ l.Query()  // "occasion=festive&sort=affinity"
 l.Items    // the festive dresses, in the sorting's order
 ```
 
-The path is the listing's id; the root of the tree is all products:
+The path is the list id; the root of the tree is all products:
 
-| Listing | Path | List id |
+| Category | Path | List id |
 |---|---|---|
 | All Products | `shop.PathAllProducts` | `all-products` |
 | Women's Fashion | `shop.PathWomensFashion` | `womens-fashion` |
@@ -39,10 +40,11 @@ hand-picked, so a fixture cannot report items that contradict the filters it cla
 
 ## Ranking by what was learned
 
-Every listing is ranked by a `shop.Profile`: the shopper's personalization vector as the
+Every category is ranked by a `shop.Profile`: the shopper's personalization vector as the
 affinity still distills from their events so far, and how many events went into it.
 The shop keeps no learner of its own. A shopper with no events has a neutral profile,
-under which every product scores the same, so a first listing comes in catalog order.
+under which every product scores the same, so a first category listing comes in
+catalog order.
 
 ```go
 c := affinity.New(nil)                 // one still per shopper
@@ -59,16 +61,16 @@ l.Items    // dresses and trousers, best match for the profile first
 l.Query()  // "sort=affinity"
 ```
 
-Products are ranked by `catalog.Score` in their own category's weights, so a listing
-that mixes categories (a department, all products) still ranks on one scale. Equal
-scores fall back to the item id, so the order is reproducible.
+Products are ranked by `catalog.Score` in their own category's weights, so a category
+listing that mixes categories (a department, all products) still ranks on one scale.
+Equal scores fall back to the item id, so the order is reproducible.
 
 ## Events
 
-`shop.ViewItemList(l)` reports a listing with the category, filters and sorting that
-produced it. They reach the wire as their own fields, so aggregating over them is a field lookup rather
-than string parsing. `taste_signals` is how many picks the ranking was learned from, so
-a neutral ranking shows as 0:
+`shop.ViewItemList(l)` reports a category listing with the category, filters and sorting
+that produced it. They reach the wire as their own fields, so aggregating over them is a
+field lookup rather than string parsing. `taste_signals` is how many picks the ranking was
+learned from, so a neutral ranking shows as 0:
 
 ```json
 "params": {
@@ -82,7 +84,7 @@ a neutral ranking shows as 0:
 }
 ```
 
-`shop.SelectItem(l, item)` carries the list id of the listing it was picked from;
+`shop.SelectItem(l, item)` carries the list id of the category listing it was picked from;
 `shop.ViewItem` and `shop.AddToCart` follow. Totals are computed from the line items,
 never hardcoded. The items are `catalog.Item`, which is why the events are built with
 `sesamy.NewEvent`: the stock `event.New*` constructors pin the item type to

@@ -36,7 +36,7 @@ features:
     details: Recipes for any stamped still group events into visits and cut a history into phases of steady taste, recovering who the shopper was, and when.
     link: /guide/visits
   - title: A shop to test against
-    details: Deterministic GA4 traffic from a two-department shop. Personas with hidden taste browse, choose and buy, request by request, while the shop ranks every listing by what the still distills.
+    details: Deterministic GA4 traffic from a two-department shop. Personas with hidden taste browse, choose and buy, request by request, while the shop ranks every category by what the still distills.
     link: /guide/test-shop/
 ---
 

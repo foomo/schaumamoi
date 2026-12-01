@@ -63,8 +63,8 @@ func round(v float64) float64 {
 // those pin the item type to params.Item, while these events carry catalog.Item - the type
 // the enrichment stage decodes back into once attractors are joined on.
 
-// ViewItemList reports a listing, along with the category, filters and sorting that
-// produced it.
+// ViewItemList reports a category listing, along with the category, filters and sorting
+// that produced it.
 func ViewItemList(l Listing) sesamy.Event[ItemListParams] {
 	items := listed(l.ID(), l.Name(), l.Items)
 
@@ -85,7 +85,7 @@ func ViewItemList(l Listing) sesamy.Event[ItemListParams] {
 	return sesamy.NewEvent(sesamy.EventNameViewItemList, p)
 }
 
-// SelectItem is the shopper opening one entry of a listing.
+// SelectItem is the shopper opening one entry of a category listing.
 func SelectItem(l Listing, items ...catalog.Item) sesamy.Event[params.SelectItem[catalog.Item]] {
 	return sesamy.NewEvent(sesamy.EventNameSelectItem, params.SelectItem[catalog.Item]{
 		ItemListID:   l.ID(),

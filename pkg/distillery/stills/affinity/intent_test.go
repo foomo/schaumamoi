@@ -49,7 +49,7 @@ func intentOrders() [][]persona.Persona {
 // intentReading is how one visit served and read the intent it was made with.
 type intentReading struct {
 	Persona persona.Persona
-	Landing bool // the visit's first listing opens on something the intent likes
+	Landing bool // the visit's first category listing opens on something the intent likes
 	Closing bool // so does its closing look at the department
 	Vector  bool // after the visit, the distilled vector reads as the intent's persona
 }

@@ -7,10 +7,10 @@ import (
 	"github.com/foomo/sesamy-go/pkg/sesamy"
 )
 
-// How long a shopper takes between two requests, by what the earlier one was. A listing
-// is scanned before a click; a click opens a product, which is looked at before the
-// shopper moves on; a product is considered before it goes into the cart. The ranges are
-// what the mock draws from, seeded so the traffic stays reproducible.
+// How long a shopper takes between two requests, by what the earlier one was. A category
+// listing is scanned before a click; a click opens a product, which is looked at before
+// the shopper moves on; a product is considered before it goes into the cart. The ranges
+// are what the mock draws from, seeded so the traffic stays reproducible.
 var gaps = map[sesamy.EventName][2]time.Duration{
 	sesamy.EventNameViewItemList: {5 * time.Second, 25 * time.Second},
 	sesamy.EventNameSelectItem:   {20 * time.Second, 75 * time.Second},

@@ -144,15 +144,15 @@ func (p Persona) TopMatch(items []catalog.Item) catalog.Item {
 	return best
 }
 
-// How a shopper picks from a listing. Nobody reads a listing to the end and takes the
-// optimum: they scan the first few products, consider those they like well enough, and
-// lean towards what is shown first.
+// How a shopper picks from a category listing. Nobody reads a category listing to the end
+// and takes the optimum: they scan the first few products, consider those they like well
+// enough, and lean towards what is shown first.
 const (
-	// ScanDepth is how many positions of a listing a shopper looks at.
+	// ScanDepth is how many positions of a category listing a shopper looks at.
 	ScanDepth = 6
 
-	// GoodEnough is how close to its favourite in a listing a product has to score for
-	// the persona to consider it, as a share of the favourite's score.
+	// GoodEnough is how close to its favourite in a category listing a product has to score
+	// for the persona to consider it, as a share of the favourite's score.
 	GoodEnough personalization.Value = 0.8
 )
 
@@ -164,15 +164,15 @@ func (p Persona) Likes(item catalog.Item, among []catalog.Item) bool {
 	return catalog.Score(p.Affinity, item) >= GoodEnough*best
 }
 
-// Choose is the product the persona opens from a listing, in the listing's order. It
+// Choose is the product the persona opens from a category listing, in its order. It
 // considers the products it Likes among the first ScanDepth positions and picks one, the
 // earlier positions more likely — position n weighs 1/n. If none of them is good enough,
-// it scrolls on and opens its favourite in the whole listing.
+// it scrolls on and opens its favourite in the whole category listing.
 //
-// The pick is pseudo-random but seeded: the same persona on the same listing with the
-// same key opens the same product, so the generated traffic stays reproducible while a
-// shopper does not simply take the top of every list — nor, from a listing that is not
-// ranked for it yet, necessarily its best match.
+// The pick is pseudo-random but seeded: the same persona on the same category listing
+// with the same key opens the same product, so the generated traffic stays reproducible
+// while a shopper does not simply take the top of every list — nor, from a category
+// listing that is not ranked for it yet, necessarily its best match.
 func (p Persona) Choose(listing []catalog.Item, key string) catalog.Item {
 	var (
 		candidates []catalog.Item

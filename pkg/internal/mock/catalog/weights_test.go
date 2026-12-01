@@ -48,8 +48,8 @@ func TestCategoryWeightsNameOnlyWhatItsProductsSpeak(t *testing.T) {
 }
 
 // TestCategoryWeightsAverageOne pins the scaling: every category's weights average 1 over
-// the dimensions they name, so they set emphasis and not scale, and a listing that mixes
-// categories ranks them on one scale.
+// the dimensions they name, so they set emphasis and not scale, and a category listing
+// that mixes categories ranks them on one scale.
 func TestCategoryWeightsAverageOne(t *testing.T) {
 	t.Parallel()
 

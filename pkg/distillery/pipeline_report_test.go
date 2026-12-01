@@ -33,7 +33,7 @@ var infuserDocs = map[string]string{
 
 // recipes are the questions the tests ask of one still, in the order the report uses them.
 var recipes = []stage{
-	{"Fade.Vector", "the personalization vector the shop ranks every listing with: faded per event, collapsing its past on a strong change of intent"},
+	{"Fade.Vector", "the personalization vector the shop ranks every category with: faded per event, collapsing its past on a strong change of intent"},
 	{"Flat", "taste, summed in full"},
 	{"Decayed", "taste, every event halved per half-life of age"},
 	{"nearestIn", "a taste read in one category: the product the shop's score ranks first there"},

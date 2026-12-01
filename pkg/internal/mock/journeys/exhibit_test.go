@@ -53,7 +53,7 @@ type (
 		Final   []finalRanking
 	}
 
-	// finalRanking is the listing of all products a visit ends on, as the shop ranked it:
+	// finalRanking is the All Products category a visit ends on, as the shop ranked it:
 	// each product with its place, its score under the profile the shop had learned, and
 	// whether it is the persona's favourite in its category.
 	finalRanking struct {
@@ -98,7 +98,7 @@ func TestExhibit(t *testing.T) {
 	t.Logf("wrote %s", filepath.Join(docs.Dir(), docs.FragmentDir, "journeys.md"))
 }
 
-// final reads the listing of all products that events end on. The scores come from
+// final reads the All Products category that events end on. The scores come from
 // replaying the events into the shopper's still, as TestListingsAreSortedByWhatWasLearned
 // does, on top of whatever the still already holds.
 func final(t *testing.T, p persona.Persona, label string, events []sesamy.Event[any], c *affinity.Still) finalRanking {

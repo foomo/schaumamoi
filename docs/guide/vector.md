@@ -1,9 +1,9 @@
 # Affinity vector
 
 The vector the shop ranks with is `affinity.Fade.Vector`, distilled from the shopper's
-choices (selections, views and carts; listings never get past the cut). Recency is
-counted in events, not time: a shopper who comes back after three weeks is not a
-stranger. Two rules, applied in event order:
+choices (selections, views and carts; category listings never get past the cut).
+Recency is counted in events, not time: a shopper who comes back after three weeks is
+not a stranger. Two rules, applied in event order:
 
 - every event fades everything before it by a factor (0.95: about 60% of the vector
   survives a visit);

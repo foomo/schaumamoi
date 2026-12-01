@@ -14,7 +14,7 @@ import (
 )
 
 // Section is what the persona narrows the whole department to, dresses and trousers
-// together: its occasion. How the listing is ranked is the shop's business.
+// together: its occasion. How the category listing is ranked is the shop's business.
 func Section(p persona.Persona) shop.Filters {
 	return shop.Filters{Occasion: p.Occasion()}
 }
@@ -35,21 +35,22 @@ func anyEvents(in ...sesamy.AnyEvent) []sesamy.Event[any] {
 // department, to the occasion it dresses for, ranked by its taste across both rails.
 // From there it views and buys what it opened, goes back to the top of the department,
 // and moves on to home decoration before it leaves: the department, the category of what
-// it picks there, and a view — and ends on the listing of all products, the shop's whole
+// it picks there, and a view — and ends on the All Products category, the shop's whole
 // ranking for this shopper, without opening anything more.
 //
-// Every listing but that last one is followed by a select_item carrying the same list
-// id: the shopper opens what it chooses there (see Persona.Choose) — something it likes
-// from the first few positions, not always the first, and not always its favourite.
+// Every category listing but that last one is followed by a select_item carrying the same
+// list id: the shopper opens what it chooses there (see Persona.Choose) — something it
+// likes from the first few positions, not always the first, and not always its favourite.
 // The categories are only where products are offered. What the shop — and any consumer
 // of the traffic — learns from is what the shopper does in them: the product it opens
 // in each, the one it views, the one it buys.
 //
 // Two tastes are at work. The persona's decides what the shopper picks; the shop never
-// sees it. Every listing is ranked by the shopper's personalization vector instead, which
-// the affinity still distills from the shopper's events so far — so a journey's first
-// listing, with no events yet, is in catalog order, the section is ranked by three picks,
-// and the closing look at the department by everything the visit has shown.
+// sees it. Every category is ranked by the shopper's personalization vector instead,
+// which the affinity still distills from the shopper's events so far — so a journey's
+// first category listing, with no events yet, is in catalog order, the section is ranked
+// by three picks, and the closing look at the department by everything the visit has
+// shown.
 //
 // Nothing here is hardcoded per persona. The occasion comes from the persona's strongest
 // occasion dimension and the product from its highest affinity score, so the behaviour in
@@ -101,7 +102,7 @@ func (s *shopper) start(c wire.Context) {
 
 // emit sends events of the visit, one request each: the clock moves on by the time the
 // shopper takes after the previous event, and the event goes into the shopper's still
-// at that time straight away, so the next listing is ranked with it.
+// at that time straight away, so the next category is ranked with it.
 func (s *shopper) emit(events ...sesamy.AnyEvent) {
 	for _, e := range events {
 		engaged := firstEngagement
@@ -129,23 +130,24 @@ func (s *shopper) session(opts ...wire.Option) wire.Session {
 	return out
 }
 
-// profile is what the shop ranks the next listing with: the personalization vector the
+// profile is what the shop ranks the next category with: the personalization vector the
 // still distills for the shopper now, and how many events went into it.
 func (s *shopper) profile() shop.Profile {
 	return shop.Profile{Taste: s.still.Distill(affinity.DefaultFade.Vector), Signals: s.still.Len()}
 }
 
-// stop is one listing on the route, as the shop ranked it, and what the shopper opened
-// from it.
+// stop is one category listing on the route, as the shop ranked it, and what the shopper
+// opened from it.
 type stop struct {
 	Listing shop.Listing
 	Pick    catalog.Item
 }
 
 // route is the way every visit browses: the department, the trousers, the dresses, and
-// back to the department narrowed to the persona's occasion. Each listing is ranked by
-// the shopper's vector as it stands when the shopper gets there, and the shopper opens
-// what it chooses from it — which goes into the still before the next listing.
+// back to the department narrowed to the persona's occasion. Each category listing is
+// ranked by the shopper's vector as it stands when the shopper gets there, and the
+// shopper opens what it chooses from it — which goes into the still before the next
+// category.
 func route(p persona.Persona, s *shopper) []stop {
 	out := make([]stop, 0, 4)
 
@@ -167,18 +169,19 @@ func route(p persona.Persona, s *shopper) []stop {
 	return out
 }
 
-// choose is what the shopper opens from a listing as the shop ranked it: Persona.Choose,
-// seeded by the listing and by how much the shop knew when it ranked it — so the same
-// listing on a later visit, ranked differently, can go differently too.
+// choose is what the shopper opens from a category listing as the shop ranked it:
+// Persona.Choose, seeded by the category listing and by how much the shop knew when it
+// ranked it — so the same category listing on a later visit, ranked differently, can go
+// differently too.
 func choose(p persona.Persona, l shop.Listing) catalog.Item {
 	return p.Choose(l.Items, l.ID()+"?"+l.Query()+"#"+strconv.Itoa(l.Sorting.Profile.Signals))
 }
 
 // visit is one session: the route, then a view of what the shopper opened from its
-// section and, if it converts, the cart — then back to the top of the department, ranked
-// by everything the shop knows by then, to open something once more — on into home
-// decoration — and last a look at the top-level listing of all products, where the visit
-// ends without another click.
+// section and, if it converts, the cart — then back to the top of the department,
+// ranked by everything the shop knows by then, to open something once more — on into
+// home decoration — and last a look at All Products, the root of the category tree,
+// where the visit ends without another click.
 func visit(p persona.Persona, s *shopper, convert bool) {
 	stops := route(p, s)
 
@@ -206,12 +209,12 @@ func visit(p persona.Persona, s *shopper, convert bool) {
 
 	// and last, the top of the tree: every product the shop sells, ranked by everything
 	// it knows — the shop's whole view of this shopper, across both departments. The
-	// visit ends here, on the listing: nothing more is opened.
+	// visit ends here, on the category listing: nothing more is opened.
 	s.emit(shop.ViewItemList(shop.Category(shop.PathAllProducts, shop.Filters{}, shop.ByAffinity(s.profile()))))
 }
 
 // FirstSection is the persona's section as its first visit reaches it: narrowed to its
-// occasion and ranked by what the shop learned from the three listings before.
+// occasion and ranked by what the shop learned from the three category listings before.
 func FirstSection(p persona.Persona) shop.Listing {
 	stops := route(p, newShopper())
 
