@@ -4,7 +4,7 @@
 minimum_release_age = "7d"
 
 [tools]
-go = "1.27.1"
+go = "1.27.4"
 # https://mise-tools.jdx.dev/tools/bun
 bun = "1.4.4"
 # https://mise-tools.jdx.dev/tools/actionlint

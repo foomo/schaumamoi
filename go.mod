@@ -1,6 +1,6 @@
 module github.com/foomo/schaumamoi
 
-go 1.27.1
+go 1.27.4
 
 require (
 	github.com/foomo/gostandards v0.3.0
