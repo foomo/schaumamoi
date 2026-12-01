@@ -115,6 +115,7 @@ flowchart TD
     stamp["stamp<br/>time and session: Infuse, Rules.OlderThan, Rules.InSession"]
     subgraph stills["stills/"]
       affinity["affinity<br/>the taste still the shop ranks with"]
+      popularity["popularity<br/>how popular each product is, shop-wide"]
     end
     subgraph recipes["recipes/"]
       visits["visits<br/>visits and phases, for any stamped still"]
@@ -132,7 +133,11 @@ A package under `stills/` is one still's setup: its `Infusion`, its cut and infu
 `New`, and the recipes and rules that read what it infuses. A package under `recipes/`
 holds recipes that work on any still whose infusion meets their constraint, such as
 `visits` on any stamped still. New stills (what a shopper was shown, what they are worth,
-how far their visits get) go under `stills/`, next to `affinity`.
+how far their visits get) go under `stills/`, next to `affinity` and `popularity`.
+
+A still is fed whatever stream it is given. The affinity still is fed one shopper's
+events, so there is one per shopper; the popularity still is fed everybody's, so there is
+one for the shop.
 
 ## Affinity still
 
@@ -160,3 +165,32 @@ how far their visits get) go under `stills/`, next to `affinity`.
 
 The [step-by-step trace](#how-the-still-works-step-by-step) above draws this setup from the code,
 and the [affinity still exhibit](/exhibits/affinity) shows what it reads back from traffic.
+
+## Popularity still
+
+`pkg/distillery/stills/popularity` tells how popular each product is. It is fed every
+shopper's choices, and keeps no session and no taste: only when a choice was made, which
+products it was about, and how much it counts.
+
+```go
+p := popularity.DefaultPopularity     // or a Popularity of your own
+still := p.New()
+
+still.Feed(popularity.Envelope(payload), payload.Events...)  // everybody's traffic
+ranking := still.Distill(p.Ranking(now))                       // most popular first
+```
+
+- **Cut:** it keeps the choices `Weights` names (selections, views and carts by
+  default) and cuts everything else, category listings included.
+- **Infusers:** `Stamp` copies the batch's time, nothing else of the envelope.
+  `Weigh` takes the ids of the event's items and the weight of its kind: by default a
+  selection counts 1, a view 2, an add to cart 5.
+- **Recipes:** `Scores(now)` sums each product's weights, every choice faded by its age
+  with `HalfLife` (one week by default; zero for no fading). `Ranking(now)` orders the
+  products by it, ties by item id.
+- **Draw off:** after every feed, choices older than `Window` (four weeks by default,
+  measured from the batch fed) are drawn off. Zero keeps everything.
+
+The [popularity still exhibit](/exhibits/popularity) feeds it the whole test shop's
+traffic: the ranking with the default fade and without it, and what a shorter window
+draws off.

@@ -89,5 +89,7 @@ next to the test that checks it.
   by step
 - [Affinity still](/exhibits/affinity): what it reads from a shopper's traffic, how its vector
   follows a changing intent, and what drawing off does to it
+- [Popularity still](/exhibits/popularity): the whole test shop's traffic ranked by popularity,
+  faded and not, and what a shorter window draws off
 
 *Schau ma moi*: Bavarian for "let's have a look". Or, at a distillery, a taste.

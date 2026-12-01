@@ -60,6 +60,7 @@ var Exhibits = []ExhibitInfo{
 	{Name: "journeys", Page: "exhibits/journeys"},
 	{Name: "distillery", Page: "guide/distillery"},
 	{Name: "affinity", Page: "exhibits/affinity"},
+	{Name: "popularity", Page: "exhibits/popularity"},
 }
 
 // Dir is the VitePress site's directory: SCHAUMAMOI_DOCS if set, else docs/ at the root

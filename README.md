@@ -45,6 +45,7 @@ mise run docs:dev    # serve it locally with live reload
 | `pkg/distillery` | a still per user: fed events, cut and infused once, distilled by any number of recipes, drawn off by rules |
 | `pkg/distillery/stamp` | time and session, shared by every still: the stamp infuser and the rules on it |
 | `pkg/distillery/stills/affinity` | the still that distills a shopper's personalization vector |
+| `pkg/distillery/stills/popularity` | the still that ranks products by how popular they are, shop-wide |
 | `pkg/distillery/recipes/visits` | recipes that read any stamped still visit by visit: visits, and phases of steady taste |
 
 The tests drive them with deterministic GA4 traffic from a two-department shop,

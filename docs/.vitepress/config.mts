@@ -55,6 +55,7 @@ export default withMermaid(defineConfig({
 					{ text: 'Shop', link: '/exhibits/shop' },
 					{ text: 'Journeys', link: '/exhibits/journeys' },
 					{ text: 'Affinity Still', link: '/exhibits/affinity' },
+					{ text: 'Popularity Still', link: '/exhibits/popularity' },
 				],
 			},
 		],

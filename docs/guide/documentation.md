@@ -28,6 +28,7 @@ resolve against that page.
 | [Journeys](/exhibits/journeys) | journeys step by step, months of visits, and the shop's final rankings |
 | [Distillery](/guide/distillery#how-the-still-works-step-by-step), on the guide page | how a still works, step by step: one visit traced through the affinity still's cut, infusers and recipes |
 | [Affinity still](/exhibits/affinity) | what the affinity still reads (sessions, months, drift, detour, consent), how its vector fades and follows a changing intent (as `TestIntentPicksUpQuickly` checks it), and drawing off |
+| [Popularity still](/exhibits/popularity) | the whole test shop's traffic ranked by popularity, with the default fade and without, and what a shorter window draws off |
 
 The fragments are git-ignored. They are test output, deterministic but rebuilt on every
 run, so they never go stale in version control.
