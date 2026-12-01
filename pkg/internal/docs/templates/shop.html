@@ -7,8 +7,8 @@ the shopper is: it does not see a persona, and its package does not import one.<
 
 <h2 id="listings">Listings</h2>
 <p class="note">The category tree as a new shopper sees it: every listing filtered out of the catalog by
-<code>Filter.Apply</code>, never hand-picked, and ranked by a neutral profile, under which every product scores the same,
-so the order is the catalog's. The list id is the category's path; facets and sort travel as their own fields.</p>
+<code>shop.Category</code>, never hand-picked, and ranked by a neutral profile, under which every product scores the same,
+so the order is the catalog's. The list id is the category's path; filters and sort travel as their own fields.</p>
 {{range .Listings}}
   <h3 style="margin-top:16px">{{.Name}} <span class="muted">· <code>{{.ID}}</code>{{with .Query}} · <code>{{.}}</code>{{end}} · {{len .Items}} items</span></h3>
   <div class="row">{{range .Items}}<div class="thumb"><img src="{{img .ImagePath}}" alt="{{.ItemName}}" title="{{.ItemID}} · {{.Description}}"><b>{{.ItemName}}</b>€{{.Price}}</div>{{end}}</div>

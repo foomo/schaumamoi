@@ -13,11 +13,10 @@ import (
 	"github.com/foomo/sesamy-go/pkg/sesamy"
 )
 
-// SectionFilter is the persona's occasion across the whole department, dresses and
-// trousers together: the facet the shopper narrows to. How it is ranked is the shop's
-// business, set with Personalize.
-func SectionFilter(p persona.Persona) shop.Filter {
-	return shop.Filter{Category: catalog.CategoryWomensFashion, Occasion: p.Occasion(), Sort: shop.SortAffinity}
+// Section is what the persona narrows the whole department to, dresses and trousers
+// together: its occasion. How the listing is ranked is the shop's business.
+func Section(p persona.Persona) shop.Filters {
+	return shop.Filters{Occasion: p.Occasion()}
 }
 
 // anyEvents erases the param types of a mixed batch. sesamy.AnyEvent exists precisely
@@ -136,11 +135,11 @@ func (s *shopper) profile() shop.Profile {
 	return shop.Profile{Taste: s.still.Distill(affinity.DefaultFade.Vector), Signals: s.still.Len()}
 }
 
-// stop is one listing on the route: the filter as the shop ranked it, and what the
-// shopper opened from it.
+// stop is one listing on the route, as the shop ranked it, and what the shopper opened
+// from it.
 type stop struct {
-	Filter shop.Filter
-	Pick   catalog.Item
+	Listing shop.Listing
+	Pick    catalog.Item
 }
 
 // route is the way every visit browses: the department, the trousers, the dresses, and
@@ -150,11 +149,19 @@ type stop struct {
 func route(p persona.Persona, s *shopper) []stop {
 	out := make([]stop, 0, 4)
 
-	for _, f := range []shop.Filter{shop.CategoryFilter, shop.TrousersFilter, shop.DressesFilter, SectionFilter(p)} {
-		f = f.Personalize(s.profile())
-		pick := choose(p, f)
-		out = append(out, stop{Filter: f, Pick: pick})
-		s.emit(shop.ViewItemList(f), shop.SelectItem(f, pick))
+	for _, at := range []struct {
+		path    string
+		filters shop.Filters
+	}{
+		{shop.PathWomensFashion, shop.Filters{}},
+		{shop.PathTrousers, shop.Filters{}},
+		{shop.PathDresses, shop.Filters{}},
+		{shop.PathWomensFashion, Section(p)},
+	} {
+		l := shop.Category(at.path, at.filters, shop.ByAffinity(s.profile()))
+		pick := choose(p, l)
+		out = append(out, stop{Listing: l, Pick: pick})
+		s.emit(shop.ViewItemList(l), shop.SelectItem(l, pick))
 	}
 
 	return out
@@ -163,8 +170,8 @@ func route(p persona.Persona, s *shopper) []stop {
 // choose is what the shopper opens from a listing as the shop ranked it: Persona.Choose,
 // seeded by the listing and by how much the shop knew when it ranked it — so the same
 // listing on a later visit, ranked differently, can go differently too.
-func choose(p persona.Persona, f shop.Filter) catalog.Item {
-	return p.Choose(f.Apply(catalog.All()), f.ListID()+"?"+f.Query()+"#"+strconv.Itoa(f.Profile.Signals))
+func choose(p persona.Persona, l shop.Listing) catalog.Item {
+	return p.Choose(l.Items, l.ID()+"?"+l.Query()+"#"+strconv.Itoa(l.Sorting.Profile.Signals))
 }
 
 // visit is one session: the route, then a view of what the shopper opened from its
@@ -183,30 +190,30 @@ func visit(p persona.Persona, s *shopper, convert bool) {
 	}
 
 	// the closing look at the department: how the shop ranks it after this visit
-	closing := shop.CategoryFilter.Personalize(s.profile())
+	closing := shop.Category(shop.PathWomensFashion, shop.Filters{}, shop.ByAffinity(s.profile()))
 	s.emit(shop.ViewItemList(closing), shop.SelectItem(closing, choose(p, closing)))
 
 	// and on into home decoration: the department, ranked by what carries over from
 	// fashion through the dimensions the two share, then the category of the shopper's
 	// pick there, ranked with that pick learned, and a view of it
-	home := shop.HomeFilter.Personalize(s.profile())
+	home := shop.Category(shop.PathHomeDecoration, shop.Filters{}, shop.ByAffinity(s.profile()))
 	homePick := choose(p, home)
 	s.emit(shop.ViewItemList(home), shop.SelectItem(home, homePick))
 
-	rail := shop.Filter{Category: homePick.Category(), Sort: shop.SortAffinity}.Personalize(s.profile())
+	rail := shop.Category(shop.PathOf(homePick.Category()), shop.Filters{}, shop.ByAffinity(s.profile()))
 	homePick = choose(p, rail)
 	s.emit(shop.ViewItemList(rail), shop.SelectItem(rail, homePick), shop.ViewItem(homePick))
 
 	// and last, the top of the tree: every product the shop sells, ranked by everything
 	// it knows — the shop's whole view of this shopper, across both departments. The
 	// visit ends here, on the listing: nothing more is opened.
-	s.emit(shop.ViewItemList(shop.AllProductsFilter.Personalize(s.profile())))
+	s.emit(shop.ViewItemList(shop.Category(shop.PathAllProducts, shop.Filters{}, shop.ByAffinity(s.profile()))))
 }
 
 // FirstSection is the persona's section as its first visit reaches it: narrowed to its
 // occasion and ranked by what the shop learned from the three listings before.
-func FirstSection(p persona.Persona) shop.Filter {
+func FirstSection(p persona.Persona) shop.Listing {
 	stops := route(p, newShopper())
 
-	return stops[len(stops)-1].Filter
+	return stops[len(stops)-1].Listing
 }

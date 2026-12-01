@@ -136,7 +136,7 @@ func TestJourneyIsPersonaDriven(t *testing.T) {
 
 		require.Len(t, added, 1, p.Name)
 
-		section := journeys.SectionFilter(p).Apply(catalog.All())
+		section := shop.Category(shop.PathWomensFashion, journeys.Section(p), shop.Sorting{}).Items
 		assert.Contains(t, itemIDs(section), added[0].ItemID, "%s bought outside its section", p.Name)
 		assert.True(t, p.Likes(added[0], section), "%s, %s, bought %s, which it does not like", p.Name, p.Description, added[0].ItemID)
 	}
@@ -212,7 +212,7 @@ func TestHistoryOrdersVisits(t *testing.T) {
 
 		require.NotEqual(t, -1, cart, "visit %d did not convert", i)
 		require.NoError(t, events[cart].DecodeParams(&ap))
-		section := journeys.SectionFilter(want).Apply(catalog.All())
+		section := shop.Category(shop.PathWomensFashion, journeys.Section(want), shop.Sorting{}).Items
 		assert.Equal(t, want.Occasion(), ap.Items[0].Occasion(), "visit %d", i)
 		assert.True(t, want.Likes(ap.Items[0], section), "visit %d: %s does not like %s", i, want.Name, ap.Items[0].ItemID)
 	}
@@ -252,11 +252,13 @@ func TestEveryListIsPersonalized(t *testing.T) {
 		}
 	}
 
-	for _, e := range []sesamy.Event[shop.ItemListParams]{
-		shop.ViewItemList(shop.CategoryFilter), shop.ViewItemList(shop.DressesFilter),
-		shop.ViewItemList(shop.TrousersFilter), shop.ViewItemList(shop.NarrowedFilter),
+	for _, l := range []shop.Listing{
+		shop.Category(shop.PathWomensFashion, shop.Filters{}, shop.Neutral),
+		shop.Category(shop.PathDresses, shop.Filters{}, shop.Neutral),
+		shop.Category(shop.PathTrousers, shop.Filters{}, shop.Neutral),
+		shop.Category(shop.PathDresses, shop.Filters{Occasion: catalog.OccasionFestive, Length: catalog.LengthMaxi}, shop.Neutral),
 	} {
-		events = append(events, e.AnyEvent())
+		events = append(events, shop.ViewItemList(l).AnyEvent())
 	}
 
 	all := listings(t, events)
@@ -352,7 +354,7 @@ func assertSortedBy(t *testing.T, list shop.ItemListParams, prof shop.Profile, l
 		assert.GreaterOrEqual(t, prev, cur, "%s: %s ranked above %s", label, list.Items[i-1].ItemID, list.Items[i].ItemID)
 	}
 
-	want := slices.Clone(shop.Filter{Category: list.FilterCategory, Occasion: list.FilterOccasion}.Apply(catalog.All()))
+	want := shop.Category(shop.PathOf(list.FilterCategory), shop.Filters{Occasion: list.FilterOccasion}, shop.Sorting{}).Items
 	slices.SortStableFunc(want, func(a, b catalog.Item) int {
 		if c := cmp.Compare(catalog.Score(prof.Taste, b), catalog.Score(prof.Taste, a)); c != 0 {
 			return c
@@ -405,7 +407,7 @@ func TestJourneyClosesOnTheDepartment(t *testing.T) {
 			lists := listings(t, journey.Events())
 			closing := lists[4] // the fashion route, then the closing look
 
-			assert.Equal(t, shop.CategoryFilter.ListID(), closing.ItemListID, "%s %s", p.Name, name)
+			assert.Equal(t, shop.PathWomensFashion, closing.ItemListID, "%s %s", p.Name, name)
 			assert.Empty(t, closing.FilterOccasion, "%s %s: the closing look is unnarrowed", p.Name, name)
 			assert.Len(t, closing.Items, len(catalog.Fashion()))
 
@@ -473,7 +475,7 @@ func TestJourneyEndsOnAllProducts(t *testing.T) {
 				require.Len(t, final.Items, len(catalog.All()), name)
 
 				for _, category := range chosenCategories(t, events) {
-					first := shop.Filter{Category: category}.Apply(final.Items)[0]
+					first := inCategory(final.Items, category)[0]
 					assert.True(t, p.Likes(first, inCategory(catalog.All(), category)), "%s, %s: %s comes first, which %s does not like", name, category, first.ItemName, p.Name)
 				}
 			}

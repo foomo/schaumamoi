@@ -8,23 +8,34 @@ listing, and the same department ranked for four shoppers after one visit each.
 
 ## Listings
 
-A listing is a `shop.Filter` over the catalog: the category being browsed, whatever the
-shopper narrowed it down by, and how it is ranked. Each listing's id is its path in the
-category tree:
+A listing is a category, not a filter: the shopper browses to a category by its path in
+the tree, narrows it with filters, and the shop sorts it.
 
-| Listing | List id | Filter |
+```go
+l := shop.Category(shop.PathDresses, shop.Filters{Occasion: "festive"}, shop.Neutral)
+// shop.Listing{Path, Category, Filters, Sorting, Items}
+
+l.ID()     // "womens-fashion/dresses"
+l.Query()  // "occasion=festive&sort=affinity"
+l.Items    // the festive dresses, in the sorting's order
+```
+
+The path is the listing's id; the root of the tree is all products:
+
+| Listing | Path | List id |
 |---|---|---|
-| All Products | `all-products` | `shop.AllProductsFilter` |
-| Women's Fashion | `womens-fashion` | `shop.CategoryFilter` |
-| Dresses | `womens-fashion/dresses` | `shop.DressesFilter` |
-| Trousers | `womens-fashion/trousers` | `shop.TrousersFilter` |
-| Home Decoration | `home-decoration` | `shop.HomeFilter` |
-| Cushions | `home-decoration/cushions` | `shop.CushionsFilter` |
-| Lamps | `home-decoration/lamps` | `shop.LampsFilter` |
-| Vases | `home-decoration/vases` | `shop.VasesFilter` |
+| All Products | `shop.PathAllProducts` | `all-products` |
+| Women's Fashion | `shop.PathWomensFashion` | `womens-fashion` |
+| Dresses | `shop.PathDresses` | `womens-fashion/dresses` |
+| Trousers | `shop.PathTrousers` | `womens-fashion/trousers` |
+| Home Decoration | `shop.PathHomeDecoration` | `home-decoration` |
+| Cushions | `shop.PathCushions` | `home-decoration/cushions` |
+| Lamps | `shop.PathLamps` | `home-decoration/lamps` |
+| Vases | `shop.PathVases` | `home-decoration/vases` |
 
-Items always come from `Filter.Apply`, never hand-picked, so a fixture cannot report
-items that contradict the facets it claims.
+`shop.PathOf(category)` is the path of a category by name. A path that is not in the
+tree panics. Items always come from the catalog through `shop.Category`, never
+hand-picked, so a fixture cannot report items that contradict the filters it claims.
 
 ## Ranking by what was learned
 
@@ -41,11 +52,11 @@ profile := shop.Profile{
     Signals: c.Len(),
 }
 
-f := shop.CategoryFilter.Personalize(profile)
-// Filter{Category: "Women's Fashion", Sort: shop.SortAffinity, Profile: profile}
+l := shop.Category(shop.PathWomensFashion, shop.Filters{}, shop.ByAffinity(profile))
+// Sorting{By: shop.SortAffinity, Profile: profile}
 
-f.Apply(catalog.All())  // dresses and trousers, best match for the profile first
-f.Query()               // "sort=affinity"
+l.Items    // dresses and trousers, best match for the profile first
+l.Query()  // "sort=affinity"
 ```
 
 Products are ranked by `catalog.Score` in their own category's weights, so a listing
@@ -54,8 +65,8 @@ scores fall back to the item id, so the order is reproducible.
 
 ## Events
 
-`shop.ViewItemList(f)` reports a listing with the filter that produced it. Facets
-reach the wire as their own fields, so aggregating over them is a field lookup rather
+`shop.ViewItemList(l)` reports a listing with the category, filters and sorting that
+produced it. They reach the wire as their own fields, so aggregating over them is a field lookup rather
 than string parsing. `taste_signals` is how many picks the ranking was learned from, so
 a neutral ranking shows as 0:
 
@@ -72,7 +83,7 @@ a neutral ranking shows as 0:
 }
 ```
 
-`shop.SelectItem(f, item)` carries the list id of the listing it was picked from;
+`shop.SelectItem(l, item)` carries the list id of the listing it was picked from;
 `shop.ViewItem` and `shop.AddToCart` follow. Totals are computed from the line items,
 never hardcoded. The items are `catalog.Item`, which is why the events are built with
 `sesamy.NewEvent`: the stock `event.New*` constructors pin the item type to

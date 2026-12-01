@@ -35,12 +35,13 @@ func TestExhibit(t *testing.T) {
 	t.Parallel()
 
 	var listings []listing
-	for _, f := range []shop.Filter{
-		shop.AllProductsFilter,
-		shop.CategoryFilter, shop.DressesFilter, shop.TrousersFilter,
-		shop.HomeFilter, shop.CushionsFilter, shop.LampsFilter, shop.VasesFilter,
+	for _, path := range []string{
+		shop.PathAllProducts,
+		shop.PathWomensFashion, shop.PathDresses, shop.PathTrousers,
+		shop.PathHomeDecoration, shop.PathCushions, shop.PathLamps, shop.PathVases,
 	} {
-		listings = append(listings, listing{ID: f.ListID(), Name: f.ListName(), Query: f.Query(), Items: f.Apply(catalog.All())})
+		l := shop.Category(path, shop.Filters{}, shop.Neutral)
+		listings = append(listings, listing{ID: l.ID(), Name: l.Name(), Query: l.Query(), Items: l.Items})
 	}
 
 	var after []learned
@@ -49,8 +50,8 @@ func TestExhibit(t *testing.T) {
 		c := affinity.New(nil)
 		c.Feed(affinity.Envelope{}, journeys.Buying(p).Events()...)
 
-		f := shop.CategoryFilter.Personalize(shop.Profile{Taste: c.Distill(affinity.DefaultFade.Vector), Signals: c.Len()})
-		after = append(after, learned{Who: p, Signals: c.Len(), Items: f.Apply(catalog.All())})
+		l := shop.Category(shop.PathWomensFashion, shop.Filters{}, shop.ByAffinity(shop.Profile{Taste: c.Distill(affinity.DefaultFade.Vector), Signals: c.Len()}))
+		after = append(after, learned{Who: p, Signals: c.Len(), Items: l.Items})
 	}
 
 	require.NoError(t, docs.Exhibit("shop", map[string]any{

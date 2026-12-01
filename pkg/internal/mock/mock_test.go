@@ -223,7 +223,7 @@ func TestItemListParamsDecode(t *testing.T) {
 
 	require.NoError(t, payload.Events[0].DecodeParams(&p))
 
-	assert.Equal(t, shop.CategoryFilter.ListID(), p.ItemListID)
+	assert.Equal(t, shop.PathWomensFashion, p.ItemListID)
 	assert.NotEmpty(t, p.Items)
 	assert.Equal(t, catalog.CategoryWomensFashion, p.FilterCategory)
 	assert.Equal(t, catalog.OccasionBusiness, p.FilterOccasion)

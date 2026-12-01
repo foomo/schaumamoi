@@ -27,7 +27,7 @@ func choice(name sesamy.EventName) sesamy.Event[any] {
 	case sesamy.EventNameAddToCart:
 		return shop.AddToCart(item).AnyEvent()
 	default:
-		return shop.SelectItem(shop.CategoryFilter, item).AnyEvent()
+		return shop.SelectItem(shop.Category(shop.PathWomensFashion, shop.Filters{}, shop.Neutral), item).AnyEvent()
 	}
 }
 

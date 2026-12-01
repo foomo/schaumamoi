@@ -57,53 +57,29 @@ func round(v float64) float64 {
 	return math.Round(v*100) / 100
 }
 
-// The listings the single event fixtures browse. Every listing the shop renders is
-// personalized; these are as a new shopper sees them, ranked by a neutral profile.
-// Journeys re-rank them with Personalize as the shop learns.
-var (
-	// CategoryFilter is the listing a shopper lands on: the whole department.
-	CategoryFilter = Filter{Category: catalog.CategoryWomensFashion, Sort: SortAffinity}
-
-	// DressesFilter and TrousersFilter are the two categories below it.
-	DressesFilter  = Filter{Category: catalog.CategoryDresses, Sort: SortAffinity}
-	TrousersFilter = Filter{Category: catalog.CategoryTrousers, Sort: SortAffinity}
-
-	// NarrowedFilter is the dress listing after the shopper applies facets.
-	NarrowedFilter = Filter{Category: catalog.CategoryDresses, Occasion: catalog.OccasionFestive, Length: catalog.LengthMaxi, Sort: SortAffinity}
-
-	// AllProductsFilter is the top of the tree: every product, both departments.
-	AllProductsFilter = Filter{Sort: SortAffinity}
-
-	// HomeFilter is the home decoration department, and the three categories below it.
-	HomeFilter     = Filter{Category: catalog.CategoryHomeDecoration, Sort: SortAffinity}
-	CushionsFilter = Filter{Category: catalog.CategoryCushions, Sort: SortAffinity}
-	LampsFilter    = Filter{Category: catalog.CategoryLamps, Sort: SortAffinity}
-	VasesFilter    = Filter{Category: catalog.CategoryVases, Sort: SortAffinity}
-)
-
 // --- events ---------------------------------------------------------------------
 //
 // All four go through sesamy.NewEvent rather than the stock event.New* constructors:
 // those pin the item type to params.Item, while these events carry catalog.Item - the type
 // the enrichment stage decodes back into once attractors are joined on.
 
-// ViewItemList reports the listing the filter selects out of the catalog, along with the
-// filter that produced it.
-func ViewItemList(filter Filter) sesamy.Event[ItemListParams] {
-	items := listed(filter.ListID(), filter.ListName(), filter.Apply(catalog.All()))
+// ViewItemList reports a listing, along with the category, filters and sorting that
+// produced it.
+func ViewItemList(l Listing) sesamy.Event[ItemListParams] {
+	items := listed(l.ID(), l.Name(), l.Items)
 
 	p := ItemListParams{
-		ItemListID:     filter.ListID(),
-		ItemListName:   filter.ListName(),
+		ItemListID:     l.ID(),
+		ItemListName:   l.Name(),
 		Items:          items,
-		FilterCategory: filter.Category,
-		FilterOccasion: filter.Occasion,
-		FilterLength:   filter.Length,
-		FilterColour:   filter.Colour,
-		FilterMaxPrice: filter.MaxPrice,
-		SortBy:         filter.Sort,
-		Personalized:   filter.Personalized(),
-		TasteSignals:   filter.Profile.Signals,
+		FilterCategory: l.Category,
+		FilterOccasion: l.Filters.Occasion,
+		FilterLength:   l.Filters.Length,
+		FilterColour:   l.Filters.Colour,
+		FilterMaxPrice: l.Filters.MaxPrice,
+		SortBy:         l.Sorting.By,
+		Personalized:   l.Personalized(),
+		TasteSignals:   l.Sorting.Profile.Signals,
 		ResultCount:    len(items),
 	}
 
@@ -111,11 +87,11 @@ func ViewItemList(filter Filter) sesamy.Event[ItemListParams] {
 }
 
 // SelectItem is the shopper opening one entry of a listing.
-func SelectItem(filter Filter, items ...catalog.Item) sesamy.Event[params.SelectItem[catalog.Item]] {
+func SelectItem(l Listing, items ...catalog.Item) sesamy.Event[params.SelectItem[catalog.Item]] {
 	return sesamy.NewEvent(sesamy.EventNameSelectItem, params.SelectItem[catalog.Item]{
-		ItemListID:   filter.ListID(),
-		ItemListName: filter.ListName(),
-		Items:        listed(filter.ListID(), filter.ListName(), items),
+		ItemListID:   l.ID(),
+		ItemListName: l.Name(),
+		Items:        listed(l.ID(), l.Name(), items),
 	})
 }
 

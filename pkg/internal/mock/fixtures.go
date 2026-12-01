@@ -20,23 +20,23 @@ import (
 // rather than decoding through sesamy.Event[any].
 
 func ViewItemListPayload(opts ...wire.Option) mpv2.Payload[shop.ItemListParams] {
-	return wire.Payload([]sesamy.Event[shop.ItemListParams]{shop.ViewItemList(shop.CategoryFilter)}, opts...)
+	return wire.Payload([]sesamy.Event[shop.ItemListParams]{shop.ViewItemList(shop.Category(shop.PathWomensFashion, shop.Filters{}, shop.Neutral))}, opts...)
 }
 
 func AllProductsItemListPayload(opts ...wire.Option) mpv2.Payload[shop.ItemListParams] {
-	return wire.Payload([]sesamy.Event[shop.ItemListParams]{shop.ViewItemList(shop.AllProductsFilter)}, opts...)
+	return wire.Payload([]sesamy.Event[shop.ItemListParams]{shop.ViewItemList(shop.Category(shop.PathAllProducts, shop.Filters{}, shop.Neutral))}, opts...)
 }
 
 func DressesItemListPayload(opts ...wire.Option) mpv2.Payload[shop.ItemListParams] {
-	return wire.Payload([]sesamy.Event[shop.ItemListParams]{shop.ViewItemList(shop.DressesFilter)}, opts...)
+	return wire.Payload([]sesamy.Event[shop.ItemListParams]{shop.ViewItemList(shop.Category(shop.PathDresses, shop.Filters{}, shop.Neutral))}, opts...)
 }
 
 func TrousersItemListPayload(opts ...wire.Option) mpv2.Payload[shop.ItemListParams] {
-	return wire.Payload([]sesamy.Event[shop.ItemListParams]{shop.ViewItemList(shop.TrousersFilter)}, opts...)
+	return wire.Payload([]sesamy.Event[shop.ItemListParams]{shop.ViewItemList(shop.Category(shop.PathTrousers, shop.Filters{}, shop.Neutral))}, opts...)
 }
 
 func FilteredItemListPayload(opts ...wire.Option) mpv2.Payload[shop.ItemListParams] {
-	return wire.Payload([]sesamy.Event[shop.ItemListParams]{shop.ViewItemList(shop.NarrowedFilter)}, opts...)
+	return wire.Payload([]sesamy.Event[shop.ItemListParams]{shop.ViewItemList(narrowed())}, opts...)
 }
 
 // PersonalizedItemListPayload is the persona's section as its first visit reaches it:
@@ -47,7 +47,7 @@ func PersonalizedItemListPayload(p persona.Persona, opts ...wire.Option) mpv2.Pa
 
 func SelectItemPayload(opts ...wire.Option) mpv2.Payload[params.SelectItem[catalog.Item]] {
 	return wire.Payload([]sesamy.Event[params.SelectItem[catalog.Item]]{
-		shop.SelectItem(shop.NarrowedFilter, persona.Sofia.TopMatch(catalog.All())),
+		shop.SelectItem(narrowed(), persona.Sofia.TopMatch(catalog.All())),
 	}, opts...)
 }
 
@@ -119,4 +119,9 @@ func FixtureNames() []string {
 	sort.Strings(names)
 
 	return names
+}
+
+// narrowed is the dress listing after the shopper filters it to festive maxi dresses.
+func narrowed() shop.Listing {
+	return shop.Category(shop.PathDresses, shop.Filters{Occasion: catalog.OccasionFestive, Length: catalog.LengthMaxi}, shop.Neutral)
 }

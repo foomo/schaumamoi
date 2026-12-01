@@ -79,7 +79,7 @@ func kateJourney() []testEvent {
 // magnitude must not count; for ranking it disagrees with the shop on near ties — the
 // sequin flares and the velvet palazzo, for Sofia.
 func nearestIn(aff personalization.Vector, category string) catalog.Item {
-	return persona.Persona{Affinity: aff}.TopMatch(shop.Filter{Category: category}.Apply(catalog.All()))
+	return persona.Persona{Affinity: aff}.TopMatch(shop.Category(shop.PathOf(category), shop.Filters{}, shop.Sorting{}).Items)
 }
 
 // touchedCategories are the categories of the products a shopper selected, viewed or put
@@ -121,7 +121,7 @@ func assertPerCategory(t *testing.T, aff personalization.Vector, want persona.Pe
 	require.NotEmpty(t, touched)
 
 	for _, category := range touched {
-		items := shop.Filter{Category: category}.Apply(catalog.All())
+		items := shop.Category(shop.PathOf(category), shop.Filters{}, shop.Sorting{}).Items
 		got := nearestIn(aff, category)
 
 		assert.True(t, want.Likes(got, items), "%s for %s: %s ranks first, which %s does not like", category, want.Name, got.ItemName, want.Name)

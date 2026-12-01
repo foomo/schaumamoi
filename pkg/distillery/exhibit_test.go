@@ -206,9 +206,9 @@ func read(t *testing.T, aff personalization.Vector, want persona.Persona, events
 		cr := categoryReading{
 			Name:     category,
 			Nearest:  nearestIn(aff, category),
-			Expected: want.TopMatch(shop.Filter{Category: category}.Apply(catalog.All())),
+			Expected: want.TopMatch(shop.Category(shop.PathOf(category), shop.Filters{}, shop.Sorting{}).Items),
 		}
-		cr.OK = want.Likes(cr.Nearest, shop.Filter{Category: category}.Apply(catalog.All()))
+		cr.OK = want.Likes(cr.Nearest, shop.Category(shop.PathOf(category), shop.Filters{}, shop.Sorting{}).Items)
 
 		if cr.OK {
 			r.Correct++

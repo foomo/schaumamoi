@@ -116,7 +116,7 @@ func final(t *testing.T, p persona.Persona, label string, events []sesamy.Event[
 
 	favs := map[string]bool{}
 	for _, category := range []string{catalog.CategoryDresses, catalog.CategoryTrousers, catalog.CategoryCushions, catalog.CategoryLamps, catalog.CategoryVases} {
-		favs[p.TopMatch(shop.Filter{Category: category}.Apply(catalog.All())).ItemID] = true
+		favs[p.TopMatch(shop.Category(shop.PathOf(category), shop.Filters{}, shop.Sorting{}).Items).ItemID] = true
 	}
 
 	out := finalRanking{Label: label, Signals: last.TasteSignals}
@@ -208,7 +208,7 @@ func month(t *testing.T, p persona.Persona) []visitRow {
 		bought := slices.ContainsFunc(journey, func(s step) bool { return s.Name == sesamy.EventNameAddToCart })
 
 		landing := journey[0]
-		rail := shop.Filter{Category: last.Items[0].Category()}.Apply(landing.Items)
+		rail := inCategory(landing.Items, last.Items[0].Category())
 
 		out = append(out, visitRow{
 			At:         session.Start(),

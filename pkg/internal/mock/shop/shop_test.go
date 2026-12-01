@@ -33,26 +33,34 @@ func TestCategoryTree(t *testing.T) {
 	t.Parallel()
 
 	for _, tt := range []struct {
-		filter shop.Filter
-		listID string
-		want   []catalog.Item
+		path string
+		want []catalog.Item
 	}{
-		{shop.CategoryFilter, "womens-fashion", catalog.Fashion()},
-		{shop.DressesFilter, "womens-fashion/dresses", catalog.Dresses()},
-		{shop.TrousersFilter, "womens-fashion/trousers", catalog.Trousers()},
-		{shop.HomeFilter, "home-decoration", catalog.HomeDecoration()},
-		{shop.CushionsFilter, "home-decoration/cushions", inCategory(catalog.HomeDecoration(), catalog.CategoryCushions)},
-		{shop.LampsFilter, "home-decoration/lamps", inCategory(catalog.HomeDecoration(), catalog.CategoryLamps)},
-		{shop.VasesFilter, "home-decoration/vases", inCategory(catalog.HomeDecoration(), catalog.CategoryVases)},
+		{shop.PathWomensFashion, catalog.Fashion()},
+		{shop.PathDresses, catalog.Dresses()},
+		{shop.PathTrousers, catalog.Trousers()},
+		{shop.PathHomeDecoration, catalog.HomeDecoration()},
+		{shop.PathCushions, inCategory(catalog.HomeDecoration(), catalog.CategoryCushions)},
+		{shop.PathLamps, inCategory(catalog.HomeDecoration(), catalog.CategoryLamps)},
+		{shop.PathVases, inCategory(catalog.HomeDecoration(), catalog.CategoryVases)},
 	} {
-		t.Run(tt.listID, func(t *testing.T) {
+		t.Run(tt.path, func(t *testing.T) {
 			t.Parallel()
 
-			assert.Equal(t, tt.listID, tt.filter.ListID())
-			assert.Equal(t, tt.filter.Category, tt.filter.ListName())
-			assert.Equal(t, itemIDs(tt.want), itemIDs(tt.filter.Apply(catalog.All())))
+			l := shop.Category(tt.path, shop.Filters{}, shop.Sorting{})
+			assert.Equal(t, tt.path, l.ID())
+			assert.Equal(t, tt.path, shop.PathOf(l.Category))
+			assert.Equal(t, l.Category, l.Name())
+			assert.Equal(t, itemIDs(tt.want), itemIDs(l.Items))
 		})
 	}
+
+	all := shop.Category(shop.PathAllProducts, shop.Filters{}, shop.Sorting{})
+	assert.Equal(t, shop.AllProductsListID, all.ID())
+	assert.Equal(t, shop.AllProductsListName, all.Name())
+	assert.Equal(t, itemIDs(catalog.All()), itemIDs(all.Items))
+
+	assert.Panics(t, func() { shop.Category("womens-fashion/hats", shop.Filters{}, shop.Sorting{}) })
 
 	assert.Len(t, catalog.Dresses(), 18)
 	assert.Len(t, catalog.Trousers(), 18)
@@ -64,8 +72,10 @@ func TestAffinitySort(t *testing.T) {
 	t.Parallel()
 
 	// a profile that has learned Mira's taste exactly
-	f := journeys.SectionFilter(persona.Mira).Personalize(shop.Profile{Taste: persona.Mira.Affinity, Signals: 1})
-	got := f.Apply(catalog.All())
+	ranked := func() shop.Listing {
+		return shop.Category(shop.PathWomensFashion, journeys.Section(persona.Mira), shop.ByAffinity(shop.Profile{Taste: persona.Mira.Affinity, Signals: 1}))
+	}
+	got := ranked().Items
 
 	require.NotEmpty(t, got)
 
@@ -85,7 +95,7 @@ func TestAffinitySort(t *testing.T) {
 
 	want := itemIDs(got)
 	for range 20 {
-		assert.Equal(t, want, itemIDs(f.Apply(catalog.All())))
+		assert.Equal(t, want, itemIDs(ranked().Items))
 	}
 }
 
@@ -95,22 +105,24 @@ func TestAffinitySort(t *testing.T) {
 func TestNeutralProfileKeepsCatalogOrder(t *testing.T) {
 	t.Parallel()
 
-	got := shop.Filter{Category: catalog.CategoryWomensFashion, Sort: shop.SortAffinity}.Apply(catalog.All())
+	got := shop.Category(shop.PathWomensFashion, shop.Filters{}, shop.Neutral).Items
 	assert.Equal(t, itemIDs(catalog.Fashion()), itemIDs(got))
 }
 
-// TestFilterApply pins that a listing is genuinely the output of its filter, rather than
-// a hand-picked set that could contradict the facets it reports.
-func TestFilterApply(t *testing.T) {
+// narrowed is the dress listing filtered to festive maxi dresses.
+var narrowed = shop.Filters{Occasion: catalog.OccasionFestive, Length: catalog.LengthMaxi}
+
+// TestFilters pins that a listing is genuinely the output of its category and filters,
+// rather than a hand-picked set that could contradict the filters it reports.
+func TestFilters(t *testing.T) {
 	t.Parallel()
 
-	broad := shop.ViewItemList(shop.CategoryFilter)
-	narrow := shop.ViewItemList(shop.NarrowedFilter)
+	listing := shop.Category(shop.PathDresses, narrowed, shop.Neutral)
+	broad := shop.ViewItemList(shop.Category(shop.PathWomensFashion, shop.Filters{}, shop.Neutral))
+	narrow := shop.ViewItemList(listing)
 
-	assert.Equal(t,
-		itemIDs(shop.NarrowedFilter.Apply(catalog.All())),
-		itemIDs(narrow.Params.Items),
-	)
+	assert.Equal(t, itemIDs(listing.Items), itemIDs(narrow.Params.Items))
+	assert.Empty(t, listing.Items[0].ItemListID, "reporting a listing leaves its items untouched")
 
 	assert.Equal(t, len(narrow.Params.Items), narrow.Params.ResultCount)
 	assert.Subset(t, itemIDs(broad.Params.Items), itemIDs(narrow.Params.Items))
@@ -118,17 +130,19 @@ func TestFilterApply(t *testing.T) {
 		"the facets should actually narrow the listing")
 
 	for _, item := range narrow.Params.Items {
-		assert.Equal(t, shop.NarrowedFilter.Occasion, item.Occasion())
-		assert.Equal(t, shop.NarrowedFilter.Length, item.Length())
+		assert.Equal(t, catalog.CategoryDresses, item.Category())
+		assert.Equal(t, narrowed.Occasion, item.Occasion())
+		assert.Equal(t, narrowed.Length, item.Length())
 	}
 }
 
-func TestFilterQuery(t *testing.T) {
+func TestListingQuery(t *testing.T) {
 	t.Parallel()
 
-	assert.Equal(t, "length=maxi&occasion=festive&sort=affinity", shop.NarrowedFilter.Query())
-	assert.Equal(t, "sort=affinity", shop.CategoryFilter.Query())
-	assert.Equal(t, "occasion=business&sort=affinity", journeys.SectionFilter(persona.Kate).Query())
+	assert.Equal(t, "length=maxi&occasion=festive&sort=affinity", shop.Category(shop.PathDresses, narrowed, shop.Neutral).Query())
+	assert.Equal(t, "sort=affinity", shop.Category(shop.PathWomensFashion, shop.Filters{}, shop.Neutral).Query())
+	assert.Equal(t, "occasion=business&sort=affinity", shop.Category(shop.PathWomensFashion, journeys.Section(persona.Kate), shop.Neutral).Query())
+	assert.Empty(t, shop.Category(shop.PathWomensFashion, shop.Filters{}, shop.Sorting{}).Query())
 }
 
 // inCategory is the items of one category, in their order.
