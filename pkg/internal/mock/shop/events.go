@@ -22,13 +22,14 @@ func indexed(items []catalog.Item) []catalog.Item {
 
 // listed returns a copy of items tagged with the list they were surfaced in.
 func listed(listID, listName string, items []catalog.Item) []catalog.Item {
-
-	for i := range items {
-		items[i].ItemListID = listID
-		items[i].ItemListName = listName
+	out := make([]catalog.Item, len(items))
+	for i, item := range items {
+		item.ItemListID = listID
+		item.ItemListName = listName
+		out[i] = item
 	}
 
-	return items
+	return out
 }
 
 // quantity defaults a missing quantity to a single unit.
