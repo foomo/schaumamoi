@@ -72,6 +72,10 @@ export default withMermaid(defineConfig({
 		},
 	},
 	vite: {
+		server: {
+			port: 3000,
+			strictPort: true,
+		},
 		build: {
 			// the exhibits use each product and persona image dozens of times: link them as
 			// files, never inline them as data URIs into every page
