@@ -62,11 +62,11 @@ popularity. Both keep the selections, views and the cart, and make different thi
 still stamps the session and turns the items into a taste, weighed by intent; the popularity still stamps the time only and
 keeps the items' ids, weighed by its own weights.</p>
 <p class="meta">first request: At {{date .Envelope.Stamped.At}} · Session <code>{{.Envelope.SessionID}}</code> · personalization consent {{if .Envelope.Personalization}}granted{{else}}not granted{{end}}</p>
+<h4>{{.Affinity.Name}}</h4>
 <div class="scroll">
 <table class="data trace">
   <thead>
-    <tr><th colspan="4"></th><th colspan="{{len .Affinity.Infusers | plusOne}}">{{.Affinity.Name}}</th><th colspan="{{len .Popularity.Infusers | plusOne}}">{{.Popularity.Name}}</th></tr>
-    <tr><th>#</th><th>event</th><th>list / item</th><th>items</th><th>cut</th>{{range .Affinity.Infusers}}<th><code>{{.Name}}</code></th>{{end}}<th>cut</th>{{range .Popularity.Infusers}}<th><code>{{.Name}}</code></th>{{end}}</tr>
+    <tr><th>#</th><th>event</th><th>list / item</th><th>items</th><th>cut</th>{{range .Affinity.Infusers}}<th><code>{{.Name}}</code></th>{{end}}</tr>
   </thead>
   <tbody>
   {{range .Trace}}
@@ -77,6 +77,25 @@ keeps the items' ids, weighed by its own weights.</p>
     <td>{{.Items}}</td>
     <td>{{if .Affinity.Kept}}keep{{else}}<span class="muted">cut</span>{{end}}</td>
     {{if .Affinity.Kept}}{{range .Affinity.Steps}}<td>{{.}}</td>{{end}}{{else}}<td colspan="{{len $.Affinity.Infusers}}" class="muted">never infused</td>{{end}}
+  </tr>
+  {{end}}
+</tbody>
+</table>
+</div>
+
+<h4>{{.Popularity.Name}}</h4>
+<div class="scroll">
+<table class="data trace">
+  <thead>
+    <tr><th>#</th><th>event</th><th>list / item</th><th>items</th><th>cut</th>{{range .Popularity.Infusers}}<th><code>{{.Name}}</code></th>{{end}}</tr>
+  </thead>
+  <tbody>
+  {{range .Trace}}
+  <tr>
+    <td>{{.N}}</td>
+    <td><code>{{.Event}}</code></td>
+    <td>{{.Subject}}</td>
+    <td>{{.Items}}</td>
     <td>{{if .Popularity.Kept}}keep{{else}}<span class="muted">cut</span>{{end}}</td>
     {{if .Popularity.Kept}}{{range .Popularity.Steps}}<td>{{.}}</td>{{end}}{{else}}<td colspan="{{len $.Popularity.Infusers}}" class="muted">never infused</td>{{end}}
   </tr>
