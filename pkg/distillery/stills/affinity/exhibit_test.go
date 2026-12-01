@@ -267,6 +267,8 @@ func TestExhibit(t *testing.T) {
 	t.Logf("wrote %s", filepath.Join(docs.Dir(), docs.FragmentDir, "affinity.md"))
 }
 
+// nearestPersona is the persona whose taste a vector is closest to, by cosine, ties
+// broken by name so the result is stable.
 func nearestPersona(aff personalization.Vector) persona.Persona {
 	var (
 		best  persona.Persona
@@ -274,7 +276,7 @@ func nearestPersona(aff personalization.Vector) persona.Persona {
 	)
 
 	for i, p := range persona.All() {
-		if v := aff.Cosine(p.Affinity); i == 0 || v > score {
+		if v := aff.Cosine(p.Affinity); i == 0 || v > score || (v == score && p.Name < best.Name) {
 			best, score = p, v
 		}
 	}
