@@ -6,6 +6,7 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/foomo/schaumamoi/pkg/distillery/stills/affinity"
 	"github.com/foomo/schaumamoi/pkg/internal/docs"
@@ -27,6 +28,7 @@ func TestExhibitIsOneHTMLBlock(t *testing.T) {
 		"Fade": affinity.DefaultFade, "HalfLife": 13.5, "AfterVisit": 60.0, "AfterWeek": 17.0,
 		"Curve": chart, "StrongReads": chart, "StrongDetect": chart, "GentleReads": chart, "GentleDetect": chart,
 		"StrongChoices": 1, "StrongCollapse": 0, "GentleCollapse": 0, "Compare": []struct{}{}, "Intents": []struct{}{}, "Keep": 1000,
+		"Readings": map[string]any{"BaseTime": time.Time{}, "Threshold": personalization.Value(0.9), "DrawOffAge": 10},
 	}
 
 	require.NoError(t, docs.Exhibit("affinity", data, nil))
@@ -87,6 +89,7 @@ func TestTablesHaveSections(t *testing.T) {
 		"Fade": affinity.DefaultFade, "HalfLife": 13.5, "AfterVisit": 60.0, "AfterWeek": 17.0,
 		"Curve": chart, "StrongReads": chart, "StrongDetect": chart, "GentleReads": chart, "GentleDetect": chart,
 		"StrongChoices": 1, "StrongCollapse": 0, "GentleCollapse": 0, "Compare": []struct{}{}, "Intents": []struct{}{}, "Keep": 1000,
+		"Readings": map[string]any{"BaseTime": time.Time{}, "Threshold": personalization.Value(0.9), "DrawOffAge": 10},
 	}
 	require.NoError(t, docs.Exhibit("affinity", data, nil))
 

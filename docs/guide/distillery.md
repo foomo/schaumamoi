@@ -50,6 +50,14 @@ still.DrawOff(rule)                // and on request
   so recency (decay, fading) is computed when distilling, with "now" handed in rather
   than read off the clock.
 
+## How the still works, step by step
+
+The affinity still, set up and fed one of Kate's visits, request by request: what its cut
+keeps, what each infuser adds, and what its recipes make of it.
+
+<!-- written by the tests: TestExhibit renders it into docs/.exhibits/ -->
+<!--@include: ../.exhibits/distillery.md-->
+
 ## Drawing off
 
 What goes in doesn't have to stay. A `Rule` decides, event by event, what the still
@@ -150,5 +158,5 @@ how far their visits get) go under `stills/`, next to `affinity`.
 - **Draw off:** it holds the newest `DefaultKeep` (1000) choices, and draws off the rest
   after every feed.
 
-The [distillery exhibit](/exhibits/distillery) draws this setup from the code and traces
-one visit through it, request by request.
+The [step-by-step trace](#how-the-still-works-step-by-step) above draws this setup from the code,
+and the [affinity still exhibit](/exhibits/affinity) shows what it reads back from traffic.

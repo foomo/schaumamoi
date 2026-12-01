@@ -2,15 +2,22 @@
 {{define "who"}}<img class="avatar small" src="{{img .ImagePath}}" alt="{{.Name}}" title="{{.Name}}">{{end}}
 
 {{define "body"}}
-<h1>Affinity vector</h1>
-<p class="lede">Shown by <code>TestExhibit</code> in <code>pkg/distillery/stills/affinity</code>. The personalization vector is what the
-affinity still distills from a shopper's choices — selections, views and carts — and what the shop ranks every category
-with. This exhibit shows how <code>Fade.Vector</code> lets it follow a shopper whose intent changes: how fast the past
-fades, when the change detection steps in, and what the vector reads as along the way. The histories are the shape
-<code>TestIntentPicksUpQuickly</code> checks: a visit every two days, the persona changing every six visits.</p>
-<nav><a href="#fade">The fade</a><a href="#strong">Strong changes</a><a href="#gentle">A gentle change</a><a href="#intent">Changing intent</a><a href="#compare">Against flat and time decay</a></nav>
+<h1>Affinity still</h1>
+<p class="lede">Shown by <code>TestExhibit</code> in <code>pkg/distillery/stills/affinity</code>: the still the shop ranks with. It keeps a
+shopper's choices (selections, views and carts) and cuts everything else; it infuses each with its time, its session
+and its taste, weighed by intent; it holds the newest {{.Keep}} and draws off the rest. In three parts: what it reads
+from a shopper's traffic, how its vector follows an intent that changes, and what drawing off does to it.</p>
+<nav><a href="#reads">What it reads</a><a href="#session">One session</a><a href="#month">Steady month</a><a href="#drift">Drift</a><a href="#detour">Detour</a><a href="#consent">Consent</a><a href="#follows">Following intent</a><a href="#fade">Fade</a><a href="#strong">Strong changes</a><a href="#gentle">A gentle change</a><a href="#intent">Changing intent</a><a href="#compare">Against flat and time decay</a><a href="#drawoff">Drawing off</a></nav>
 
-<h2 id="fade">The fade</h2>
+{{template "readings" .Readings}}
+
+<h2 id="follows">Following intent</h2>
+<p class="note">The personalization vector is what the still distills with <code>Fade.Vector</code>, and what the shop ranks
+every category with. How it follows a shopper whose intent changes: how fast the past fades, when the change detection
+steps in, and what the vector reads as along the way. The histories are the shape <code>TestIntentPicksUpQuickly</code>
+checks: a visit every two days, the persona changing every six visits.</p>
+
+<h2 id="fade">Fade</h2>
 <p class="note">Every choice fades everything before it by the same factor, so recency is counted in choices, not in
 time: a shopper who comes back after three weeks is not a stranger. The still holds only the newest {{.Keep}} choices,
 drawing off the rest, far beyond what the mock data reach. A visit has about ten choices.</p>
@@ -78,4 +85,6 @@ as the calendar allows; the fade follows the choices.</p>
 </tbody>
 </table>
 </div>
+
+{{template "drawoff" .Readings}}
 {{end}}

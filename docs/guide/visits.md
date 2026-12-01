@@ -46,6 +46,6 @@ the gap, nearer its top. The within-phase side is the tight one: a shopper doesn
 the same products every visit, so even one taste's visits differ.
 
 Phases need sessions. A still stamped with its time but not its session is one
-undivided visit, with nothing to split (`TestPhasesNeedSessions`). The
-[distillery exhibit](/exhibits/distillery) shows phases for steady months, every drift,
-a detour and a consent cut.
+undivided visit, with nothing to split (`TestPhasesNeedSessions`). The [affinity still
+exhibit](/exhibits/affinity#reads) shows phases for steady months, every drift, a detour
+and a consent cut.

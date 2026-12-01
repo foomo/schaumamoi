@@ -1,6 +1,6 @@
 ---
-title: "Affinity vector"
-description: "How the personalization vector fades and follows a shopper whose intent changes — checked visit by visit on long histories — and how that compares to a flat sum and a decay by time."
+title: "Affinity still"
+description: "The still the shop ranks with: what it reads from a shopper's traffic, how its vector follows an intent that changes, and what drawing off does to it."
 pageClass: exhibit-page
 aside: false
 editLink: false

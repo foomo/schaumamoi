@@ -58,7 +58,7 @@ var Exhibits = []ExhibitInfo{
 	{Name: "rankings", Page: "guide/test-shop/rankings"},
 	{Name: "shop", Page: "exhibits/shop"},
 	{Name: "journeys", Page: "exhibits/journeys"},
-	{Name: "distillery", Page: "exhibits/distillery"},
+	{Name: "distillery", Page: "guide/distillery"},
 	{Name: "affinity", Page: "exhibits/affinity"},
 }
 

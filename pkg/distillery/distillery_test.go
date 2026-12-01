@@ -26,9 +26,7 @@ type (
 	testEvent   = sesamy.Event[any]
 	testInfused = affinity.Infused
 	testInfuser = affinity.Infuser
-	testCut     = affinity.Cut
 	testConfig  = distillery.Config[envelope, any, infusion]
-	testStill   = affinity.Still
 )
 
 var (
@@ -39,7 +37,6 @@ var (
 	choices          = affinity.Choices
 	newAffinityStill = affinity.New
 	flat             = affinity.Flat
-	decayed          = affinity.Decayed
 )
 
 // kateJourney is the stream the still will actually see: heterogeneous GA4 events

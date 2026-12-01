@@ -85,9 +85,9 @@ next to the test that checks it.
 - [Catalog](/guide/test-shop/catalog) and [Personas](/guide/test-shop/personas), at the top of
   their guide pages, and [Shop](/exhibits/shop) and [Journeys](/exhibits/journeys): the test
   shop, package by package
-- [Distillery](/exhibits/distillery): how a still works, what it distills from the
-  traffic, and what drawing off does to it
-- [Affinity vector](/exhibits/affinity): how the personalization vector fades and follows a
-  changing intent
+- [Distillery](/guide/distillery#how-the-still-works-step-by-step), in its guide: how a still works, step
+  by step
+- [Affinity still](/exhibits/affinity): what it reads from a shopper's traffic, how its vector
+  follows a changing intent, and what drawing off does to it
 
 *Schau ma moi*: Bavarian for "let's have a look". Or, at a distillery, a taste.

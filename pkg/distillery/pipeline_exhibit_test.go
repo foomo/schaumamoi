@@ -79,7 +79,7 @@ func funcName(fn any) string {
 // request by request, each under its own envelope. It returns an error naming any
 // infuser the docs do not cover.
 func pipeline(label string, session wire.Session) (pipelineSection, error) {
-	s := pipelineSection{Recipes: recipes, Keep: affinity.DefaultKeep, Batch: label, Envelope: envelopeOf(session[0])}
+	s := pipelineSection{Recipes: recipes, Keep: affinity.DefaultKeep, Batch: label, Envelope: envelope(session[0])}
 
 	for _, d := range affinityInfusers {
 		name := funcName(d)
@@ -93,7 +93,7 @@ func pipeline(label string, session wire.Session) (pipelineSection, error) {
 	}
 
 	for n, hit := range session {
-		env, e := envelopeOf(hit), hit.Events[0]
+		env, e := envelope(hit), hit.Events[0]
 
 		var p shop.ItemListParams // every event here carries its items under "items"
 		_ = e.DecodeParams(&p)
@@ -165,4 +165,11 @@ func strongest(m personalization.Vector, n int) string {
 	}
 
 	return strings.Join(parts, ", ")
+}
+
+// consented is the consent cut the trace shows next to the affinity still's own: it keeps
+// only events from batches whose shopper consented to personalization — a cut by where an
+// event came from rather than by what it is, which only the envelope can answer.
+func consented(env envelope, _ testEvent) bool {
+	return env.Personalization()
 }

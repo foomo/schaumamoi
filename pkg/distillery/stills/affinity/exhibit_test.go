@@ -262,6 +262,7 @@ func TestExhibit(t *testing.T) {
 		"GentleCollapse": gentle.collapses(),
 		"Compare":        compare(t, k, s, l, m),
 		"Intents":        intentRows(t),
+		"Readings":       readings(t),
 	}, nil))
 
 	t.Logf("wrote %s", filepath.Join(docs.Dir(), docs.FragmentDir, "affinity.md"))

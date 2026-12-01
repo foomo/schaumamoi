@@ -1,9 +1,8 @@
 {{define "pipeline"}}
-<h2 id="pipeline">How the still works</h2>
-<p class="note">A still is set up once, with a cut and a chain of infusers, and then only ever does two things:
-<code>Feed</code> it a batch, which cuts and infuses each event exactly once as it arrives, and <code>Distill</code> it with a
-recipe, which hands the infused events to the recipe and returns whatever spirit it makes — a pure read, as often as you like. The infusers
-below are read off the chain the tests use, in order.</p>
+<p class="lede">Shown by <code>TestExhibit</code> in <code>pkg/distillery</code>, with the affinity still as the example: its cut, its
+infusers read off its chain in order, its draw-off, and its recipes. A still is set up once and then only ever does two
+things: <code>Feed</code> it a batch, which cuts and infuses each event exactly once as it arrives, and <code>Distill</code>
+it with a recipe, a pure read, as often as you like.</p>
 <div class="flow">
   <div class="stage">
     <h4>1 · A request</h4>
