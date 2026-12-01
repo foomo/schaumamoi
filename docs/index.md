@@ -91,5 +91,7 @@ next to the test that checks it.
   follows a changing intent, and what drawing off does to it
 - [Popularity still](/exhibits/popularity): the whole test shop's traffic ranked by popularity,
   faded and not, and what a shorter window draws off
+- [Coviews still](/exhibits/coviews): which products the whole test shop's traffic viewed
+  together, and what each persona's favourite was viewed with
 
 *Schau ma moi*: Bavarian for "let's have a look". Or, at a distillery, a taste.
