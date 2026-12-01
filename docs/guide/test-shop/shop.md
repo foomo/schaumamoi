@@ -73,7 +73,6 @@ a neutral ranking shows as 0:
 ```json
 "params": {
   "item_list_id": "womens-fashion",
-  "filter_category": "Women's Fashion",
   "filter_occasion": "business",
   "sort_by": "affinity",
   "personalized": true,

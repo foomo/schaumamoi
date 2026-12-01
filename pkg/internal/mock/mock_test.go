@@ -225,7 +225,7 @@ func TestItemListParamsDecode(t *testing.T) {
 
 	assert.Equal(t, shop.PathWomensFashion, p.ItemListID)
 	assert.NotEmpty(t, p.Items)
-	assert.Equal(t, catalog.CategoryWomensFashion, p.FilterCategory)
+	assert.Equal(t, catalog.CategoryWomensFashion, p.ItemListName)
 	assert.Equal(t, catalog.OccasionBusiness, p.FilterOccasion)
 	assert.Equal(t, shop.SortAffinity, p.SortBy)
 	assert.True(t, p.Personalized)

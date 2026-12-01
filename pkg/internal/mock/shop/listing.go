@@ -268,7 +268,6 @@ type ItemListParams struct {
 	ItemListName string         `json:"item_list_name,omitempty"`
 	Items        []catalog.Item `json:"items,omitempty"`
 
-	FilterCategory string  `json:"filter_category,omitempty"`
 	FilterOccasion string  `json:"filter_occasion,omitempty"`
 	FilterLength   string  `json:"filter_length,omitempty"`
 	FilterColour   string  `json:"filter_colour,omitempty"`

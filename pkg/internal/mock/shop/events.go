@@ -72,7 +72,6 @@ func ViewItemList(l Listing) sesamy.Event[ItemListParams] {
 		ItemListID:     l.ID(),
 		ItemListName:   l.Name(),
 		Items:          items,
-		FilterCategory: l.Category,
 		FilterOccasion: l.Filters.Occasion,
 		FilterLength:   l.Filters.Length,
 		FilterColour:   l.Filters.Colour,

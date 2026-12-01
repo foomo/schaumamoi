@@ -836,7 +836,6 @@
               }
             }
           ],
-          "filter_category": "Women's Fashion",
           "sort_by": "affinity",
           "personalized": true,
           "taste_signals": 0,
@@ -1322,7 +1321,6 @@
               }
             }
           ],
-          "filter_category": "Trousers",
           "sort_by": "affinity",
           "personalized": true,
           "taste_signals": 1,
@@ -1816,7 +1814,6 @@
               }
             }
           ],
-          "filter_category": "Dresses",
           "sort_by": "affinity",
           "personalized": true,
           "taste_signals": 2,
@@ -2168,7 +2165,6 @@
               }
             }
           ],
-          "filter_category": "Women's Fashion",
           "filter_occasion": "business",
           "sort_by": "affinity",
           "personalized": true,
@@ -3163,7 +3159,6 @@
               }
             }
           ],
-          "filter_category": "Women's Fashion",
           "sort_by": "affinity",
           "personalized": true,
           "taste_signals": 6,
@@ -3594,7 +3589,6 @@
               }
             }
           ],
-          "filter_category": "Home Decoration",
           "sort_by": "affinity",
           "personalized": true,
           "taste_signals": 7,
@@ -3790,7 +3784,6 @@
               }
             }
           ],
-          "filter_category": "Lamps",
           "sort_by": "affinity",
           "personalized": true,
           "taste_signals": 8,

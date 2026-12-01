@@ -837,7 +837,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 0,
@@ -1322,7 +1321,6 @@
                 }
               }
             ],
-            "filter_category": "Trousers",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 1,
@@ -1815,7 +1813,6 @@
                 }
               }
             ],
-            "filter_category": "Dresses",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 2,
@@ -2157,7 +2154,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "filter_occasion": "casual",
             "sort_by": "affinity",
             "personalized": true,
@@ -3100,7 +3096,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 5,
@@ -3530,7 +3525,6 @@
                 }
               }
             ],
-            "filter_category": "Home Decoration",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 6,
@@ -3726,7 +3720,6 @@
                 }
               }
             ],
-            "filter_category": "Cushions",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 7,
@@ -5862,7 +5855,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 9,
@@ -6346,7 +6338,6 @@
                 }
               }
             ],
-            "filter_category": "Trousers",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 10,
@@ -6838,7 +6829,6 @@
                 }
               }
             ],
-            "filter_category": "Dresses",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 11,
@@ -7180,7 +7170,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "filter_occasion": "casual",
             "sort_by": "affinity",
             "personalized": true,
@@ -8123,7 +8112,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 14,
@@ -8553,7 +8541,6 @@
                 }
               }
             ],
-            "filter_category": "Home Decoration",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 15,
@@ -8749,7 +8736,6 @@
                 }
               }
             ],
-            "filter_category": "Cushions",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 16,
@@ -10885,7 +10871,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 18,
@@ -11370,7 +11355,6 @@
                 }
               }
             ],
-            "filter_category": "Trousers",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 19,
@@ -11862,7 +11846,6 @@
                 }
               }
             ],
-            "filter_category": "Dresses",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 20,
@@ -12204,7 +12187,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "filter_occasion": "casual",
             "sort_by": "affinity",
             "personalized": true,
@@ -13196,7 +13178,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 24,
@@ -13625,7 +13606,6 @@
                 }
               }
             ],
-            "filter_category": "Home Decoration",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 25,
@@ -13821,7 +13801,6 @@
                 }
               }
             ],
-            "filter_category": "Cushions",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 26,
@@ -15957,7 +15936,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 28,
@@ -16441,7 +16419,6 @@
                 }
               }
             ],
-            "filter_category": "Trousers",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 29,
@@ -16933,7 +16910,6 @@
                 }
               }
             ],
-            "filter_category": "Dresses",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 30,
@@ -17275,7 +17251,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "filter_occasion": "casual",
             "sort_by": "affinity",
             "personalized": true,
@@ -18220,7 +18195,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 33,
@@ -18650,7 +18624,6 @@
                 }
               }
             ],
-            "filter_category": "Home Decoration",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 34,
@@ -18846,7 +18819,6 @@
                 }
               }
             ],
-            "filter_category": "Cushions",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 35,
@@ -20982,7 +20954,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 37,
@@ -21467,7 +21438,6 @@
                 }
               }
             ],
-            "filter_category": "Trousers",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 38,
@@ -21960,7 +21930,6 @@
                 }
               }
             ],
-            "filter_category": "Dresses",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 39,
@@ -22302,7 +22271,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "filter_occasion": "casual",
             "sort_by": "affinity",
             "personalized": true,
@@ -23247,7 +23215,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 42,
@@ -23677,7 +23644,6 @@
                 }
               }
             ],
-            "filter_category": "Home Decoration",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 43,
@@ -23869,7 +23835,6 @@
                 }
               }
             ],
-            "filter_category": "Vases",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 44,
@@ -26005,7 +25970,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 46,
@@ -26490,7 +26454,6 @@
                 }
               }
             ],
-            "filter_category": "Trousers",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 47,
@@ -26983,7 +26946,6 @@
                 }
               }
             ],
-            "filter_category": "Dresses",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 48,
@@ -27325,7 +27287,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "filter_occasion": "casual",
             "sort_by": "affinity",
             "personalized": true,
@@ -28270,7 +28231,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 51,
@@ -28700,7 +28660,6 @@
                 }
               }
             ],
-            "filter_category": "Home Decoration",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 52,
@@ -28892,7 +28851,6 @@
                 }
               }
             ],
-            "filter_category": "Vases",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 53,
@@ -31028,7 +30986,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 55,
@@ -31513,7 +31470,6 @@
                 }
               }
             ],
-            "filter_category": "Trousers",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 56,
@@ -32006,7 +31962,6 @@
                 }
               }
             ],
-            "filter_category": "Dresses",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 57,
@@ -32348,7 +32303,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "filter_occasion": "casual",
             "sort_by": "affinity",
             "personalized": true,
@@ -33337,7 +33291,6 @@
                 }
               }
             ],
-            "filter_category": "Women's Fashion",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 61,
@@ -33766,7 +33719,6 @@
                 }
               }
             ],
-            "filter_category": "Home Decoration",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 62,
@@ -33958,7 +33910,6 @@
                 }
               }
             ],
-            "filter_category": "Vases",
             "sort_by": "affinity",
             "personalized": true,
             "taste_signals": 63,

@@ -354,7 +354,13 @@ func assertSortedBy(t *testing.T, list shop.ItemListParams, prof shop.Profile, l
 		assert.GreaterOrEqual(t, prev, cur, "%s: %s ranked above %s", label, list.Items[i-1].ItemID, list.Items[i].ItemID)
 	}
 
-	want := shop.Category(shop.PathOf(list.FilterCategory), shop.Filters{Occasion: list.FilterOccasion}, shop.Sorting{}).Items
+	// the list id is the category's path, except at the root of the tree
+	path := list.ItemListID
+	if path == shop.AllProductsListID {
+		path = shop.PathAllProducts
+	}
+
+	want := shop.Category(path, shop.Filters{Occasion: list.FilterOccasion}, shop.Sorting{}).Items
 	slices.SortStableFunc(want, func(a, b catalog.Item) int {
 		if c := cmp.Compare(catalog.Score(prof.Taste, b), catalog.Score(prof.Taste, a)); c != 0 {
 			return c
@@ -471,7 +477,6 @@ func TestJourneyEndsOnAllProducts(t *testing.T) {
 				require.Equal(t, shop.AllProductsListID, final.ItemListID, name)
 				assert.Equal(t, sesamy.EventNameViewItemList, events[len(events)-1].Name, "%s ends on a listing", name)
 				assert.Equal(t, shop.AllProductsListName, final.ItemListName, name)
-				assert.Empty(t, final.FilterCategory, name)
 				require.Len(t, final.Items, len(catalog.All()), name)
 
 				for _, category := range chosenCategories(t, events) {
