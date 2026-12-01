@@ -25,4 +25,4 @@ run = ["bun install --frozen-lockfile", "bun run build"]
 description = "Serve the documentation site with live reload"
 depends = ["docs:generate"]
 dir = "docs"
-run = ["bun install --frozen-lockfile", "bun run dev"]
+run = ["bun install --frozen-lockfile", "bun run dev --host"]
