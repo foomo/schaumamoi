@@ -164,7 +164,7 @@ func names(order []persona.Persona) string {
 	return out
 }
 
-// intentRow is one long history as the vector report shows it: every visit's reading,
+// intentRow is one long history as the affinity vector exhibit shows it: every visit's reading,
 // with the first visit of each new intent marked.
 type intentRow struct {
 	Visits []intentVisit

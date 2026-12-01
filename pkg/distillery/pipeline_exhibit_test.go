@@ -14,10 +14,10 @@ import (
 	"github.com/foomo/schaumamoi/pkg/personalization"
 )
 
-// The pipeline section of the still report: how the still is set up and what it does
+// The pipeline section of the distillery exhibit: how the still is set up and what it does
 // to one batch. The infuser chain is read off affinityInfusers and the trace is run
 // through it, so both stay true to the code; only the one-line docs are written here,
-// and an infuser without one fails the report.
+// and an infuser without one fails the exhibit.
 
 // stage is one named step of the pipeline with a line saying what it does.
 type stage struct {
@@ -31,7 +31,7 @@ var infuserDocs = map[string]string{
 	"WeighByIntent": "scales that by how deliberate the choice is — select and view 1, the cart 3",
 }
 
-// recipes are the questions the tests ask of one still, in the order the report uses them.
+// recipes are the questions the tests ask of one still, in the order the exhibit uses them.
 var recipes = []stage{
 	{"Fade.Vector", "the personalization vector the shop ranks every category with: faded per event, collapsing its past on a strong change of intent"},
 	{"Flat", "taste, summed in full"},
@@ -67,7 +67,7 @@ type pipelineSection struct {
 	Trace    []traceRow
 }
 
-// funcName is a function's own name, without its package — how the report labels a
+// funcName is a function's own name, without its package — how the exhibit labels a
 // infuser it read off the chain.
 func funcName(fn any) string {
 	name := runtime.FuncForPC(reflect.ValueOf(fn).Pointer()).Name()
