@@ -118,3 +118,11 @@
 .exhibit details.table-view summary { color: var(--muted); cursor: pointer; }
 .exhibit details.table-view table { margin-top: 6px; }
 .exhibit details.table-view td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* the pipeline: stages stacked top to bottom, each comparing two stills side by side */
+.exhibit .flow.stack { flex-direction: column; flex-wrap: nowrap; }
+.exhibit .flow.stack .stage { flex: 0 0 auto; }
+.exhibit .flow.stack .arrow { align-self: center; line-height: 1; }
+.exhibit .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.exhibit .pair > * { margin: 0; }
+@media (max-width: 640px) { .exhibit .pair { grid-template-columns: 1fr; } }

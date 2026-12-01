@@ -1,57 +1,73 @@
 {{define "pipeline"}}
-<p class="lede">Shown by <code>TestExhibit</code> in <code>pkg/distillery</code>, with the affinity still as the example: its cut, its
-infusers read off its chain in order, its draw-off, and its recipes. A still is set up once and then only ever does two
-things: <code>Feed</code> it a batch, which cuts and infuses each event exactly once as it arrives, and <code>Distill</code>
-it with a recipe, a pure read, as often as you like.</p>
-<div class="flow">
-  <div class="stage">
-    <h4>1 · A request</h4>
-    <p>One mpv2 request per interaction, as the client sends it: its event, and an <b>envelope</b> — what upstream knows beyond the event. A visit is many requests under one session id.</p>
-    <p class="meta">envelope: <code>At</code> · <code>Session</code> · <code>Personalization</code> consent</p>
+<p class="lede">Shown by <code>TestExhibit</code> in <code>pkg/distillery</code>. One mechanism, two stills: the <b>affinity
+still</b>, which learns one shopper's taste, and the <b>popularity still</b>, which counts every shopper's choices. Both are
+set up once and then only ever do two things: <code>Feed</code> them a batch, which cuts and infuses each event exactly once as
+it arrives, and <code>Distill</code> them with a recipe, a pure read, as often as you like. Fed the same visit, they keep
+different things, make different things of what they keep, forget differently, and answer different questions.</p>
+<nav><a href="#pipeline-setup">Two stills, one mechanism</a><a href="#pipeline-trace">One visit through both</a><a href="#pipeline-visit">What each distills</a><a href="#pipeline-month">At scale</a></nav>
+
+<h3 id="pipeline-setup">Two stills, one mechanism</h3>
+<p class="note">The same six stages, left the affinity still, right the popularity still. The infusers are read off each
+still's chain, in order.</p>
+<div class="flow stack">
+  <div class="stage wide">
+    <h4>1 · Fed</h4>
+    <p>One mpv2 request per interaction, as the client sends it: its event, and an <b>envelope</b>, what upstream knows
+    beyond the event (time, session, consent).</p>
+    <div class="pair"><p class="meta"><b>{{.Affinity.Name}}</b>: {{.Affinity.Fed}}</p><p class="meta"><b>{{.Popularity.Name}}</b>: {{.Popularity.Fed}}</p></div>
   </div>
-  <div class="arrow">→</div>
-  <div class="stage">
+  <div class="arrow">↓</div>
+  <div class="stage wide">
     <h4>2 · Cut</h4>
     <p><code>Config.Cut</code> keeps or cuts each event. It sees the envelope, so it can cut by where an event came from as
     well as by what it is.</p>
-    <p class="meta">affinity still: keeps selections, views and carts — nothing else, no category listings · consent still: those, and only from batches with personalization consent</p>
+    <div class="pair"><p class="meta"><b>{{.Affinity.Name}}</b>: {{.Affinity.Cut}}</p><p class="meta"><b>{{.Popularity.Name}}</b>: {{.Popularity.Cut}}</p></div>
   </div>
-  <div class="arrow">→</div>
+  <div class="arrow">↓</div>
   <div class="stage wide">
     <h4>3 · Infusers, in order, once per event</h4>
-    <ol>{{range .Infusers}}<li><code>{{.Name}}</code> — {{.Doc}}</li>{{end}}</ol>
-    <p class="meta">each starts from what the one before returned; the envelope is dropped after this step</p>
+    <p>Each starts from what the one before returned; the envelope is dropped after this step.</p>
+    <div class="pair">
+      <div><p class="meta"><b>{{.Affinity.Name}}</b></p><ol>{{range .Affinity.Infusers}}<li><code>{{.Name}}</code> — {{.Doc}}</li>{{end}}</ol></div>
+      <div><p class="meta"><b>{{.Popularity.Name}}</b></p><ol>{{range .Popularity.Infusers}}<li><code>{{.Name}}</code> — {{.Doc}}</li>{{end}}</ol></div>
+    </div>
   </div>
-  <div class="arrow">→</div>
-  <div class="stage">
+  <div class="arrow">↓</div>
+  <div class="stage wide">
     <h4>4 · The still</h4>
-    <p>Kept events with their infusion, in arrival order: <code>Infused{Event, Infusion}</code>, where the
-    infusion is <code>At · Session · Affinity</code>. Never rewritten; only drawn off.</p>
+    <p>Kept events with their infusion, in arrival order: <code>Infused{Event, Infusion}</code>. Never rewritten; only drawn off.</p>
+    <div class="pair"><p class="meta"><b>{{.Affinity.Name}}</b>: {{.Affinity.Infusion}}</p><p class="meta"><b>{{.Popularity.Name}}</b>: {{.Popularity.Infusion}}</p></div>
   </div>
-  <div class="arrow">→</div>
-  <div class="stage">
+  <div class="arrow">↓</div>
+  <div class="stage wide">
     <h4>5 · Draw off</h4>
-    <p>A <code>Rule</code> selects what the still should no longer hold: by position, name, time or session, composed with
-    <code>Any</code>, <code>All</code> and <code>Not</code>. It runs as a standing policy after every feed, and on request.</p>
-    <p class="meta">affinity still: keeps the newest {{.Keep}} choices · on request, e.g. <code>InSession(id)</code> to forget a visit</p>
+    <p>A <code>Rule</code> selects what the still should no longer hold, composed with <code>Any</code>, <code>All</code> and
+    <code>Not</code>: as a standing policy after every feed, and on request.</p>
+    <div class="pair"><p class="meta"><b>{{.Affinity.Name}}</b>: {{.Affinity.DrawOff}}</p><p class="meta"><b>{{.Popularity.Name}}</b>: {{.Popularity.DrawOff}}</p></div>
   </div>
-  <div class="arrow">→</div>
-  <div class="stage">
+  <div class="arrow">↓</div>
+  <div class="stage wide">
     <h4>6 · Recipes</h4>
-    <ul>{{range .Recipes}}<li><code>{{.Name}}</code> — {{.Doc}}</li>{{end}}</ul>
-    <p class="meta">anything relative to now, like decay, happens here and nowhere earlier</p>
+    <p>Anything relative to now, like decay, happens here and nowhere earlier.</p>
+    <div class="pair">
+      <div><p class="meta"><b>{{.Affinity.Name}}</b></p><ul>{{range .Affinity.Recipes}}<li><code>{{.Name}}</code> — {{.Doc}}</li>{{end}}</ul></div>
+      <div><p class="meta"><b>{{.Popularity.Name}}</b></p><ul>{{range .Popularity.Recipes}}<li><code>{{.Name}}</code> — {{.Doc}}</li>{{end}}</ul></div>
+    </div>
   </div>
 </div>
 
-<h3 style="margin-top:20px">One visit, request by request</h3>
-<p class="note">{{.Batch}}, run through the chain above one infuser at a time. Each column is what that infuser made
-of the event: the envelope stamped on, the taste its items carry — one vector, dresses, trousers and lamps alike — and
-finally the weight it is scaled by: a selection in full, the cart three times over. Category listings never get that far: the
-affinity still keeps only the choices it learns from, and cuts everything else at the door.</p>
+<h3 id="pipeline-trace">One visit, request by request, through both</h3>
+<p class="note">{{.Batch}}, fed to both stills. Both cut the category listings: what the shop offered is neither a taste nor
+popularity. Both keep the selections, views and the cart, and make different things of the same event: the affinity
+still stamps the session and turns the items into a taste, weighed by intent; the popularity still stamps the time only and
+keeps the items' ids, weighed by its own weights.</p>
 <p class="meta">first request: At {{date .Envelope.Stamped.At}} · Session <code>{{.Envelope.SessionID}}</code> · personalization consent {{if .Envelope.Personalization}}granted{{else}}not granted{{end}}</p>
 <div class="scroll">
 <table class="data trace">
-  <thead><tr><th>#</th><th>event</th><th>list / item</th><th>items</th><th>affinity cut</th><th>consent cut</th>{{range .Infusers}}<th><code>{{.Name}}</code></th>{{end}}</tr></thead>
+  <thead>
+    <tr><th colspan="4"></th><th colspan="{{len .Affinity.Infusers | plusOne}}">{{.Affinity.Name}}</th><th colspan="{{len .Popularity.Infusers | plusOne}}">{{.Popularity.Name}}</th></tr>
+    <tr><th>#</th><th>event</th><th>list / item</th><th>items</th><th>cut</th>{{range .Affinity.Infusers}}<th><code>{{.Name}}</code></th>{{end}}<th>cut</th>{{range .Popularity.Infusers}}<th><code>{{.Name}}</code></th>{{end}}</tr>
+  </thead>
   <tbody>
   {{range .Trace}}
   <tr>
@@ -59,12 +75,45 @@ affinity still keeps only the choices it learns from, and cuts everything else a
     <td><code>{{.Event}}</code></td>
     <td>{{.Subject}}</td>
     <td>{{.Items}}</td>
-    <td>{{if .Kept}}keep{{else}}<span class="muted">cut</span>{{end}}</td>
-    <td>{{if .Consent}}keep{{else}}cut{{end}}</td>
-    {{if .Kept}}{{range .Steps}}<td>{{.Summary}}</td>{{end}}{{else}}<td colspan="{{len $.Infusers}}" class="muted">not kept — never infused, never stored</td>{{end}}
+    <td>{{if .Affinity.Kept}}keep{{else}}<span class="muted">cut</span>{{end}}</td>
+    {{if .Affinity.Kept}}{{range .Affinity.Steps}}<td>{{.}}</td>{{end}}{{else}}<td colspan="{{len $.Affinity.Infusers}}" class="muted">never infused</td>{{end}}
+    <td>{{if .Popularity.Kept}}keep{{else}}<span class="muted">cut</span>{{end}}</td>
+    {{if .Popularity.Kept}}{{range .Popularity.Steps}}<td>{{.}}</td>{{end}}{{else}}<td colspan="{{len $.Popularity.Infusers}}" class="muted">never infused</td>{{end}}
   </tr>
   {{end}}
 </tbody>
 </table>
+</div>
+
+<h3 id="pipeline-visit">What each distills from that visit</h3>
+<p class="note">The same kept events, two recipes, two different answers: who the shopper is, and what is popular.</p>
+<div class="grid">
+  <div class="card">
+    <h4>{{.Affinity.Name}} · <code>Fade.Vector</code></h4>
+    <p class="meta">reads as <b>{{.VisitTaste.Reads.Name}}</b> <img class="avatar small" src="{{img .VisitTaste.Reads.ImagePath}}" alt="{{.VisitTaste.Reads.Name}}"></p>
+    {{taste .VisitTaste.Vector}}
+  </div>
+  <div class="card">
+    <h4>{{.Popularity.Name}} · <code>Ranking</code></h4>
+    <p class="meta">the products this one visit made popular</p>
+    <div class="row">{{range .VisitPopular}}<div class="thumb"><img src="{{img .Item.ImagePath}}" alt="{{.Item.ItemName}}" title="{{.Item.ItemID}}"><b>{{.Item.ItemName}}</b>{{printf "%.1f" .Score}}</div>{{end}}</div>
+  </div>
+</div>
+
+<h3 id="pipeline-month">At scale: one shopper, and the shop</h3>
+<p class="note">A month later. Kate's affinity still is fed Kate's month only, {{.MonthChoices}} choices, and still reads as her.
+The shop's one popularity still is fed every shopper's month, {{.MonthShopChoices}} choices, and ranks what all of them
+chose: each persona's favourite near the top, Kate's among them.</p>
+<div class="grid">
+  <div class="card">
+    <h4>{{.Affinity.Name}} · Kate's month</h4>
+    <p class="meta">reads as <b>{{.MonthTaste.Reads.Name}}</b> <img class="avatar small" src="{{img .MonthTaste.Reads.ImagePath}}" alt="{{.MonthTaste.Reads.Name}}"></p>
+    {{taste .MonthTaste.Vector}}
+  </div>
+  <div class="card">
+    <h4>{{.Popularity.Name}} · every shopper's month</h4>
+    <p class="meta">most popular first</p>
+    <div class="row">{{range .MonthPopular}}<div class="thumb"><img src="{{img .Item.ImagePath}}" alt="{{.Item.ItemName}}" title="{{.Item.ItemID}}"><b>{{.Item.ItemName}}</b>{{printf "%.1f" .Score}}</div>{{end}}</div>
+  </div>
 </div>
 {{end}}

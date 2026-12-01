@@ -52,8 +52,12 @@ still.DrawOff(rule)                // and on request
 
 ## How the still works, step by step
 
-The affinity still, set up and fed one of Kate's visits, request by request: what its cut
-keeps, what each infuser adds, and what its recipes make of it.
+One mechanism, shown with the two stills this module has, side by side: the [affinity
+still](#affinity-still), one per shopper, which learns a taste, and the [popularity
+still](#popularity-still), one for the shop, which counts everybody's choices. Both are
+fed the same visit of Kate's, request by request: what each cut keeps, what each infuser
+makes of the same event, how each forgets, and what each distills, from the visit and
+from a month.
 
 <!-- written by the tests: TestExhibit renders it into docs/.exhibits/ -->
 <!--@include: ../.exhibits/distillery.md-->
