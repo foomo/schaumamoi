@@ -63,8 +63,8 @@ func Buying(p persona.Persona, opts ...wire.Option) wire.Session {
 }
 
 // Browsing takes the same route across the rails, views what it opened and leaves
-// without adding anything. Funnel analysis is only meaningful against traffic that does
-// not always convert.
+// without adding anything. Real traffic does not always convert, and traffic that did
+// would hide every shopper who leaves.
 func Browsing(p persona.Persona, opts ...wire.Option) wire.Session {
 	s := newShopper(opts...)
 	visit(p, s, false)

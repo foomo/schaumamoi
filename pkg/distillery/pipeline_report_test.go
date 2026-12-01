@@ -38,7 +38,6 @@ var recipes = []stage{
 	{"Decayed", "taste, every event halved per half-life of age"},
 	{"nearestIn", "a taste read in one category: the product the shop's score ranks first there"},
 	{"phases", "the history cut into windows of steady taste, a session at a time"},
-	{"funnel", "events counted by name — a question that ignores taste altogether"},
 }
 
 // traceStep is what one infuser did to one event's infusion.

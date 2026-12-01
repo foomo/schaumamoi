@@ -148,8 +148,8 @@ func envelopeOf(payload mpv2.Payload[any]) envelope {
 	return envelope(payload)
 }
 
-// funnel counts kept events by name — a domain state that says nothing about taste.
-func funnel(events []testInfused) map[sesamy.EventName]int {
+// byName counts kept events by name: what a cut let in, at a glance.
+func byName(events []testInfused) map[sesamy.EventName]int {
 	out := map[sesamy.EventName]int{}
 	for _, e := range events {
 		out[e.Event.Name]++
@@ -278,12 +278,12 @@ func TestFeedAppliesCut(t *testing.T) {
 		sesamy.EventNameSelectItem: 7,
 		sesamy.EventNameViewItem:   2,
 		sesamy.EventNameAddToCart:  1,
-	}, p.Distill(funnel))
+	}, p.Distill(byName))
 	assert.Equal(t, persona.Kate.Name, nearestPersona(p.Distill(flat), persona.All()).Name)
 
 	carts := newAffinityStill(only(sesamy.EventNameAddToCart, sesamy.EventNameViewItemList))
 	carts.Feed(envelope{}, kateJourney()...)
-	assert.Equal(t, map[sesamy.EventName]int{sesamy.EventNameAddToCart: 1}, carts.Distill(funnel), "an extra cut cannot let category listings back in")
+	assert.Equal(t, map[sesamy.EventName]int{sesamy.EventNameAddToCart: 1}, carts.Distill(byName), "an extra cut cannot let category listings back in")
 }
 
 // choicesIn is what the affinity still keeps of events: the choices, in order.
@@ -399,8 +399,8 @@ func TestFeedAfterDistillDoesNotReinfuse(t *testing.T) {
 	}
 }
 
-// TestOneStillManyRecipes is what moving Spirit off the still buys: recipes
-// of unrelated types over a single ingest.
+// TestOneStillManyRecipes is what moving Spirit off the still buys: recipes of unrelated
+// types — counts by name, a persona, visits — over a single feed.
 func TestOneStillManyRecipes(t *testing.T) {
 	t.Parallel()
 
@@ -411,11 +411,13 @@ func TestOneStillManyRecipes(t *testing.T) {
 		sesamy.EventNameSelectItem: 7,
 		sesamy.EventNameViewItem:   2,
 		sesamy.EventNameAddToCart:  1,
-	}, p.Distill(funnel))
+	}, p.Distill(byName))
 
 	assert.Equal(t, persona.Kate.Name, p.Distill(func(events []testInfused) persona.Persona {
 		return nearestPersona(flat(events), persona.All())
 	}).Name)
+
+	assert.Len(t, p.Distill(visits.Of[any, infusion]), 1, "one journey, one visit")
 }
 
 // TestDistillIsDeterministic pins the float summation: the same still must give a

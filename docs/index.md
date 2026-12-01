@@ -24,7 +24,7 @@ features:
     details: Feed it events as they arrive. The cut keeps what matters, the infusers add what's known about each event, once, on the way in. What stays is ready for any question.
     link: /guide/distillery
   - title: Distilled by recipes
-    details: A recipe reduces a still to a state of its own type, as a pure read, as often as you like. One user's events answer taste, funnels and phases without being fed twice.
+    details: A recipe reduces a still to a state of its own type, as a pure read, as often as you like. One user's events answer taste, visits and phases without being fed twice.
     link: /guide/distillery
   - title: Drawn off by rules
     details: Forget by age, by session, by kind or by count, as a standing policy after every feed or on request. Rules are small and compose with Any, All and Not.

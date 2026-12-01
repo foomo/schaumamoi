@@ -3,7 +3,7 @@
 GA4 events reach schaumamoi from a stream (NATS JetStream) or as a replay from a
 database. `pkg/distillery` is the step in between: per user, it takes the events in,
 works on them once, and keeps them ready for any number of states to be distilled from
-them: a taste vector, a funnel, the phases of a history.
+them: a taste vector, the visits, the phases of a history.
 
 | Word | What happens | API |
 |---|---|---|
@@ -40,7 +40,7 @@ still.DrawOff(rule)                // and on request
   often or how late it runs.
 - **One still, many recipes.** A recipe reduces the infused events to whatever state it
   describes, and the state's type belongs to the recipe. One user's events can answer
-  unrelated questions (taste, a funnel, phases of a history) without being fed twice.
+  unrelated questions (taste, visits, phases of a history) without being fed twice.
   Unlike a real run, distilling uses nothing up.
 - **The envelope exists on the way in only.** Each batch comes with an envelope: what
   the routing stage knows beyond the events, such as time, session and consent. The cut
