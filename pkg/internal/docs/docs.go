@@ -55,6 +55,7 @@ type ExhibitInfo struct {
 var Exhibits = []ExhibitInfo{
 	{Name: "catalog", Page: "guide/test-shop/catalog"},
 	{Name: "personas", Page: "guide/test-shop/personas"},
+	{Name: "rankings", Page: "guide/test-shop/rankings"},
 	{Name: "shop", Page: "exhibits/shop"},
 	{Name: "journeys", Page: "exhibits/journeys"},
 	{Name: "distillery", Page: "exhibits/distillery"},

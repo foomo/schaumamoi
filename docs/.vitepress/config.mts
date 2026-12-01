@@ -42,6 +42,7 @@ export default withMermaid(defineConfig({
 					{ text: 'Overview', link: '/guide/test-shop/' },
 					{ text: 'Catalog', link: '/guide/test-shop/catalog' },
 					{ text: 'Personas', link: '/guide/test-shop/personas' },
+					{ text: 'Rankings', link: '/guide/test-shop/rankings' },
 					{ text: 'Shop', link: '/guide/test-shop/shop' },
 					{ text: 'Journeys', link: '/guide/test-shop/journeys' },
 					{ text: 'Events on the Wire', link: '/guide/test-shop/wire' },

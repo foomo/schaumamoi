@@ -2,8 +2,8 @@
 
 `pkg/internal/mock/persona` is the four shoppers the traffic is generated for, each a
 taste vector over the [catalog's dimensions](./catalog#dimensions). Here they are, as the
-tests see them: each one's taste, favourite in every category, and ranking of the whole
-catalog.
+tests see them: each one's taste and favourite in every category. How each ranks the
+whole catalog has a page of its own: [Rankings](./rankings).
 
 <!-- written by the tests: TestExhibit renders it into docs/.exhibits/ -->
 <!--@include: ../../.exhibits/personas.md-->

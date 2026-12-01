@@ -30,17 +30,25 @@ type (
 		Occasion   string
 		Top        ranked
 		Favourites []favourite
-		Ranking    []ranked
+	}
+
+	// rankingReport is how a persona ranks the whole catalog.
+	rankingReport struct {
+		Persona persona.Persona
+		Ranking []ranked
 	}
 )
 
-// TestExhibit writes the personas exhibit: every persona's taste, the occasion it browses,
-// its favourite in every category, and how it ranks the whole catalog. It also writes
-// the avatars every page shows.
+// TestExhibit writes the personas exhibit (every persona's taste, the occasion it
+// browses, its favourite in every category) and the rankings exhibit (how each ranks the
+// whole catalog). It also writes the avatars every page shows.
 func TestExhibit(t *testing.T) {
 	t.Parallel()
 
-	var personas []personaReport
+	var (
+		personas []personaReport
+		rankings []rankingReport
+	)
 
 	for _, p := range persona.All() {
 		ranking := rank(p)
@@ -49,8 +57,8 @@ func TestExhibit(t *testing.T) {
 			Occasion:   p.Occasion(),
 			Top:        ranking[0],
 			Favourites: favourites(p),
-			Ranking:    ranking,
 		})
+		rankings = append(rankings, rankingReport{Persona: p, Ranking: ranking})
 
 		require.NoError(t, docs.Image(p.ImagePath(), []byte(p.SVG())))
 	}
@@ -60,8 +68,9 @@ func TestExhibit(t *testing.T) {
 		"ScanDepth":  persona.ScanDepth,
 		"GoodEnough": float64(persona.GoodEnough) * 100,
 	}, nil))
+	require.NoError(t, docs.Exhibit("rankings", map[string]any{"Personas": rankings}, nil))
 
-	t.Logf("wrote %s", filepath.Join(docs.Dir(), docs.FragmentDir, "personas.md"))
+	t.Logf("wrote %s and rankings.md", filepath.Join(docs.Dir(), docs.FragmentDir, "personas.md"))
 }
 
 // favourites is the persona's first choice in every category.

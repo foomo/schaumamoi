@@ -3,7 +3,7 @@
 traffic is generated for, each a taste vector, chosen so that each one's favourite is a different product. Each
 picks from the first {{.ScanDepth}} positions of a listing what scores at least {{pct .GoodEnough}} of its favourite there
 (<a href="#how-a-persona-chooses">how a persona chooses</a>).</p>
-<nav><a href="#persona-tastes">Tastes</a><a href="#persona-rankings">Rankings</a></nav>
+<nav><a href="#persona-tastes">Tastes</a><a href="./rankings">Rankings</a></nav>
 
 <h2 id="persona-tastes">Tastes</h2>
 <p class="note">Each persona's taste vector, the occasion it browses (its strongest occasion dimension), and its favourite
@@ -18,21 +18,6 @@ industrial) come from the personas' own vectors, the shared ones carry over from
     {{taste .Persona.Affinity}}
     <p class="meta" style="margin-top:12px">favourite per category — the overall top match outlined</p>
     <div class="row">{{$top := .Top.Item.ItemID}}{{range .Favourites}}<div class="thumb{{if eq .Item.ItemID $top}} top{{end}}"><img src="{{img .Item.ImagePath}}" alt="{{.Item.ItemName}}" title="{{.Item.ItemID}} · {{.Item.Description}}"><b>{{.Item.ItemName}}</b>{{.Category}} · {{score .Score}}</div>{{end}}</div>
-  </div>
-{{end}}
-</div>
-
-<h2 id="persona-rankings">Rankings</h2>
-<p class="note">The whole catalog, both departments, ordered by each persona's score: its taste against each product's
-attractor, in the product's own category's weights. The front of each row should look like the persona, the back like
-its opposite.</p>
-<div class="card">
-{{range .Personas}}
-  <div class="row">
-    <div class="who"><img src="{{img .Persona.ImagePath}}" alt="{{.Persona.Name}}"><b>{{.Persona.Name}}</b></div>
-    {{range $i, $r := .Ranking}}
-      <div class="thumb{{if eq $i 0}} top{{end}}"><img src="{{img $r.Item.ImagePath}}" alt="{{$r.Item.ItemName}}" title="{{$r.Item.ItemID}} · {{$r.Item.Description}}"><b>{{plusOne $i}}. {{$r.Item.ItemName}}</b>{{score $r.Score}}</div>
-    {{end}}
   </div>
 {{end}}
 </div>

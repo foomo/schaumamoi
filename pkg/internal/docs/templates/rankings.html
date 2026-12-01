@@ -1,0 +1,15 @@
+{{define "body"}}
+<p class="lede">Shown by <code>TestExhibit</code> in <code>pkg/internal/mock/persona</code>: the whole catalog, both
+departments, ordered by each persona's score: its taste against each product's attractor, in the product's own
+category's weights. The front of each row should look like the persona, the back like its opposite.</p>
+<div class="card">
+{{range .Personas}}
+  <div class="row">
+    <div class="who"><img src="{{img .Persona.ImagePath}}" alt="{{.Persona.Name}}"><b>{{.Persona.Name}}</b></div>
+    {{range $i, $r := .Ranking}}
+      <div class="thumb{{if eq $i 0}} top{{end}}"><img src="{{img $r.Item.ImagePath}}" alt="{{$r.Item.ItemName}}" title="{{$r.Item.ItemID}} · {{$r.Item.Description}}"><b>{{plusOne $i}}. {{$r.Item.ItemName}}</b>{{score $r.Score}}</div>
+    {{end}}
+  </div>
+{{end}}
+</div>
+{{end}}

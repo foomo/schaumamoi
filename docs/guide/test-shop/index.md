@@ -16,7 +16,7 @@ so it is split the way a real shop is, and these pages follow that split.
 |---|---|---|---|
 | `mock/taste` | the dimensions taste is described in | [Catalog](./catalog#dimensions) | |
 | `mock/catalog` | what the shop sells: products, category tree, weights, `Score` | [Catalog](./catalog) | on the guide page |
-| `mock/persona` | the four shoppers' tastes, and how a shopper picks | [Personas](./personas) | on the guide page |
+| `mock/persona` | the four shoppers' tastes, and how a shopper picks | [Personas](./personas) | on the guide page, and [Rankings](./rankings) |
 | `mock/shop` | listings, ranked by a profile, and the GA4 events they report | [Shop](./shop) | [Shop](/exhibits/shop) |
 | `mock/journeys` | a persona taken through the shop: a visit, or a month of them | [Journeys](./journeys) | [Journeys](/exhibits/journeys) |
 | `mock/wire` | the Measurement Protocol envelope, and a visit as requests | [Events on the wire](./wire) | |
