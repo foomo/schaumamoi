@@ -94,6 +94,20 @@ const ranked = computed<(Ranked & { item: Item })[]>(() => {
 
 function round(v: number) { return Math.round(v * 100) / 100 }
 
+// the products' own vectors, on request: each dimension of the attractor, strongest first,
+// marked by whether the vector above agrees with it (both the same sign), disagrees, or
+// says nothing about it. Only a sign: the scores themselves come from Go.
+const showVectors = ref(false)
+
+function attractor(item: Item) {
+	return Object.entries(item.attractor)
+		.sort(([a, x], [b, y]) => Math.abs(y) - Math.abs(x) || a.localeCompare(b))
+		.map(([name, value]) => {
+			const t = vector[name] ?? 0
+			return { name, value, fit: t * value > 0 ? 'agrees' : t * value < 0 ? 'disagrees' : 'silent' }
+		})
+}
+
 function load(name: string) {
 	personaName.value = name
 	reset()
@@ -209,14 +223,31 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 					</div>
 				</details>
 
-				<h2 class="listing">{{ node?.name }} <small>{{ ranked.length }} products, by affinity</small></h2>
-				<TransitionGroup name="rank" tag="ol" class="grid">
+				<div class="listing">
+					<h2>{{ node?.name }} <small>{{ ranked.length }} products, by affinity</small></h2>
+					<label class="toggle">
+						<input v-model="showVectors" type="checkbox" role="switch">
+						<span>product vectors</span>
+					</label>
+				</div>
+				<p v-if="showVectors" class="hint legend">
+					Each product's attractor, strongest first. <i class="agrees" /> agrees with the vector above,
+					<i class="disagrees" /> disagrees, <i class="silent" /> the vector says nothing about it.
+				</p>
+				<TransitionGroup name="rank" tag="ol" class="grid" :class="{ vectors: showVectors }">
 					<li v-for="(r, i) in ranked" :key="r.id" class="card" :title="r.item.description">
 						<span class="rank">{{ i + 1 }}</span>
 						<img :src="image(r.item.image)" :alt="r.item.name">
 						<b>{{ r.item.name }}</b>
 						<span class="meta">{{ r.item.category }} · {{ price(r.item.price) }}</span>
 						<span class="score">{{ r.score.toFixed(2) }}</span>
+						<ul v-if="showVectors" class="attractor">
+							<li v-for="d in attractor(r.item)" :key="d.name" :class="d.fit" :title="`${d.name} ${d.value.toFixed(2)}`">
+								<span class="dim">{{ d.name }}</span>
+								<span class="bar"><i :style="{ [d.value < 0 ? 'right' : 'left']: '50%', width: `${Math.abs(d.value) * 50}%` }" /></span>
+								<span class="v">{{ d.value.toFixed(2) }}</span>
+							</li>
+						</ul>
 					</li>
 				</TransitionGroup>
 			</main>
@@ -260,9 +291,31 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 .slider .value { text-align: right; font-variant-numeric: tabular-nums; color: var(--vp-c-text-2); }
 .slider input { width: 100%; accent-color: var(--vp-c-brand-1); }
 
-.listing { font-size: 20px; margin: 28px 0 12px; border: 0; padding: 0; }
+.listing { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 28px 0 12px; }
+.listing h2 { font-size: 20px; margin: 0; border: 0; padding: 0; }
 .listing small { font-size: 13px; font-weight: 400; color: var(--vp-c-text-2); margin-left: 8px; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--vp-c-text-2); cursor: pointer; }
+.toggle input { appearance: none; width: 32px; height: 18px; border-radius: 999px; background: var(--vp-c-divider); position: relative; cursor: pointer; transition: background .2s; }
+.toggle input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--vp-c-bg); transition: transform .2s; }
+.toggle input:checked { background: var(--vp-c-brand-1); }
+.toggle input:checked::after { transform: translateX(14px); }
+.toggle input:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
+.legend { margin: -4px 0 12px; }
+.legend i, .attractor .bar i { display: inline-block; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; }
+
+.attractor { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 2px; font-size: 11px; }
+.attractor li { display: grid; grid-template-columns: minmax(0, 1fr) 44px 30px; align-items: center; gap: 4px; color: var(--vp-c-text-2); }
+.attractor .dim { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attractor .bar { position: relative; height: 6px; border-radius: 3px; background: var(--vp-c-bg-soft); }
+.attractor .bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.attractor .bar::after { content: ''; position: absolute; left: 50%; top: -1px; bottom: -1px; width: 1px; background: var(--vp-c-divider); }
+.attractor .v { text-align: right; font-variant-numeric: tabular-nums; }
+.agrees .bar i, .legend i.agrees { background: var(--vp-c-green-2, #3c9a5f); }
+.disagrees .bar i, .legend i.disagrees { background: var(--vp-c-red-2, #d5393e); }
+.silent .bar i, .legend i.silent { background: var(--vp-c-gray-1, #8b8b8b); }
 .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.grid.vectors { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
 .card { position: relative; display: flex; flex-direction: column; gap: 2px; font-size: 13px; background: var(--vp-c-bg); }
 .card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; background: var(--vp-c-bg-soft); }
 .card b { color: var(--vp-c-text-1); line-height: 1.3; margin-top: 4px; }
