@@ -22,6 +22,9 @@ so it is split the way a real shop is, and these pages follow that split.
 | `mock/wire` | the Measurement Protocol envelope, and a visit as requests | [Events on the wire](./wire) | |
 | `mock` | the fixtures in `testdata` and the images, built from all of the above | [Events on the wire](./wire#fixtures) | |
 
+To browse the shop yourself, as one of the personas or with a taste of your own, open the
+[playground](/playground): it ranks every category with this code, compiled to WebAssembly.
+
 ## Who knows what
 
 ```mermaid

@@ -22,6 +22,7 @@ export default withMermaid(defineConfig({
 		nav: [
 			{ text: 'Guide', link: '/guide/getting-started' },
 			{ text: 'Exhibits', link: '/exhibits/shop' },
+			{ text: 'Playground', link: '/playground' },
 		],
 		sidebar: [
 			{

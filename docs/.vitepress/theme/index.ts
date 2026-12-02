@@ -7,10 +7,13 @@ import "@catppuccin/vitepress/theme/frappe/blue.css";
 import './custom.css';
 import './exhibit.css';
 import { initCharts } from './charts';
+import AffinityPlayground from './playground/AffinityPlayground.vue';
 
 export default {
 	extends: DefaultTheme,
-	enhanceApp({ router }) {
+	enhanceApp({ app, router }) {
+		app.component('AffinityPlayground', AffinityPlayground);
+
 		if (!inBrowser) return;
 
 		// the exhibits' charts get their hover once the page is in the DOM — on first

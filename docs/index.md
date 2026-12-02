@@ -18,6 +18,9 @@ hero:
     - theme: alt
       text: See the Exhibits
       link: /exhibits/shop
+    - theme: alt
+      text: Try the Playground
+      link: /playground
 
 features:
   - title: A still per user
@@ -75,6 +78,13 @@ still.DrawOff(affinity.Rules.InSession(month[0].ID()))                   // forg
 // the vector leads with classic, the month is 1 phase
 // forgetting the first visit draws off 9 choices
 ```
+
+## Try it: the affinity playground
+
+The [playground](/playground) is the test shop in your browser. Browse its categories as
+Kate, Sofia, Lena or Mira, or move the sliders of a personalization vector yourself, and
+watch every listing re-rank as you go. The ranking is not a copy: it is the shop's own Go
+code, compiled to WebAssembly. Nothing is tracked.
 
 ## Exhibits from the tests
 
