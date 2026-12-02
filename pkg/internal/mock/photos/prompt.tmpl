@@ -1,0 +1,19 @@
+{{- /*
+The system prompt: the one place that says how every product photo looks. The CLI renders
+it once per product with .Name, .Kind (dress, trousers, cushion, lamp, vase), .Department,
+.Category, .Occasion (business, festive, casual; empty for home) and .Fragment, the product's
+own <id>.prompt-fragment.md, which describes only the product.
+*/ -}}
+{{- if eq .Department "Women's Fashion" -}}
+A professional e-commerce fashion photograph of one adult woman model wearing the {{.Kind}} described below. She stands in a relaxed, natural, front-facing pose, photographed full length from head to toe and centred in the frame, so the whole garment is visible.
+{{- if eq .Kind "trousers"}} With the trousers she wears a plain, fitted, untextured top in a soft neutral tone that does not compete with them, tucked in so the waistband shows.{{end}} Simple neutral shoes, no bag, no hat, no coat or jacket over the garment, jewellery no more than small studs. The garment is worn by the model: no hanger, no mannequin, no flat lay.
+The backdrop is a plain, seamless studio background in {{if eq .Occasion "business"}}a very light, cool blue-grey{{else if eq .Occasion "festive"}}a very light, warm ivory{{else}}a very light, soft sage green{{end}}, with a soft shadow on the floor.
+{{- else -}}
+A professional e-commerce product photograph of the single {{.Kind}} described below, shown on its own, centred, straight on at eye level, the whole object in frame with a generous margin around it.
+{{- if eq .Kind "lamp"}} A pendant lamp hangs on its cord from the top edge of the frame; a table or floor lamp stands on the floor of the set.{{end}}
+The backdrop is a plain, seamless studio background in a very light, warm neutral grey, with a soft contact shadow beneath the object. No room, no furniture, no other objects, no plants, no hands.
+{{- end}}
+
+The {{.Kind}}, {{.Name}}: {{.Fragment}}
+
+Photorealistic, in 3:4 portrait format. Soft, even, diffused studio light, sharp focus, true-to-life colours and material texture, high detail. Exactly one product is shown. No text, no logos, no watermarks, no labels, no price tags, no borders.

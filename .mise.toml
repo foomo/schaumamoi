@@ -35,3 +35,7 @@ description = "Serve the documentation site with live reload"
 depends = ["docs:generate", "docs:wasm"]
 dir = "docs"
 run = ["bun install --frozen-lockfile", "bun run dev --host"]
+
+[tasks.photos]
+description = "Generate the missing product photos on Replicate (needs REPLICATE_API_TOKEN; try --dry-run)"
+run = "go run ./pkg/internal/mock/photos"
