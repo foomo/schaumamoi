@@ -46,7 +46,9 @@ that `Rank` is the shop's ranking for every persona and every category.
 it to `docs/.exhibits/playground.wasm` (`GOOS=js GOARCH=wasm`), next to the `wasm_exec.js`
 of the same toolchain. The page is a Vue component in the theme,
 `docs/.vitepress/theme/playground/AffinityPlayground.vue`, which loads both; it scores
-nothing itself, and sends nothing anywhere.
+nothing itself, and sends nothing anywhere. Where a product has a photo (see
+[Photos](/guide/test-shop/catalog#photos)), `TestPlaygroundImages` copies it next to the
+drawing and the playground shows it, with a switch back to the drawings.
 
 ## Building and publishing
 

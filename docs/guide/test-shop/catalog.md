@@ -71,3 +71,35 @@ denim, pleats, pockets) from the material the description names. Home pieces sta
 their own: the shape comes from the category, the form from the copy (a pendant hangs,
 a ginger jar has its lid) and so does the finish (tassels, cable knit, a pleated shade,
 swirled glass). Change the data and the picture follows.
+
+## Photos
+
+The drawings can be joined by photorealistic photos, generated on
+[Replicate](https://replicate.com) with `google/nano-banana-2.1`. Every product has a
+prompt fragment next to its drawing, `testdata/images/<id>.prompt-fragment.md`: a few
+sentences of what the photo shows, written by hand from the product's description and
+vector, and kept (`go generate` never touches them; `TestPromptFragments` checks that every
+product has one). Where the copy names a shape the drawing can't show, such as an arc floor
+lamp or a round cushion, the fragment follows the copy.
+
+`pkg/internal/mock/photos` is the command that makes them. Its `prompt.tmpl` is the one
+system prompt: it wraps each fragment into the full prompt, and says how every photo looks.
+Fashion is worn by a model on a plain backdrop tinted by occasion, never on a hanger; home
+pieces stand alone. For every fragment without a `.jpg` next to it, it generates one, eight
+at a time, and writes it there; run it again and it picks up where it left off.
+
+```sh
+mise run photos -- --dry-run --limit 3          # print three full prompts, call nothing
+REPLICATE_API_TOKEN=r8_… mise run photos -- --only 'dress_0*'
+REPLICATE_API_TOKEN=r8_… mise run photos        # everything still missing
+```
+
+`--limit n` caps how many it generates, `--only` takes a glob of image names,
+`--concurrency` and `--model` change the defaults. The token is read from
+`REPLICATE_API_TOKEN`; to keep it out of the shell history, put it in the git-ignored
+`.mise.local.toml` under `[env]`. Before generating anything, the command reads the model's
+input schema and stops if it doesn't take the prompt, aspect ratio and format it sends.
+
+The photos are committed as Replicate delivers them. The exhibits keep the drawings; the
+[playground](/playground) shows the photos, with a switch back to the drawings, and a
+product without a photo yet keeps its drawing either way.

@@ -1,9 +1,15 @@
 package playground_test
 
 import (
+	"errors"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/foomo/schaumamoi/pkg/internal/docs"
+	"github.com/foomo/schaumamoi/pkg/internal/mock"
 	"github.com/foomo/schaumamoi/pkg/internal/mock/catalog"
 	"github.com/foomo/schaumamoi/pkg/internal/mock/persona"
 	"github.com/foomo/schaumamoi/pkg/internal/mock/shop"
@@ -98,12 +104,24 @@ func TestDataIsComplete(t *testing.T) {
 }
 
 // TestPlaygroundImages writes the images the playground shows, so the page does not
-// depend on the catalog's and personas' exhibits having run.
+// depend on the catalog's and personas' exhibits having run. The drawings come from
+// the code; the photos, where the photos command has made one, are copied from the mock's
+// testdata, next to the drawing they stand in for.
 func TestPlaygroundImages(t *testing.T) {
 	t.Parallel()
 
 	for _, item := range catalog.All() {
 		require.NoError(t, docs.Image(item.ImagePath(), []byte(item.SVG())))
+
+		photo := strings.TrimSuffix(item.ImagePath(), ".svg") + ".jpg"
+
+		jpg, err := os.ReadFile(filepath.Join("..", "mock", mock.FixtureDir, filepath.FromSlash(photo)))
+		if errors.Is(err, fs.ErrNotExist) {
+			continue
+		}
+
+		require.NoError(t, err)
+		require.NoError(t, docs.Image(photo, jpg))
 	}
 
 	for _, p := range persona.All() {

@@ -32,6 +32,14 @@ const go = () => window as unknown as {
 const images = import.meta.glob('../../../.exhibits/images/*.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
 const image = (path?: string) => (path ? images[`../../../.exhibits/${path}`] : undefined)
 
+// the product photos, where `mise run photos` has made one (copied next to the drawings by
+// TestPlaygroundImages). A product without one keeps its drawing, photos on or off.
+const photos = import.meta.glob('../../../.exhibits/images/*.jpg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
+const hasPhotos = Object.keys(photos).length > 0
+const showPhotos = ref(true)
+const picture = (path: string) =>
+	(showPhotos.value && photos[`../../../.exhibits/${path.replace(/\.svg$/, '.jpg')}`]) || image(path)
+
 const shop = ref<Shop>()
 const failed = ref<string>()
 const path = ref('')
@@ -225,10 +233,16 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 
 				<div class="listing">
 					<h2>{{ node?.name }} <small>{{ ranked.length }} products, by affinity</small></h2>
-					<label class="toggle">
-						<input v-model="showVectors" type="checkbox" role="switch">
-						<span>product vectors</span>
-					</label>
+					<div class="toggles">
+						<label v-if="hasPhotos" class="toggle" title="photos made with `mise run photos`, or the drawings the code makes">
+							<input v-model="showPhotos" type="checkbox" role="switch">
+							<span>photos</span>
+						</label>
+						<label class="toggle">
+							<input v-model="showVectors" type="checkbox" role="switch">
+							<span>product vectors</span>
+						</label>
+					</div>
 				</div>
 				<p v-if="showVectors" class="hint legend">
 					Each product's attractor, strongest first. <i class="agrees" /> agrees with the vector above,
@@ -237,7 +251,7 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 				<TransitionGroup name="rank" tag="ol" class="grid" :class="{ vectors: showVectors }">
 					<li v-for="(r, i) in ranked" :key="r.id" class="card" :title="r.item.description">
 						<span class="rank">{{ i + 1 }}</span>
-						<img :src="image(r.item.image)" :alt="r.item.name">
+						<img :src="picture(r.item.image)" :alt="r.item.name" loading="lazy">
 						<b>{{ r.item.name }}</b>
 						<span class="meta">{{ r.item.category }} · {{ price(r.item.price) }}</span>
 						<span class="score">{{ r.score.toFixed(2) }}</span>
@@ -294,6 +308,7 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 .listing { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 28px 0 12px; }
 .listing h2 { font-size: 20px; margin: 0; border: 0; padding: 0; }
 .listing small { font-size: 13px; font-weight: 400; color: var(--vp-c-text-2); margin-left: 8px; }
+.toggles { display: flex; gap: 20px; flex-wrap: wrap; }
 .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--vp-c-text-2); cursor: pointer; }
 .toggle input { appearance: none; width: 32px; height: 18px; border-radius: 999px; background: var(--vp-c-divider); position: relative; cursor: pointer; transition: background .2s; }
 .toggle input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--vp-c-bg); transition: transform .2s; }
