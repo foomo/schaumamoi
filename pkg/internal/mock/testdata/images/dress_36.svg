@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Doris Seventies Maxi, rust">
+<title>Doris Seventies Maxi (DRESS_36)</title>
+<rect width="300" height="400" fill="#eceff3"/>
+<path d="M150,30 C150,18 162,18 162,26 M150,30 L88,62 L212,62 Z" fill="none" stroke="#8a8f96" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<defs><clipPath id="body-dress_36"><path d="M108,100 L113.6,170 L105.6,372 Q150,382 194.4,372 L186.4,170 L192,100 L150,134 L108,100 Z"/></clipPath></defs>
+<path d="M116,101 L122,54 M184,101 L178,54" stroke="#643019" stroke-width="3" stroke-linecap="round"/>
+<path d="M108,100 L113.6,170 L105.6,372 Q150,382 194.4,372 L186.4,170 L192,100 L150,134 L108,100 Z" fill="#9a4a26"/>
+<g clip-path="url(#body-dress_36)">
+</g>
+<path d="M108,100 L113.6,170 L105.6,372 Q150,382 194.4,372 L186.4,170 L192,100 L150,134 L108,100 Z" fill="none" stroke="#643019" stroke-width="2" stroke-linejoin="round"/>
+<path d="M128,60 L147,98 L118,82 Z" fill="#b3775c" stroke="#643019" stroke-width="2" stroke-linejoin="round"/>
+<path d="M172,60 L153,98 L182,82 Z" fill="#b3775c" stroke="#643019" stroke-width="2" stroke-linejoin="round"/>
+</svg>

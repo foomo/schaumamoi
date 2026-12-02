@@ -5,7 +5,7 @@ import (
 	"github.com/foomo/schaumamoi/pkg/personalization"
 )
 
-// Dresses is the dress rail, four per occasion.
+// Dresses is the dress rail, twenty-four per occasion.
 func Dresses() []Item {
 	return []Item{
 		dress("DRESS_01", "Whitehall Sheath Dress", OccasionBusiness, LengthMidi, "navy", 189,
@@ -115,6 +115,323 @@ func Dresses() []Item {
 			personalization.Vector{
 				taste.Casual: 0.85, taste.Edgy: 0.4, taste.Retro: 0.4, taste.Structured: 0.3,
 				taste.Bold: 0.2,
+			}),
+		dress("DRESS_19", "Ashford Blazer Dress", OccasionBusiness, LengthMini, "charcoal", 169,
+			"Double-breasted charcoal blazer dress with buttons and sharp shoulders — classic, structured power dressing, cut short.",
+			personalization.Vector{
+				taste.Business: 0.85, taste.Classic: 0.6, taste.Structured: 0.85, taste.Bold: 0.3,
+				taste.Feminine: 0.1,
+			}),
+		dress("DRESS_20", "Prism Asymmetric Dress", OccasionBusiness, LengthMini, "white", 219,
+			"White asymmetric mini with clean seams and a cut-away hem — modern, minimal and a little edgy for the office, nothing classic about it.",
+			personalization.Vector{
+				taste.Business: 0.7, taste.Modern: 0.85, taste.Minimalistic: 0.7, taste.Edgy: 0.6,
+				taste.Structured: 0.5, taste.Classic: -0.4,
+			}),
+		dress("DRESS_21", "Kensington Peplum Dress", OccasionBusiness, LengthMidi, "sapphire", 199,
+			"Sapphire crepe with a structured peplum waist — classic, feminine and a touch retro, polished for the boardroom.",
+			personalization.Vector{
+				taste.Business: 0.8, taste.Classic: 0.7, taste.Feminine: 0.5,
+				taste.Structured: 0.6, taste.Retro: 0.4,
+			}),
+		dress("DRESS_22", "Vault Funnel-Neck Dress", OccasionBusiness, LengthMidi, "stone", 189,
+			"Stone bonded-jersey dress with a funnel neck, seams and no trim — modern minimalist business wear with a cool edge.",
+			personalization.Vector{
+				taste.Business: 0.75, taste.Modern: 0.8, taste.Minimalistic: 0.8,
+				taste.Structured: 0.6, taste.Edgy: 0.4,
+			}),
+		dress("DRESS_23", "Regent Coat Dress", OccasionBusiness, LengthMidi, "camel", 249,
+			"Camel coat dress with a collar and two rows of buttons — classic, tailored, a little retro and unmistakably structured.",
+			personalization.Vector{
+				taste.Business: 0.85, taste.Classic: 0.8, taste.Structured: 0.8, taste.Retro: 0.3,
+			}),
+		dress("DRESS_24", "Gallery Column Maxi", OccasionBusiness, LengthMaxi, "ivory", 279,
+			"Ivory crepe column to the floor, seams and no ornament — modern, minimal business wear for the gallery opening rather than the boardroom.",
+			personalization.Vector{
+				taste.Business: 0.65, taste.Modern: 0.8, taste.Minimalistic: 0.85,
+				taste.Structured: 0.5, taste.Festive: 0.3, taste.Edgy: 0.2,
+			}),
+		dress("DRESS_25", "Tilda Sixties Mini", OccasionBusiness, LengthMini, "cobalt", 119,
+			"Cobalt A-line mini with a mod sixties line and a round collar — retro, bold and colourful, office wear with a wink.",
+			personalization.Vector{
+				taste.Business: 0.6, taste.Retro: 0.85, taste.Bold: 0.6, taste.Colourful: 0.7,
+				taste.Feminine: 0.3, taste.Classic: 0.2,
+			}),
+		dress("DRESS_26", "Saffron Kaftan Dress", OccasionBusiness, LengthMaxi, "ochre", 149,
+			"Loose ochre kaftan in printed crepe — bohemian, colourful office wear for the creative studio, nothing structured about it.",
+			personalization.Vector{
+				taste.Business: 0.6, taste.Bohemian: 0.8, taste.Colourful: 0.6, taste.Casual: 0.3,
+				taste.Structured: -0.5,
+			}),
+		dress("DRESS_27", "Delphine Bow Dress", OccasionBusiness, LengthMidi, "cream", 209,
+			"Cream silk dress with a pussy-bow collar — feminine, romantic and classic, the soft side of business.",
+			personalization.Vector{
+				taste.Business: 0.7, taste.Classic: 0.6, taste.Feminine: 0.7, taste.Romantic: 0.5,
+				taste.Retro: 0.4,
+			}),
+		dress("DRESS_28", "Bastion Cutout Maxi", OccasionBusiness, LengthMaxi, "taupe", 239,
+			"Taupe maxi with a sharp shoulder cutout and hard seams — edgy, bold and modern, contemporary business wear that refuses to blend in, nothing classic about it.",
+			personalization.Vector{
+				taste.Business: 0.65, taste.Modern: 0.8, taste.Edgy: 0.85, taste.Bold: 0.6,
+				taste.Structured: 0.6, taste.Classic: -0.5,
+			}),
+		dress("DRESS_29", "Halcyon Shirtwaist Maxi", OccasionBusiness, LengthMaxi, "sage", 129,
+			"Sage shirtwaist maxi with a collar and buttons to the hem — classic, a little retro and relaxed: business on a summer day.",
+			personalization.Vector{
+				taste.Business: 0.65, taste.Classic: 0.55, taste.Casual: 0.4, taste.Retro: 0.45,
+				taste.Minimalistic: 0.3,
+			}),
+		dress("DRESS_30", "Vesper Sheath Mini", OccasionBusiness, LengthMini, "navy", 159,
+			"Sleeveless navy sheath cut short, plain and pared back — minimal and classic, the office uniform above the knee.",
+			personalization.Vector{
+				taste.Business: 0.75, taste.Classic: 0.6, taste.Minimalistic: 0.7,
+				taste.Feminine: 0.3,
+			}),
+		dress("DRESS_31", "Mayfair Wrap Dress", OccasionBusiness, LengthMidi, "fuchsia", 139,
+			"Fuchsia jersey wrap tied at the waist — bold, colourful and feminine office wear.",
+			personalization.Vector{
+				taste.Business: 0.65, taste.Feminine: 0.7, taste.Bold: 0.7, taste.Colourful: 0.8,
+				taste.Romantic: 0.3,
+			}),
+		dress("DRESS_32", "Lancaster Tweed Mini", OccasionBusiness, LengthMini, "plum", 229,
+			"Plum tweed mini with braided trim and buttons — classic, a little opulent, ladylike tailoring with a sixties shape.",
+			personalization.Vector{
+				taste.Business: 0.75, taste.Classic: 0.75, taste.Opulent: 0.4,
+				taste.Structured: 0.6, taste.Retro: 0.5, taste.Feminine: 0.3,
+			}),
+		dress("DRESS_33", "Circuit Zip Mini", OccasionBusiness, LengthMini, "silver", 199,
+			"Silver technical-fabric mini with an exposed front zip and seams — edgy, modern and structured, the least conventional suit on the rail, nothing classic about it.",
+			personalization.Vector{
+				taste.Business: 0.6, taste.Modern: 0.85, taste.Edgy: 0.8, taste.Structured: 0.6,
+				taste.Bold: 0.4, taste.Minimalistic: 0.3, taste.Classic: -0.6,
+			}),
+		dress("DRESS_34", "Ellery Pleated Dress", OccasionBusiness, LengthMidi, "teal", 179,
+			"Teal dress with a fine pleated skirt and a high neck — understated, feminine and modern, business wear that moves.",
+			personalization.Vector{
+				taste.Business: 0.7, taste.Modern: 0.5, taste.Feminine: 0.6,
+				taste.Minimalistic: 0.5, taste.Romantic: 0.2,
+			}),
+		dress("DRESS_35", "Atlas Trench Dress", OccasionBusiness, LengthMaxi, "khaki", 259,
+			"Khaki trench dress to the ankle with a collar, buttons and a belt — structured, classic utility for the commute.",
+			personalization.Vector{
+				taste.Business: 0.75, taste.Classic: 0.6, taste.Structured: 0.75,
+				taste.Casual: 0.2, taste.Retro: 0.2,
+			}),
+		dress("DRESS_36", "Doris Seventies Maxi", OccasionBusiness, LengthMaxi, "rust", 139,
+			"Rust jersey maxi with a long pointed collar and a seventies line — retro and bold, office wear with a disco memory.",
+			personalization.Vector{
+				taste.Business: 0.6, taste.Retro: 0.9, taste.Bold: 0.5, taste.Feminine: 0.4,
+				taste.Colourful: 0.4, taste.Classic: 0.2,
+			}),
+		dress("DRESS_37", "Carmen Ruffle Dress", OccasionFestive, LengthMidi, "red", 279,
+			"Red flamenco ruffles, tiered to the hem — bold, colourful, romantic and loud, nothing understated about it.",
+			personalization.Vector{
+				taste.Festive: 0.85, taste.Bold: 0.85, taste.Colourful: 0.8, taste.Romantic: 0.5,
+				taste.Feminine: 0.6, taste.Opulent: 0.4, taste.Minimalistic: -0.5,
+			}),
+		dress("DRESS_38", "Noir Tuxedo Dress", OccasionFestive, LengthMini, "black", 239,
+			"Black tuxedo mini with satin lapels and sharp shoulders — edgy, structured, modern evening wear with nothing romantic about it.",
+			personalization.Vector{
+				taste.Festive: 0.75, taste.Modern: 0.7, taste.Edgy: 0.8, taste.Structured: 0.75,
+				taste.Bold: 0.4, taste.Romantic: -0.4,
+			}),
+		dress("DRESS_39", "Aurelia Sequin Gown", OccasionFestive, LengthMaxi, "bronze", 369,
+			"Bronze sequin gown, beaded from neckline to floor — opulent, bold, classic red-carpet glamour.",
+			personalization.Vector{
+				taste.Festive: 0.9, taste.Opulent: 0.8, taste.Bold: 0.7, taste.Classic: 0.5,
+				taste.Feminine: 0.5, taste.Colourful: 0.3,
+			}),
+		dress("DRESS_40", "Ingrid Velvet Dress", OccasionFestive, LengthMidi, "sapphire", 219,
+			"Sapphire velvet with long sleeves and a high neck — classic, structured festive dressing, rich without frills.",
+			personalization.Vector{
+				taste.Festive: 0.75, taste.Classic: 0.75, taste.Opulent: 0.5,
+				taste.Structured: 0.5, taste.Feminine: 0.3,
+			}),
+		dress("DRESS_41", "Glacier Silk Column", OccasionFestive, LengthMaxi, "white", 259,
+			"White silk column to the floor, a single line of seams — minimal, modern evening wear, nothing opulent about it.",
+			personalization.Vector{
+				taste.Festive: 0.7, taste.Modern: 0.75, taste.Minimalistic: 0.8,
+				taste.Opulent: -0.5, taste.Edgy: 0.3,
+			}),
+		dress("DRESS_42", "Lido Cocktail Dress", OccasionFestive, LengthMini, "coral", 149,
+			"Coral cocktail mini with a full skirt — fifties party wear, retro, colourful and cheerful.",
+			personalization.Vector{
+				taste.Festive: 0.75, taste.Retro: 0.8, taste.Colourful: 0.8, taste.Feminine: 0.6,
+				taste.Bold: 0.4, taste.Romantic: 0.3,
+			}),
+		dress("DRESS_43", "Soleil Fringe Maxi", OccasionFestive, LengthMaxi, "ochre", 189,
+			"Ochre maxi with a fringed hem and an embroidered floral yoke — bohemian festival glamour, colourful and free.",
+			personalization.Vector{
+				taste.Festive: 0.7, taste.Bohemian: 0.9, taste.Colourful: 0.7, taste.Romantic: 0.4,
+				taste.Feminine: 0.4,
+			}),
+		dress("DRESS_44", "Rosalind Lace Dress", OccasionFestive, LengthMidi, "ivory", 269,
+			"Ivory lace midi with a sweetheart neckline — romantic, feminine, classic wedding-guest wear.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Romantic: 0.75, taste.Feminine: 0.75, taste.Classic: 0.6,
+				taste.Opulent: 0.3,
+			}),
+		dress("DRESS_45", "Tutti Satin Mini", OccasionFestive, LengthMini, "fuchsia", 179,
+			"Fuchsia satin mini with puffed sleeves — bold, colourful, playful and a little modern.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Bold: 0.8, taste.Colourful: 0.9, taste.Feminine: 0.5,
+				taste.Modern: 0.3,
+			}),
+		dress("DRESS_46", "Eclipse One-Shoulder Gown", OccasionFestive, LengthMaxi, "black", 299,
+			"Black one-shoulder gown, sculpted and sharp — modern, edgy and bold, drama without decoration.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Modern: 0.7, taste.Edgy: 0.7, taste.Bold: 0.75,
+				taste.Minimalistic: 0.5, taste.Structured: 0.4,
+			}),
+		dress("DRESS_47", "Seraphine Tulle Dress", OccasionFestive, LengthMidi, "lilac", 239,
+			"Lilac tulle midi over a fitted bodice — romantic and feminine, lighter and softer than a ballgown.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Romantic: 0.75, taste.Feminine: 0.75, taste.Opulent: 0.4,
+				taste.Colourful: 0.3,
+			}),
+		dress("DRESS_48", "Charleston Beaded Mini", OccasionFestive, LengthMini, "copper", 229,
+			"Copper beaded flapper mini with a dropped waist — twenties glamour, retro, opulent and bold.",
+			personalization.Vector{
+				taste.Festive: 0.85, taste.Retro: 0.85, taste.Opulent: 0.6, taste.Bold: 0.6,
+				taste.Feminine: 0.3,
+			}),
+		dress("DRESS_49", "Contessa Jacquard Gown", OccasionFestive, LengthMaxi, "ruby", 349,
+			"Ruby jacquard gown with a structured bodice — opulent and classic, old-world ballroom.",
+			personalization.Vector{
+				taste.Festive: 0.85, taste.Opulent: 0.75, taste.Classic: 0.7,
+				taste.Structured: 0.5, taste.Feminine: 0.5, taste.Bold: 0.4,
+			}),
+		dress("DRESS_50", "Minuit Velvet Mini", OccasionFestive, LengthMini, "plum", 189,
+			"Plum velvet mini with a wrap front — romantic, feminine and a little opulent, party wear for winter.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Romantic: 0.6, taste.Feminine: 0.7, taste.Opulent: 0.5,
+				taste.Bold: 0.3,
+			}),
+		dress("DRESS_51", "Halo Cape Dress", OccasionFestive, LengthMidi, "silver", 279,
+			"Silver lamé midi with a cape back — bold, modern and a little edgy, festive without frills or romance.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Modern: 0.7, taste.Bold: 0.7, taste.Edgy: 0.5,
+				taste.Opulent: 0.3, taste.Romantic: -0.3,
+			}),
+		dress("DRESS_52", "Tahiti Halter Maxi", OccasionFestive, LengthMaxi, "teal", 159,
+			"Teal tropical-print maxi with a halter neck — colourful holiday-party wear, bold, bohemian and a little casual.",
+			personalization.Vector{
+				taste.Festive: 0.65, taste.Colourful: 0.9, taste.Bold: 0.6, taste.Bohemian: 0.6,
+				taste.Casual: 0.3,
+			}),
+		dress("DRESS_53", "Peony Organza Dress", OccasionFestive, LengthMidi, "peach", 199,
+			"Peach floral organza midi — romantic, feminine garden-party wear with a vintage touch.",
+			personalization.Vector{
+				taste.Festive: 0.75, taste.Romantic: 0.75, taste.Feminine: 0.7, taste.Retro: 0.4,
+				taste.Colourful: 0.4,
+			}),
+		dress("DRESS_54", "Tessera Mirror Mini", OccasionFestive, LengthMini, "cobalt", 169,
+			"Cobalt mini in square mirror sequins, geometric and graphic — modern, edgy, bold party wear, glitter without the romance.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Modern: 0.7, taste.Edgy: 0.6, taste.Bold: 0.7,
+				taste.Colourful: 0.4, taste.Romantic: -0.5,
+			}),
+		dress("DRESS_55", "Cabana Linen Mini", OccasionCasual, LengthMini, "white", 69,
+			"White linen mini with a collar and buttons — crisp, minimal summer basics with a modern line.",
+			personalization.Vector{
+				taste.Casual: 0.9, taste.Minimalistic: 0.75, taste.Modern: 0.4, taste.Classic: 0.2,
+			}),
+		dress("DRESS_56", "Prairie Tiered Maxi", OccasionCasual, LengthMaxi, "cream", 109,
+			"Cream cotton prairie maxi, tiered and smocked — bohemian, romantic, feminine and a little retro.",
+			personalization.Vector{
+				taste.Casual: 0.75, taste.Bohemian: 0.85, taste.Romantic: 0.5, taste.Retro: 0.4,
+				taste.Feminine: 0.5,
+			}),
+		dress("DRESS_57", "Dockside Stripe Dress", OccasionCasual, LengthMidi, "navy", 69,
+			"Navy and white Breton stripe dress — classic, easy weekend wear with a nautical, slightly retro line.",
+			personalization.Vector{
+				taste.Casual: 0.85, taste.Classic: 0.7, taste.Retro: 0.3, taste.Minimalistic: 0.3,
+			}),
+		dress("DRESS_58", "Skate Hoodie Dress", OccasionCasual, LengthMini, "black", 59,
+			"Oversized black sweatshirt hoodie dress — edgy, modern streetwear, nothing feminine about it.",
+			personalization.Vector{
+				taste.Casual: 0.9, taste.Edgy: 0.7, taste.Modern: 0.6, taste.Minimalistic: 0.4,
+				taste.Feminine: -0.5,
+			}),
+		dress("DRESS_59", "Orchard Gingham Dress", OccasionCasual, LengthMidi, "mint", 79,
+			"Mint gingham sundress with buttons down the front — retro, romantic, feminine and sweet.",
+			personalization.Vector{
+				taste.Casual: 0.75, taste.Retro: 0.7, taste.Romantic: 0.5, taste.Feminine: 0.6,
+				taste.Colourful: 0.4,
+			}),
+		dress("DRESS_60", "Foundry Boiler Dress", OccasionCasual, LengthMidi, "olive", 99,
+			"Olive cotton boiler dress with a collar, buttons and patch pockets — structured and utilitarian, a little edgy and modern.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Structured: 0.6, taste.Edgy: 0.5, taste.Modern: 0.3,
+				taste.Minimalistic: 0.3,
+			}),
+		dress("DRESS_61", "Positano Lemon Maxi", OccasionCasual, LengthMaxi, "mustard", 119,
+			"Mustard maxi printed with lemons — loud, colourful holiday wear, bold, happy and a little bohemian.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Colourful: 0.9, taste.Bold: 0.7, taste.Bohemian: 0.3,
+				taste.Feminine: 0.3,
+			}),
+		dress("DRESS_62", "Slate Ribbed Maxi", OccasionCasual, LengthMaxi, "charcoal", 89,
+			"Charcoal ribbed-jersey column to the ankle — minimal, modern, quietly edgy everyday wear.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Minimalistic: 0.7, taste.Modern: 0.6, taste.Edgy: 0.3,
+			}),
+		dress("DRESS_63", "Willow Wrap Dress", OccasionCasual, LengthMidi, "sage", 99,
+			"Sage cotton wrap dress tied at the waist — soft, feminine and bohemian, easy for every day.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Feminine: 0.6, taste.Bohemian: 0.5, taste.Romantic: 0.3,
+			}),
+		dress("DRESS_64", "Daisy Smock Mini", OccasionCasual, LengthMini, "lilac", 69,
+			"Lilac floral mini with a smock bodice — romantic, feminine, colourful and a little retro.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Romantic: 0.65, taste.Feminine: 0.7, taste.Retro: 0.4,
+				taste.Colourful: 0.5,
+			}),
+		dress("DRESS_65", "Camden Tartan Mini", OccasionCasual, LengthMini, "red", 79,
+			"Red tartan mini, kilt-pleated — punk-retro, bold and edgy, colourful in its own way.",
+			personalization.Vector{
+				taste.Casual: 0.75, taste.Edgy: 0.7, taste.Retro: 0.6, taste.Bold: 0.7,
+				taste.Colourful: 0.4,
+			}),
+		dress("DRESS_66", "Kilim Patchwork Maxi", OccasionCasual, LengthMaxi, "rust", 139,
+			"Rust patchwork maxi in mixed prints — bohemian, colourful, a little retro and nothing minimal about it.",
+			personalization.Vector{
+				taste.Casual: 0.75, taste.Bohemian: 0.9, taste.Colourful: 0.7,
+				taste.Minimalistic: -0.6, taste.Retro: 0.3,
+			}),
+		dress("DRESS_67", "Ivy Polo Dress", OccasionCasual, LengthMidi, "forest", 89,
+			"Forest-green piqué polo dress with a collar and buttons — sporty, classic and preppy, a touch retro and structured.",
+			personalization.Vector{
+				taste.Casual: 0.85, taste.Classic: 0.6, taste.Structured: 0.3, taste.Retro: 0.3,
+			}),
+		dress("DRESS_68", "Atoll Jersey Maxi", OccasionCasual, LengthMaxi, "teal", 79,
+			"Teal jersey maxi, sleeveless and plain — simple, modern and colourful, beach to street.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Modern: 0.5, taste.Minimalistic: 0.6,
+				taste.Colourful: 0.5,
+			}),
+		dress("DRESS_69", "Jukebox Swing Dress", OccasionCasual, LengthMidi, "cobalt", 89,
+			"Cobalt polka-dot swing dress with a full skirt — fifties retro, bold, colourful, feminine and a little romantic.",
+			personalization.Vector{
+				taste.Casual: 0.7, taste.Retro: 0.9, taste.Bold: 0.6, taste.Colourful: 0.7,
+				taste.Feminine: 0.5, taste.Romantic: 0.3,
+			}),
+		dress("DRESS_70", "Trail Cargo Mini", OccasionCasual, LengthMini, "khaki", 79,
+			"Khaki cargo mini with patch pockets and a drawcord — utilitarian, edgy, modern and a bit structured.",
+			personalization.Vector{
+				taste.Casual: 0.85, taste.Edgy: 0.55, taste.Structured: 0.5, taste.Modern: 0.4,
+			}),
+		dress("DRESS_71", "Bloom Broderie Mini", OccasionCasual, LengthMini, "blush", 89,
+			"Blush broderie cotton mini with a frilled hem — sweet, romantic and feminine, a little retro, a little opulent.",
+			personalization.Vector{
+				taste.Casual: 0.75, taste.Romantic: 0.7, taste.Feminine: 0.8, taste.Retro: 0.3,
+				taste.Opulent: 0.2,
+			}),
+		dress("DRESS_72", "Nomad Gauze Maxi", OccasionCasual, LengthMaxi, "stone", 99,
+			"Stone cotton-gauze maxi, loose and unlined — minimal, bohemian and quietly modern, nothing opulent about it.",
+			personalization.Vector{
+				taste.Casual: 0.85, taste.Bohemian: 0.6, taste.Minimalistic: 0.6,
+				taste.Modern: 0.3, taste.Opulent: -0.4,
 			}),
 	}
 }

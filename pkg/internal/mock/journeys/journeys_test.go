@@ -49,7 +49,7 @@ func TestJourneyIsMixed(t *testing.T) {
 
 	assert.Equal(t, []string{
 		"womens-fashion", "womens-fashion/trousers", "womens-fashion/dresses", "womens-fashion", "womens-fashion",
-		"home-decoration", "home-decoration/vases", "all-products",
+		"home-decoration", "home-decoration/lamps", "all-products",
 	}, lists)
 	assert.Equal(t, []sesamy.EventName{
 		sesamy.EventNameViewItemList, sesamy.EventNameSelectItem,

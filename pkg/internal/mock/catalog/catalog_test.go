@@ -15,7 +15,7 @@ func TestCatalog(t *testing.T) {
 	t.Parallel()
 
 	products := catalog.All()
-	require.Len(t, products, 54)
+	require.Len(t, products, 216)
 
 	byRail := map[string]int{}
 	lengths := map[string][]string{
@@ -41,11 +41,11 @@ func TestCatalog(t *testing.T) {
 		byRail[item.Category()+" "+item.Occasion()]++
 	}
 
-	// six of each occasion on each fashion rail, six of each home category
+	// 24 of each occasion on each fashion rail, 24 of each home category
 	assert.Equal(t, map[string]int{
-		"Dresses business": 6, "Dresses festive": 6, "Dresses casual": 6,
-		"Trousers business": 6, "Trousers festive": 6, "Trousers casual": 6,
-		"Cushions ": 6, "Lamps ": 6, "Vases ": 6,
+		"Dresses business": 24, "Dresses festive": 24, "Dresses casual": 24,
+		"Trousers business": 24, "Trousers festive": 24, "Trousers casual": 24,
+		"Cushions ": 24, "Lamps ": 24, "Vases ": 24,
 	}, byRail)
 }
 

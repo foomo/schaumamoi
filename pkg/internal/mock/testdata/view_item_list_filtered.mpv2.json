@@ -66,6 +66,141 @@
               "opulent": 0.95,
               "romantic": 0.9
             }
+          },
+          {
+            "affiliation": "Foomo Fashion",
+            "item_brand": "Foomo Atelier",
+            "item_category": "Women's Fashion",
+            "item_category2": "Dresses",
+            "item_category3": "Festive",
+            "item_category4": "Maxi",
+            "item_id": "DRESS_39",
+            "item_list_id": "womens-fashion/dresses",
+            "item_list_name": "Dresses",
+            "item_name": "Aurelia Sequin Gown",
+            "item_variant": "bronze",
+            "price": 369,
+            "quantity": 1,
+            "attractor": {
+              "bold": 0.7,
+              "classic": 0.5,
+              "colourful": 0.3,
+              "feminine": 0.5,
+              "festive": 0.9,
+              "opulent": 0.8
+            }
+          },
+          {
+            "affiliation": "Foomo Fashion",
+            "item_brand": "Foomo Atelier",
+            "item_category": "Women's Fashion",
+            "item_category2": "Dresses",
+            "item_category3": "Festive",
+            "item_category4": "Maxi",
+            "item_id": "DRESS_41",
+            "item_list_id": "womens-fashion/dresses",
+            "item_list_name": "Dresses",
+            "item_name": "Glacier Silk Column",
+            "item_variant": "white",
+            "price": 259,
+            "quantity": 1,
+            "attractor": {
+              "edgy": 0.3,
+              "festive": 0.7,
+              "minimalistic": 0.8,
+              "modern": 0.75,
+              "opulent": -0.5
+            }
+          },
+          {
+            "affiliation": "Foomo Fashion",
+            "item_brand": "Foomo Studio",
+            "item_category": "Women's Fashion",
+            "item_category2": "Dresses",
+            "item_category3": "Festive",
+            "item_category4": "Maxi",
+            "item_id": "DRESS_43",
+            "item_list_id": "womens-fashion/dresses",
+            "item_list_name": "Dresses",
+            "item_name": "Soleil Fringe Maxi",
+            "item_variant": "ochre",
+            "price": 189,
+            "quantity": 1,
+            "attractor": {
+              "bohemian": 0.9,
+              "colourful": 0.7,
+              "feminine": 0.4,
+              "festive": 0.7,
+              "romantic": 0.4
+            }
+          },
+          {
+            "affiliation": "Foomo Fashion",
+            "item_brand": "Foomo Atelier",
+            "item_category": "Women's Fashion",
+            "item_category2": "Dresses",
+            "item_category3": "Festive",
+            "item_category4": "Maxi",
+            "item_id": "DRESS_46",
+            "item_list_id": "womens-fashion/dresses",
+            "item_list_name": "Dresses",
+            "item_name": "Eclipse One-Shoulder Gown",
+            "item_variant": "black",
+            "price": 299,
+            "quantity": 1,
+            "attractor": {
+              "bold": 0.75,
+              "edgy": 0.7,
+              "festive": 0.8,
+              "minimalistic": 0.5,
+              "modern": 0.7,
+              "structured": 0.4
+            }
+          },
+          {
+            "affiliation": "Foomo Fashion",
+            "item_brand": "Foomo Atelier",
+            "item_category": "Women's Fashion",
+            "item_category2": "Dresses",
+            "item_category3": "Festive",
+            "item_category4": "Maxi",
+            "item_id": "DRESS_49",
+            "item_list_id": "womens-fashion/dresses",
+            "item_list_name": "Dresses",
+            "item_name": "Contessa Jacquard Gown",
+            "item_variant": "ruby",
+            "price": 349,
+            "quantity": 1,
+            "attractor": {
+              "bold": 0.4,
+              "classic": 0.7,
+              "feminine": 0.5,
+              "festive": 0.85,
+              "opulent": 0.75,
+              "structured": 0.5
+            }
+          },
+          {
+            "affiliation": "Foomo Fashion",
+            "item_brand": "Foomo Studio",
+            "item_category": "Women's Fashion",
+            "item_category2": "Dresses",
+            "item_category3": "Festive",
+            "item_category4": "Maxi",
+            "item_id": "DRESS_52",
+            "item_list_id": "womens-fashion/dresses",
+            "item_list_name": "Dresses",
+            "item_name": "Tahiti Halter Maxi",
+            "item_variant": "teal",
+            "price": 159,
+            "quantity": 1,
+            "attractor": {
+              "bohemian": 0.6,
+              "bold": 0.6,
+              "casual": 0.3,
+              "colourful": 0.9,
+              "festive": 0.65
+            }
           }
         ],
         "filter_occasion": "festive",
@@ -73,7 +208,7 @@
         "sort_by": "affinity",
         "personalized": true,
         "taste_signals": 0,
-        "result_count": 2
+        "result_count": 8
       }
     }
   ],

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Noir Velvet Cushion, black">
+<title>Noir Velvet Cushion (HOME_28)</title>
+<rect width="300" height="400" fill="#f2f2f2"/>
+<ellipse cx="150" cy="322" rx="100" ry="8" fill="#000000" fill-opacity="0.08"/>
+<defs><linearGradient id="fabric-home_28-fabric" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0e0e0e"/><stop offset="0.38" stop-color="#1a1a1a"/><stop offset="0.5" stop-color="#484848"/><stop offset="0.62" stop-color="#1a1a1a"/><stop offset="1" stop-color="#0e0e0e"/></linearGradient></defs>
+<defs><clipPath id="body-home_28"><path d="M60,120 Q150,104 240,120 Q256,210 240,300 Q150,316 60,300 Q44,210 60,120 Z"/></clipPath></defs>
+<path d="M60,120 Q150,104 240,120 Q256,210 240,300 Q150,316 60,300 Q44,210 60,120 Z" fill="url(#fabric-home_28-fabric)"/>
+<g clip-path="url(#body-home_28)">
+</g>
+<path d="M60,120 Q150,104 240,120 Q256,210 240,300 Q150,316 60,300 Q44,210 60,120 Z" fill="none" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+</svg>

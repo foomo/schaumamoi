@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Imperial Lidded Jar, sapphire">
+<title>Imperial Lidded Jar (HOME_65)</title>
+<rect width="300" height="400" fill="#f2f2f2"/>
+<ellipse cx="150" cy="346" rx="64" ry="8" fill="#000000" fill-opacity="0.08"/>
+<defs><clipPath id="body-home_65"><path d="M114,196 Q78,262 116,342 L184,342 Q222,262 186,196 Z"/></clipPath></defs>
+<path d="M114,196 Q78,262 116,342 L184,342 Q222,262 186,196 Z" fill="#173a7a"/>
+<g clip-path="url(#body-home_65)">
+</g>
+<path d="M114,196 Q78,262 116,342 L184,342 Q222,262 186,196 Z" fill="none" stroke="#0f264f" stroke-width="2" stroke-linejoin="round"/>
+<path d="M118,198 Q150,164 182,198 Z" fill="#173a7a" stroke="#0f264f" stroke-width="2"/><circle cx="150" cy="170" r="7" fill="#173a7a" stroke="#0f264f" stroke-width="2"/>
+</svg>

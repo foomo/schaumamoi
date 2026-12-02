@@ -5,9 +5,10 @@ import (
 	"github.com/foomo/schaumamoi/pkg/personalization"
 )
 
-// Trousers is the trouser rail, four per occasion, cut against the same dimensions as
-// the dresses so one taste can rank both. Two of the personas land here rather than on
-// a dress: Lena on the joggers, Mira on the cigarette trousers — see TestPersonaTopMatch.
+// Trousers is the trouser rail, twenty-four per occasion, cut against the same dimensions as
+// the dresses so one taste can rank both. Three of the personas land here rather than on
+// a dress: Kate on the pleated trousers, Lena on the joggers, Mira on the cigarette
+// trousers — see TestPersonaTopMatch.
 func Trousers() []Item {
 	return []Item{
 		trousers("TROUSERS_01", "Temple Pleated Trousers", OccasionBusiness, LengthFull, "navy", 169,
@@ -115,6 +116,325 @@ func Trousers() []Item {
 			"Black jersey track pants with a side stripe and cuffs — sporty, minimal, fuss-free.",
 			personalization.Vector{
 				taste.Casual: 0.9, taste.Minimalistic: 0.8, taste.Modern: 0.6, taste.Edgy: 0.5,
+			}),
+		trousers("TROUSERS_19", "Marlowe Cropped Trousers", OccasionBusiness, LengthCropped, "stone", 139,
+			"Stone cotton twill, cropped at the calf with a pressed crease — clean, modern office wear, nothing opulent about it.",
+			personalization.Vector{
+				taste.Business: 0.75, taste.Modern: 0.6, taste.Minimalistic: 0.6,
+				taste.Structured: 0.5, taste.Opulent: -0.4,
+			}),
+		trousers("TROUSERS_20", "Chancellor Pinstripe Trousers", OccasionBusiness, LengthFull, "charcoal", 189,
+			"Charcoal pinstripe wool with front pleats and turn-up cuffs — old-school City tailoring, classic and retro, nothing modern about it.",
+			personalization.Vector{
+				taste.Business: 0.8, taste.Classic: 0.6, taste.Structured: 0.6,
+				taste.Retro: 0.6, taste.Modern: -0.2,
+			}),
+		trousers("TROUSERS_21", "Facet Ankle Trousers", OccasionBusiness, LengthAnkle, "white", 159,
+			"White bonded crepe to the ankle with a blade-sharp crease — stark, modern and a little edgy, nothing classic about it.",
+			personalization.Vector{
+				taste.Business: 0.7, taste.Modern: 0.8, taste.Minimalistic: 0.7,
+				taste.Edgy: 0.6, taste.Structured: 0.6, taste.Classic: -0.4,
+			}),
+		trousers("TROUSERS_22", "Bloomsbury Culottes", OccasionBusiness, LengthCropped, "sage", 129,
+			"Sage crepe culottes with soft pleats, wide and cropped mid-calf — gentle, feminine office wear with a retro air.",
+			personalization.Vector{
+				taste.Business: 0.65, taste.Feminine: 0.6, taste.Retro: 0.5,
+				taste.Romantic: 0.3, taste.Classic: 0.3,
+			}),
+		trousers("TROUSERS_23", "Mayfair Flannel Trousers", OccasionBusiness, LengthFull, "taupe", 199,
+			"Taupe flannel with a single pleat and a straight leg — quiet, plain, classic tailoring, never modern.",
+			personalization.Vector{
+				taste.Business: 0.85, taste.Classic: 0.65, taste.Structured: 0.6,
+				taste.Minimalistic: 0.4, taste.Modern: -0.2,
+			}),
+		trousers("TROUSERS_24", "Ridge Paperbag Trousers", OccasionBusiness, LengthAnkle, "ochre", 119,
+			"Ochre paperbag waist with a tie belt and a tapered ankle leg — retro, feminine and a little bold for the office.",
+			personalization.Vector{
+				taste.Business: 0.6, taste.Retro: 0.7, taste.Bold: 0.5,
+				taste.Feminine: 0.4, taste.Colourful: 0.4,
+			}),
+		trousers("TROUSERS_25", "Vector Split-Hem Trousers", OccasionBusiness, LengthAnkle, "black", 169,
+			"Black stretch suiting with split hems and a hard crease — edgy, modern and a bit bold, nothing classic about it.",
+			personalization.Vector{
+				taste.Business: 0.7, taste.Edgy: 0.8, taste.Modern: 0.8,
+				taste.Structured: 0.6, taste.Bold: 0.3, taste.Classic: -0.6,
+			}),
+		trousers("TROUSERS_26", "Harrow Turn-Up Trousers", OccasionBusiness, LengthCropped, "chocolate", 149,
+			"Chocolate wool with turn-up cuffs, cropped at the ankle bone — retro tailoring on a classic line.",
+			personalization.Vector{
+				taste.Business: 0.75, taste.Retro: 0.7, taste.Classic: 0.6, taste.Structured: 0.5,
+			}),
+		trousers("TROUSERS_27", "Atlas Wide-Leg Trousers", OccasionBusiness, LengthFull, "ivory", 179,
+			"Ivory wool, high waist and a wide, pressed leg — light, feminine tailoring, classic with a modern touch.",
+			personalization.Vector{
+				taste.Business: 0.7, taste.Feminine: 0.5, taste.Classic: 0.5,
+				taste.Structured: 0.5, taste.Romantic: 0.3, taste.Modern: 0.2,
+			}),
+		trousers("TROUSERS_28", "Corbusier Tapered Trousers", OccasionBusiness, LengthAnkle, "cobalt", 159,
+			"Cobalt tapered trousers with a sharp crease — modern tailoring in a bold block of colour.",
+			personalization.Vector{
+				taste.Business: 0.7, taste.Modern: 0.7, taste.Bold: 0.6,
+				taste.Colourful: 0.6, taste.Structured: 0.5, taste.Minimalistic: 0.3,
+			}),
+		trousers("TROUSERS_29", "Brogue Check Trousers", OccasionBusiness, LengthCropped, "rust", 139,
+			"Rust and cream check, slim and cropped — retro suiting, a little bold and colourful.",
+			personalization.Vector{
+				taste.Business: 0.65, taste.Retro: 0.7, taste.Bold: 0.5,
+				taste.Colourful: 0.5, taste.Classic: 0.3,
+			}),
+		trousers("TROUSERS_30", "Gallery Pleated Trousers", OccasionBusiness, LengthFull, "sapphire", 179,
+			"Sapphire crepe with double pleats and a fluid straight leg — modern, minimal tailoring with a soft, feminine line.",
+			personalization.Vector{
+				taste.Business: 0.75, taste.Modern: 0.6, taste.Structured: 0.5,
+				taste.Feminine: 0.4, taste.Minimalistic: 0.4,
+			}),
+		trousers("TROUSERS_31", "Quarry Utility Trousers", OccasionBusiness, LengthAnkle, "olive", 129,
+			"Olive twill with patch pockets and a cinched ankle — utilitarian, modern office wear with an edge and a casual streak.",
+			personalization.Vector{
+				taste.Business: 0.65, taste.Edgy: 0.6, taste.Modern: 0.5,
+				taste.Structured: 0.5, taste.Casual: 0.3,
+			}),
+		trousers("TROUSERS_32", "Bureau Cigarette Trousers", OccasionBusiness, LengthCropped, "burgundy", 149,
+			"Burgundy cigarette trousers cropped above the ankle with a crease — polished and classic, feminine and a little bold.",
+			personalization.Vector{
+				taste.Business: 0.75, taste.Structured: 0.5, taste.Feminine: 0.4,
+				taste.Bold: 0.4, taste.Classic: 0.4, taste.Colourful: 0.3,
+			}),
+		trousers("TROUSERS_33", "Regent Wool Trousers", OccasionBusiness, LengthFull, "forest", 209,
+			"Forest-green wool, flat front and a straight leg — classic, retro-leaning tailoring in a deeper colour.",
+			personalization.Vector{
+				taste.Business: 0.8, taste.Classic: 0.6, taste.Structured: 0.6,
+				taste.Colourful: 0.3, taste.Retro: 0.3,
+			}),
+		trousers("TROUSERS_34", "Pivot Barrel Trousers", OccasionBusiness, LengthAnkle, "lilac", 149,
+			"Lilac crepe with a curved barrel leg to the ankle — fashion-forward office wear, bold, colourful and a little edgy, nothing classic about it.",
+			personalization.Vector{
+				taste.Business: 0.6, taste.Modern: 0.7, taste.Bold: 0.6,
+				taste.Edgy: 0.5, taste.Colourful: 0.5, taste.Classic: -0.4,
+			}),
+		trousers("TROUSERS_35", "Tribeca Faux-Leather Trousers", OccasionBusiness, LengthCropped, "charcoal", 179,
+			"Charcoal faux leather, slim and cropped with a crease — edgy, modern and minimal, built for a creative office rather than a classic one.",
+			personalization.Vector{
+				taste.Business: 0.65, taste.Edgy: 0.8, taste.Modern: 0.7,
+				taste.Structured: 0.5, taste.Minimalistic: 0.4, taste.Classic: -0.5,
+			}),
+		trousers("TROUSERS_36", "Heritage Herringbone Trousers", OccasionBusiness, LengthFull, "bronze", 219,
+			"Bronze herringbone tweed with front pleats — country-house tailoring, classic and retro, nothing modern about it.",
+			personalization.Vector{
+				taste.Business: 0.7, taste.Classic: 0.7, taste.Retro: 0.7,
+				taste.Structured: 0.5, taste.Modern: -0.3,
+			}),
+		trousers("TROUSERS_37", "Aurora Satin Palazzo", OccasionFestive, LengthFull, "emerald", 229,
+			"Emerald satin palazzo, wide and fluid — glamorous, romantic and feminine, a bold colour for the evening.",
+			personalization.Vector{
+				taste.Festive: 0.85, taste.Opulent: 0.7, taste.Romantic: 0.6,
+				taste.Feminine: 0.6, taste.Bold: 0.5, taste.Colourful: 0.5,
+			}),
+		trousers("TROUSERS_38", "Starlight Sequin Cigarettes", OccasionFestive, LengthAnkle, "black", 199,
+			"Black sequin cigarette trousers, slim to the ankle — sleek, modern party wear with sparkle and an edge.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Bold: 0.6, taste.Edgy: 0.5,
+				taste.Modern: 0.5, taste.Opulent: 0.5,
+			}),
+		trousers("TROUSERS_39", "Rococo Brocade Culottes", OccasionFestive, LengthCropped, "ruby", 219,
+			"Ruby brocade culottes cropped at the calf — ornate, opulent, retro and colourful, anything but minimal.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Opulent: 0.8, taste.Retro: 0.6,
+				taste.Colourful: 0.6, taste.Bold: 0.5, taste.Minimalistic: -0.5,
+			}),
+		trousers("TROUSERS_40", "Nocturne Velvet Cigarettes", OccasionFestive, LengthAnkle, "sapphire", 189,
+			"Sapphire velvet cigarette trousers with a crease — rich fabric on a clean, classic, structured line.",
+			personalization.Vector{
+				taste.Festive: 0.75, taste.Opulent: 0.5, taste.Classic: 0.5,
+				taste.Structured: 0.5, taste.Minimalistic: 0.3,
+			}),
+		trousers("TROUSERS_41", "Marquee Silk Trousers", OccasionFestive, LengthFull, "fuchsia", 199,
+			"Fuchsia silk with a wide, swishy leg — bold, colourful and romantic, feminine party wear.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Colourful: 0.8, taste.Bold: 0.7,
+				taste.Romantic: 0.5, taste.Feminine: 0.5,
+			}),
+		trousers("TROUSERS_42", "Mirage Lamé Trousers", OccasionFestive, LengthCropped, "copper", 179,
+			"Copper lamé with knife pleats, cropped above the ankle — retro shimmer for the dance floor, bold and a little opulent.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Retro: 0.7, taste.Bold: 0.6,
+				taste.Opulent: 0.5, taste.Colourful: 0.4,
+			}),
+		trousers("TROUSERS_43", "Noir Tuxedo Culottes", OccasionFestive, LengthCropped, "black", 189,
+			"Black tuxedo culottes with a satin side stripe, cropped — sharp, minimal, modern and edgy evening wear, nothing opulent about it.",
+			personalization.Vector{
+				taste.Festive: 0.7, taste.Edgy: 0.7, taste.Minimalistic: 0.6,
+				taste.Structured: 0.6, taste.Modern: 0.6, taste.Opulent: -0.3,
+			}),
+		trousers("TROUSERS_44", "Belle Époque Lace Trousers", OccasionFestive, LengthFull, "blush", 249,
+			"Blush lace over silk, wide and floor-length — delicate, opulent, deeply romantic and very feminine, anything but minimal.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Romantic: 0.85, taste.Feminine: 0.8,
+				taste.Opulent: 0.6, taste.Minimalistic: -0.4,
+			}),
+		trousers("TROUSERS_45", "Halo Satin Track Trousers", OccasionFestive, LengthAnkle, "ivory", 159,
+			"Ivory satin with a side stripe and cuffs — eveningwear with a sporty, modern, minimal edge and a casual streak.",
+			personalization.Vector{
+				taste.Festive: 0.65, taste.Modern: 0.7, taste.Edgy: 0.5,
+				taste.Casual: 0.4, taste.Minimalistic: 0.4,
+			}),
+		trousers("TROUSERS_46", "Firebird Crepe Flares", OccasionFestive, LengthFull, "red", 199,
+			"Red crepe, flared from the knee — seventies glamour, bold, colourful and a little feminine.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Bold: 0.85, taste.Retro: 0.7,
+				taste.Colourful: 0.7, taste.Feminine: 0.4,
+			}),
+		trousers("TROUSERS_47", "Contessa Jacquard Trousers", OccasionFestive, LengthAnkle, "bronze", 229,
+			"Bronze jacquard with front pleats, slim to the ankle — classic, structured and opulent occasion wear with a retro hint.",
+			personalization.Vector{
+				taste.Festive: 0.75, taste.Opulent: 0.6, taste.Classic: 0.6,
+				taste.Structured: 0.5, taste.Retro: 0.3,
+			}),
+		trousers("TROUSERS_48", "Kasbah Embroidered Trousers", OccasionFestive, LengthCropped, "teal", 189,
+			"Teal trousers embroidered all over, loose and cropped — bohemian and colourful, bold and a little romantic.",
+			personalization.Vector{
+				taste.Festive: 0.7, taste.Bohemian: 0.8, taste.Colourful: 0.7,
+				taste.Bold: 0.4, taste.Romantic: 0.4,
+			}),
+		trousers("TROUSERS_49", "Opera Crepe Trousers", OccasionFestive, LengthFull, "navy", 169,
+			"Navy crepe with a pressed crease and a straight leg — a quiet, classic, structured choice for a formal evening, nothing modern about it.",
+			personalization.Vector{
+				taste.Festive: 0.7, taste.Classic: 0.7, taste.Structured: 0.6,
+				taste.Minimalistic: 0.4, taste.Modern: -0.2,
+			}),
+		trousers("TROUSERS_50", "Peony Satin Culottes", OccasionFestive, LengthCropped, "rose", 169,
+			"Rose satin culottes with soft pleats, cropped mid-calf — pretty, feminine and romantic, with a touch of colour and no edge at all.",
+			personalization.Vector{
+				taste.Festive: 0.75, taste.Feminine: 0.7, taste.Romantic: 0.7,
+				taste.Colourful: 0.4, taste.Edgy: -0.3,
+			}),
+		trousers("TROUSERS_51", "Electra Vinyl Trousers", OccasionFestive, LengthAnkle, "cobalt", 179,
+			"Cobalt vinyl, slim and high-shine to the ankle — edgy, bold, modern party wear, nothing romantic about it.",
+			personalization.Vector{
+				taste.Festive: 0.7, taste.Edgy: 0.85, taste.Bold: 0.7,
+				taste.Modern: 0.6, taste.Romantic: -0.4,
+			}),
+		trousers("TROUSERS_52", "Gatsby Beaded Trousers", OccasionFestive, LengthFull, "gold", 289,
+			"Gold beaded crepe with a wide leg — twenties opulence, retro, bold and lavish, a little feminine.",
+			personalization.Vector{
+				taste.Festive: 0.85, taste.Opulent: 0.8, taste.Retro: 0.7,
+				taste.Bold: 0.5, taste.Feminine: 0.4,
+			}),
+		trousers("TROUSERS_53", "Tango Wrap Trousers", OccasionFestive, LengthAnkle, "coral", 159,
+			"Coral crepe with a wrap front and a fluid ankle leg — feminine, colourful, a little romantic and a little retro.",
+			personalization.Vector{
+				taste.Festive: 0.7, taste.Feminine: 0.6, taste.Colourful: 0.6,
+				taste.Retro: 0.4, taste.Romantic: 0.4,
+			}),
+		trousers("TROUSERS_54", "Lunar Metallic Culottes", OccasionFestive, LengthCropped, "silver", 169,
+			"Silver metallic culottes, wide and cropped at the calf — modern shine, bold and a little opulent but uncluttered.",
+			personalization.Vector{
+				taste.Festive: 0.8, taste.Modern: 0.6, taste.Bold: 0.6,
+				taste.Opulent: 0.5, taste.Minimalistic: 0.3,
+			}),
+		trousers("TROUSERS_55", "Tidal Chinos", OccasionCasual, LengthAnkle, "stone", 79,
+			"Stone cotton chinos, slim to the ankle — plain, classic, minimal weekend wear with a little structure.",
+			personalization.Vector{
+				taste.Casual: 0.85, taste.Classic: 0.5, taste.Minimalistic: 0.5, taste.Structured: 0.3,
+			}),
+		trousers("TROUSERS_56", "Rambler Wide Jeans", OccasionCasual, LengthFull, "sky", 99,
+			"Light sky denim, high-rise with a wide leg — retro and relaxed, a bit bohemian, a bit feminine.",
+			personalization.Vector{
+				taste.Casual: 0.85, taste.Retro: 0.7, taste.Bohemian: 0.3, taste.Feminine: 0.3,
+			}),
+		trousers("TROUSERS_57", "Studio Drawstring Trousers", OccasionCasual, LengthCropped, "white", 69,
+			"White cotton with a drawstring waist, cropped and straight — minimal, modern and fuss-free, with a faint edge.",
+			personalization.Vector{
+				taste.Casual: 0.85, taste.Minimalistic: 0.8, taste.Modern: 0.6, taste.Edgy: 0.2,
+			}),
+		trousers("TROUSERS_58", "Nomad Harem Trousers", OccasionCasual, LengthAnkle, "terracotta", 69,
+			"Terracotta harem trousers with a drawstring and cuffs — loose, bohemian, colourful and a little romantic, nothing structured about them.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Bohemian: 0.85, taste.Colourful: 0.5,
+				taste.Romantic: 0.3, taste.Structured: -0.5,
+			}),
+		trousers("TROUSERS_59", "Skate Carpenter Jeans", OccasionCasual, LengthFull, "black", 99,
+			"Black denim with patch pockets and a loose leg — edgy skate-park casual, modern and a bit bold, nothing classic about it.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Edgy: 0.75, taste.Modern: 0.5,
+				taste.Bold: 0.3, taste.Classic: -0.4,
+			}),
+		trousers("TROUSERS_60", "Boardwalk Striped Trousers", OccasionCasual, LengthCropped, "cobalt", 79,
+			"Cobalt cotton with a white side stripe, cropped and loose — breezy, bold and colourful, a little retro and bohemian.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Colourful: 0.7, taste.Bold: 0.5,
+				taste.Retro: 0.4, taste.Bohemian: 0.3,
+			}),
+		trousers("TROUSERS_61", "Fern Cord Flares", OccasionCasual, LengthFull, "rust", 89,
+			"Rust needlecord, flared from the knee — retro and bohemian, with a little colour.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Retro: 0.8, taste.Bohemian: 0.6, taste.Colourful: 0.3,
+			}),
+		trousers("TROUSERS_62", "Loft Wide-Leg Sweatpants", OccasionCasual, LengthFull, "charcoal", 75,
+			"Charcoal jersey with a drawstring and a wide, straight leg — minimal, modern loungewear with a faint edge, nothing opulent about it.",
+			personalization.Vector{
+				taste.Casual: 0.9, taste.Minimalistic: 0.7, taste.Modern: 0.5,
+				taste.Edgy: 0.3, taste.Opulent: -0.4,
+			}),
+		trousers("TROUSERS_63", "Tidepool Linen Culottes", OccasionCasual, LengthCropped, "sand", 85,
+			"Sand linen culottes, wide and cropped mid-calf — easy, feminine summer wear with a bohemian, slightly romantic air, simply cut.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Bohemian: 0.6, taste.Feminine: 0.5,
+				taste.Minimalistic: 0.3, taste.Romantic: 0.3,
+			}),
+		trousers("TROUSERS_64", "Paddock Jodhpurs", OccasionCasual, LengthAnkle, "taupe", 119,
+			"Taupe stretch twill jodhpurs, fitted to the ankle — equestrian, classic, structured and a little retro and feminine.",
+			personalization.Vector{
+				taste.Casual: 0.75, taste.Classic: 0.6, taste.Retro: 0.6,
+				taste.Structured: 0.5, taste.Feminine: 0.3,
+			}),
+		trousers("TROUSERS_65", "Patchwork Folk Jeans", OccasionCasual, LengthFull, "indigo", 109,
+			"Indigo denim patched with printed cotton — colourful, bohemian and bold, anything but minimal.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Bohemian: 0.8, taste.Colourful: 0.8,
+				taste.Bold: 0.5, taste.Minimalistic: -0.5,
+			}),
+		trousers("TROUSERS_66", "Orchard Paperbag Chinos", OccasionCasual, LengthCropped, "mint", 79,
+			"Mint cotton with a paperbag waist, cropped and relaxed — fresh, feminine and colourful, a little retro and bold.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Colourful: 0.6, taste.Feminine: 0.5,
+				taste.Retro: 0.3, taste.Bold: 0.3,
+			}),
+		trousers("TROUSERS_67", "Contour Barrel Jeans", OccasionCasual, LengthAnkle, "ivory", 109,
+			"Ivory denim with a curved barrel leg to the ankle — modern and fashion-forward, a little edgy and bold, nothing classic about it.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Modern: 0.75, taste.Edgy: 0.5,
+				taste.Bold: 0.4, taste.Classic: -0.3,
+			}),
+		trousers("TROUSERS_68", "Summit Ripstop Trousers", OccasionCasual, LengthCropped, "forest", 95,
+			"Forest ripstop with patch pockets and a toggled hem, cropped — utilitarian, modern, tough and plainly structured.",
+			personalization.Vector{
+				taste.Casual: 0.8, taste.Edgy: 0.6, taste.Structured: 0.5,
+				taste.Modern: 0.5, taste.Minimalistic: 0.3,
+			}),
+		trousers("TROUSERS_69", "Cloud Waffle Joggers", OccasionCasual, LengthAnkle, "lilac", 65,
+			"Lilac waffle jersey with a drawstring and cuffs — soft, pretty and easy, feminine with a little colour and romance, simply made.",
+			personalization.Vector{
+				taste.Casual: 0.9, taste.Feminine: 0.5, taste.Colourful: 0.4,
+				taste.Minimalistic: 0.4, taste.Romantic: 0.3,
+			}),
+		trousers("TROUSERS_70", "Mariner Sailor Trousers", OccasionCasual, LengthFull, "navy", 109,
+			"Navy cotton sailor trousers with a button front and a wide leg — retro and classic, neatly structured, a little bold.",
+			personalization.Vector{
+				taste.Casual: 0.75, taste.Retro: 0.75, taste.Classic: 0.6,
+				taste.Structured: 0.4, taste.Bold: 0.2,
+			}),
+		trousers("TROUSERS_71", "Pixel Print Joggers", OccasionCasual, LengthAnkle, "mustard", 69,
+			"Mustard joggers with a drawstring, cuffs and a graphic print — loud, colourful and bold with an edge, anything but minimal.",
+			personalization.Vector{
+				taste.Casual: 0.85, taste.Bold: 0.7, taste.Colourful: 0.8,
+				taste.Edgy: 0.4, taste.Minimalistic: -0.5,
+			}),
+		trousers("TROUSERS_72", "Malibu Frayed Jeans", OccasionCasual, LengthCropped, "peach", 89,
+			"Peach washed denim, cropped with a frayed hem — laid-back, retro and colourful, a little bohemian, plainly cut.",
+			personalization.Vector{
+				taste.Casual: 0.85, taste.Retro: 0.5, taste.Colourful: 0.5,
+				taste.Bohemian: 0.4, taste.Minimalistic: 0.2,
 			}),
 	}
 }

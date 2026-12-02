@@ -63,8 +63,8 @@ func TestCategoryTree(t *testing.T) {
 
 	assert.Panics(t, func() { shop.Category("womens-fashion/hats", shop.Filters{}, shop.Sorting{}) })
 
-	assert.Len(t, catalog.Dresses(), 18)
-	assert.Len(t, catalog.Trousers(), 18)
+	assert.Len(t, catalog.Dresses(), 72)
+	assert.Len(t, catalog.Trousers(), 72)
 }
 
 // TestAffinitySort covers the ranking itself: best match first, and stable across runs

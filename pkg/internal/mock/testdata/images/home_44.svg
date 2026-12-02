@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Burnished Copper Pendant, copper">
+<title>Burnished Copper Pendant (HOME_44)</title>
+<rect width="300" height="400" fill="#f2f2f2"/>
+<path d="M150,0 V122" stroke="#1d1d1d" stroke-width="3"/>
+<ellipse cx="150" cy="208" rx="36" ry="9" fill="#fff3c4"/>
+<defs><clipPath id="body-home_44"><path d="M78,206 Q78,122 150,120 Q222,122 222,206 Z"/></clipPath></defs>
+<path d="M78,206 Q78,122 150,120 Q222,122 222,206 Z" fill="#dbbba6"/>
+<g clip-path="url(#body-home_44)">
+</g>
+<path d="M78,206 Q78,122 150,120 Q222,122 222,206 Z" fill="none" stroke="#8e7a6c" stroke-width="2" stroke-linejoin="round"/>
+</svg>

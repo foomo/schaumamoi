@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Boardwalk Striped Trousers, cobalt">
+<title>Boardwalk Striped Trousers (TROUSERS_60)</title>
+<rect width="300" height="400" fill="#edf3ec"/>
+<path d="M150,30 C150,18 162,18 162,26 M150,30 L150,48 M84,48 L216,48" fill="none" stroke="#8a8f96" stroke-width="3" stroke-linecap="round"/>
+<defs><clipPath id="body-trousers_60"><path d="M100,70 L94,140 L90.6,290 L145.2,290 L150,160 L154.8,290 L209.4,290 L206,140 L200,70 Z"/></clipPath></defs>
+<path d="M100,70 L94,140 L90.6,290 L145.2,290 L150,160 L154.8,290 L209.4,290 L206,140 L200,70 Z" fill="#1f4fa8"/>
+<g clip-path="url(#body-trousers_60)">
+<rect x="0" y="70" width="300" height="14" fill="#163776" fill-opacity="0.55"/>
+<path d="M102,84 L96,140 L92.6,294" fill="none" stroke="#6284c2" stroke-width="6"/><path d="M198,84 L204,140 L207.4,294" fill="none" stroke="#6284c2" stroke-width="6"/>
+<path d="M150,84 L150,134 Q150,146 138,148" fill="none" stroke="#14336d" stroke-width="1.5"/>
+
+</g>
+<path d="M100,70 L94,140 L90.6,290 L145.2,290 L150,160 L154.8,290 L209.4,290 L206,140 L200,70 Z" fill="none" stroke="#14336d" stroke-width="2" stroke-linejoin="round"/>
+<rect x="106" y="44" width="10" height="34" rx="2" fill="#8a8f96"/><rect x="184" y="44" width="10" height="34" rx="2" fill="#8a8f96"/>
+</svg>

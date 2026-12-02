@@ -1,4 +1,4 @@
-// Package catalog is what the mock shop sells: 54 products in a small category tree,
+// Package catalog is what the mock shop sells: 216 products in a small category tree,
 // dresses and trousers in women's fashion, cushions, lamps and vases in home decoration.
 //
 // Every product carries an attractor, a taste vector saying what it appeals to, and a

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Lilac Ruffle Cushion, lilac">
+<title>Lilac Ruffle Cushion (HOME_36)</title>
+<rect width="300" height="400" fill="#f2f2f2"/>
+<ellipse cx="150" cy="322" rx="100" ry="8" fill="#000000" fill-opacity="0.08"/>
+<defs><clipPath id="body-home_36"><path d="M60,120 Q150,104 240,120 Q256,210 240,300 Q150,316 60,300 Q44,210 60,120 Z"/></clipPath></defs>
+<path d="M60,120 Q150,104 240,120 Q256,210 240,300 Q150,316 60,300 Q44,210 60,120 Z" fill="#b9a3d4"/>
+<g clip-path="url(#body-home_36)">
+</g>
+<path d="M60,120 Q150,104 240,120 Q256,210 240,300 Q150,316 60,300 Q44,210 60,120 Z" fill="none" stroke="#786a8a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

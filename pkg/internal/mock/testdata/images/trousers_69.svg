@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Cloud Waffle Joggers, lilac">
+<title>Cloud Waffle Joggers (TROUSERS_69)</title>
+<rect width="300" height="400" fill="#edf3ec"/>
+<path d="M150,30 C150,18 162,18 162,26 M150,30 L150,48 M84,48 L216,48" fill="none" stroke="#8a8f96" stroke-width="3" stroke-linecap="round"/>
+<defs><clipPath id="body-trousers_69"><path d="M100,70 L94,140 L91.4,335 L144.8,335 L150,160 L155.2,335 L208.6,335 L206,140 L200,70 Z"/></clipPath></defs>
+<path d="M100,70 L94,140 L91.4,335 L144.8,335 L150,160 L155.2,335 L208.6,335 L206,140 L200,70 Z" fill="#b9a3d4"/>
+<g clip-path="url(#body-trousers_69)">
+<rect x="0" y="70" width="300" height="14" fill="#827294" fill-opacity="0.55"/>
+<rect x="91.4" y="321" width="53.4" height="14" fill="#9482aa"/><rect x="155.2" y="321" width="53.4" height="14" fill="#9482aa"/>
+</g>
+<path d="M100,70 L94,140 L91.4,335 L144.8,335 L150,160 L155.2,335 L208.6,335 L206,140 L200,70 Z" fill="none" stroke="#786a8a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M146,80 q-2,14 -6,28 M154,80 q4,12 10,24" fill="none" stroke="#e3daee" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="106" y="44" width="10" height="34" rx="2" fill="#8a8f96"/><rect x="184" y="44" width="10" height="34" rx="2" fill="#8a8f96"/>
+</svg>

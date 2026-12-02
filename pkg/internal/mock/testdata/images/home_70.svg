@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Nightfall Smoked Jar, indigo">
+<title>Nightfall Smoked Jar (HOME_70)</title>
+<rect width="300" height="400" fill="#f2f2f2"/>
+<ellipse cx="150" cy="346" rx="64" ry="8" fill="#000000" fill-opacity="0.08"/>
+<defs><linearGradient id="glass-home_70" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2f4a7a"/><stop offset="0.45" stop-color="#63779b"/><stop offset="0.6" stop-color="#2f4a7a"/><stop offset="1" stop-color="#1c2c49"/></linearGradient></defs>
+<defs><clipPath id="body-home_70"><path d="M114,196 Q78,262 116,342 L184,342 Q222,262 186,196 Z"/></clipPath></defs>
+<path d="M114,196 Q78,262 116,342 L184,342 Q222,262 186,196 Z" fill="url(#glass-home_70)"/>
+<g clip-path="url(#body-home_70)">
+</g>
+<path d="M114,196 Q78,262 116,342 L184,342 Q222,262 186,196 Z" fill="none" stroke="#1f304f" stroke-width="2" stroke-linejoin="round"/>
+</svg>

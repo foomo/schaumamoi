@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Saffron Kaftan Dress, ochre">
+<title>Saffron Kaftan Dress (DRESS_26)</title>
+<rect width="300" height="400" fill="#eceff3"/>
+<path d="M150,30 C150,18 162,18 162,26 M150,30 L88,62 L212,62 Z" fill="none" stroke="#8a8f96" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<defs><clipPath id="body-dress_26"><path d="M108,100 L108,170 L69.7,372 Q150,382 230.3,372 L192,170 L192,100 L150,134 L108,100 Z"/></clipPath></defs>
+<path d="M116,101 L122,54 M184,101 L178,54" stroke="#7d5a1e" stroke-width="3" stroke-linecap="round"/>
+<path d="M108,100 L108,170 L69.7,372 Q150,382 230.3,372 L192,170 L192,100 L150,134 L108,100 Z" fill="#c08a2e"/>
+<g clip-path="url(#body-dress_26)">
+</g>
+<path d="M108,100 L108,170 L69.7,372 Q150,382 230.3,372 L192,170 L192,100 L150,134 L108,100 Z" fill="none" stroke="#7d5a1e" stroke-width="2" stroke-linejoin="round"/>
+</svg>

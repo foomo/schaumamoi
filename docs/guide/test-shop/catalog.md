@@ -1,6 +1,6 @@
 # Catalog
 
-`pkg/internal/mock/catalog` is what the test shop sells: 54 products in a small category
+`pkg/internal/mock/catalog` is what the test shop sells: 216 products in a small category
 tree, each with an attractor vector and a description saying the same thing in prose.
 Here is every one of them, as the tests see it.
 
@@ -9,14 +9,14 @@ Here is every one of them, as the tests see it.
 
 ## Products
 
-There are 18 dresses and 18 pairs of trousers, six of each per occasion, and 18 home
-decoration pieces, six per category. Several products in each section suit each
+There are 72 dresses and 72 pairs of trousers, 24 of each per occasion, and 72 home
+decoration pieces, 24 per category. Several products in each section suit each
 persona, so a shopper has real alternatives to choose between. Names are shop-style, an
 invented model name plus what the product is (`Halden Concrete Pendant`, `Odette Tulle
 Ballgown`); the description, not the name, says what taste it serves.
 
 ```go
-catalog.All()             // []catalog.Item, all 54
+catalog.All()             // []catalog.Item, all 216
 catalog.Fashion()         // dresses then trousers
 catalog.HomeDecoration()  // cushions, lamps, vases
 catalog.Dresses()         // one category

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Bloomsbury Culottes, sage">
+<title>Bloomsbury Culottes (TROUSERS_22)</title>
+<rect width="300" height="400" fill="#eceff3"/>
+<path d="M150,30 C150,18 162,18 162,26 M150,30 L150,48 M84,48 L216,48" fill="none" stroke="#8a8f96" stroke-width="3" stroke-linecap="round"/>
+<defs><clipPath id="body-trousers_22"><path d="M100,70 L94,140 L83.7,290 L147,290 L150,160 L153,290 L216.3,290 L206,140 L200,70 Z"/></clipPath></defs>
+<path d="M100,70 L94,140 L83.7,290 L147,290 L150,160 L153,290 L216.3,290 L206,140 L200,70 Z" fill="#9cae8c"/>
+<g clip-path="url(#body-trousers_22)">
+<rect x="0" y="70" width="300" height="14" fill="#6d7a62" fill-opacity="0.55"/>
+<path d="M150,84 L150,134 Q150,146 138,148" fill="none" stroke="#65715b" stroke-width="1.5"/>
+<path d="M128,84 L124,150" stroke="#65715b" stroke-width="1.5"/><path d="M122,140 L115.9,290" stroke="#b5c2a9" stroke-width="1.2" stroke-opacity="0.8"/><path d="M172,84 L176,150" stroke="#65715b" stroke-width="1.5"/><path d="M178,140 L184.1,290" stroke="#b5c2a9" stroke-width="1.2" stroke-opacity="0.8"/>
+</g>
+<path d="M100,70 L94,140 L83.7,290 L147,290 L150,160 L153,290 L216.3,290 L206,140 L200,70 Z" fill="none" stroke="#65715b" stroke-width="2" stroke-linejoin="round"/>
+<rect x="106" y="44" width="10" height="34" rx="2" fill="#8a8f96"/><rect x="184" y="44" width="10" height="34" rx="2" fill="#8a8f96"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Wabi Rust Stoneware Vase, rust">
+<title>Wabi Rust Stoneware Vase (HOME_67)</title>
+<rect width="300" height="400" fill="#f2f2f2"/>
+<ellipse cx="150" cy="346" rx="64" ry="8" fill="#000000" fill-opacity="0.08"/>
+<defs><clipPath id="body-home_67"><path d="M126,168 L174,168 L171,190 Q236,252 186,340 L114,340 Q64,252 129,190 Z"/></clipPath></defs>
+<path d="M126,168 L174,168 L171,190 Q236,252 186,340 L114,340 Q64,252 129,190 Z" fill="#9a4a26"/>
+<g clip-path="url(#body-home_67)">
+</g>
+<path d="M126,168 L174,168 L171,190 Q236,252 186,340 L114,340 Q64,252 129,190 Z" fill="none" stroke="#643019" stroke-width="2" stroke-linejoin="round"/>
+</svg>

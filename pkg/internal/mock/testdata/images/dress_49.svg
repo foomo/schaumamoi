@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Contessa Jacquard Gown, ruby">
+<title>Contessa Jacquard Gown (DRESS_49)</title>
+<rect width="300" height="400" fill="#f6efe4"/>
+<path d="M150,30 C150,18 162,18 162,26 M150,30 L88,62 L212,62 Z" fill="none" stroke="#8a8f96" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<defs><clipPath id="body-dress_49"><path d="M128,60 L100,66 L74,112 L96,120 L106,110 L115,170 L83.7,372 Q150,382 216.3,372 L185,170 L194,110 L204,120 L226,112 L200,66 L172,60 Q150,88 128,60 Z"/></clipPath></defs>
+<path d="M128,60 L100,66 L74,112 L96,120 L106,110 L115,170 L83.7,372 Q150,382 216.3,372 L185,170 L194,110 L204,120 L226,112 L200,66 L172,60 Q150,88 128,60 Z" fill="#8e1330"/>
+<g clip-path="url(#body-dress_49)">
+</g>
+<path d="M128,60 L100,66 L74,112 L96,120 L106,110 L115,170 L83.7,372 Q150,382 216.3,372 L185,170 L194,110 L204,120 L226,112 L200,66 L172,60 Q150,88 128,60 Z" fill="none" stroke="#5c0c1f" stroke-width="2" stroke-linejoin="round"/>
+</svg>
