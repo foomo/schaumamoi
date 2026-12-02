@@ -85,7 +85,9 @@ lamp or a round cushion, the fragment follows the copy.
 `pkg/internal/mock/photos` is the command that makes them. Its `prompt.tmpl` is the one
 system prompt: it wraps each fragment into the full prompt, and says how every photo looks.
 Fashion is worn by a model on a plain backdrop tinted by occasion, never on a hanger; home
-pieces stand alone. For every fragment without a `.jpg` next to it, it generates one, eight
+pieces stand alone. The personas have fragments too (`persona_kate.prompt-fragment.md` …):
+each is photographed whole, at home, wearing her favourite piece in a room with her
+favourite cushion, lamp and vase, and looking like her avatar. For every fragment without a `.jpg` next to it, it generates one, eight
 at a time, and writes it there; run it again and it picks up where it left off.
 
 ```sh

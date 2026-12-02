@@ -1,9 +1,20 @@
 {{- /*
-The system prompt: the one place that says how every product photo looks. The CLI renders
-it once per product with .Name, .Kind (dress, trousers, cushion, lamp, vase), .Department,
-.Category, .Occasion (business, festive, casual; empty for home) and .Fragment, the product's
-own <id>.prompt-fragment.md, which describes only the product.
+The system prompt: the one place that says how every photo looks. The CLI renders it once
+per photo with .Kind and .Fragment, the photo's own <name>.prompt-fragment.md:
+
+  - a product: .Kind is dress, trousers, cushion, lamp or vase, with .Name, .Department,
+    .Category and .Occasion (business, festive, casual; empty for home). Its fragment
+    describes only the product.
+  - a persona: .Kind is persona, with .Name and .Description. Her fragment describes her,
+    what she wears and her room.
 */ -}}
+{{- if eq .Kind "persona" -}}
+A photorealistic full-body portrait photograph of {{.Name}}, a {{.Description}}, standing in her own home, her natural habitat. She is shown whole, from head to toe, standing in a relaxed, natural pose, facing the camera with a calm, friendly expression, centred, with some of the room visible around her. The room is lived in but tidy, and its few pieces of home decoration show her taste.
+
+{{.Name}}: {{.Fragment}}
+
+Photorealistic, in 3:4 portrait format, as if taken by a portrait photographer: soft natural window light, sharp focus on her, true-to-life colours and textures, high detail. Exactly one person. No text, no logos, no watermarks, no borders.
+{{- else -}}
 {{- if eq .Department "Women's Fashion" -}}
 A professional e-commerce fashion photograph of one adult woman model wearing the {{.Kind}} described below. She stands in a relaxed, natural, front-facing pose, photographed full length from head to toe and centred in the frame, so the whole garment is visible.
 {{- if eq .Kind "trousers"}} With the trousers she wears a plain, fitted, untextured top in a soft neutral tone that does not compete with them, tucked in so the waistband shows.{{end}} Simple neutral shoes, no bag, no hat, no coat or jacket over the garment, jewellery no more than small studs. The garment is worn by the model: no hanger, no mannequin, no flat lay.
@@ -17,3 +28,4 @@ The backdrop is a plain, seamless studio background in a very light, warm neutra
 The {{.Kind}}, {{.Name}}: {{.Fragment}}
 
 Photorealistic, in 3:4 portrait format. Soft, even, diffused studio light, sharp focus, true-to-life colours and material texture, high detail. Exactly one product is shown. No text, no logos, no watermarks, no labels, no price tags, no borders.
+{{- end}}

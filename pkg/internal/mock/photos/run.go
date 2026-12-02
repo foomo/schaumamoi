@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/foomo/schaumamoi/pkg/internal/mock/catalog"
+	"github.com/foomo/schaumamoi/pkg/internal/mock/persona"
 )
 
 // FragmentSuffix ends every prompt fragment's file name: <image name>.prompt-fragment.md.
@@ -37,11 +38,18 @@ type config struct {
 	poll, timeout time.Duration
 }
 
-// job is one photo to generate: the product, its image name, and its full prompt.
+// job is one photo to generate: its image name, what it shows, and its full prompt.
 type job struct {
-	name   string // the image name, e.g. dress_01
-	item   catalog.Item
+	name   string // the image name, e.g. dress_01 or persona_kate
+	title  string // the product or persona, for the log
 	prompt string
+}
+
+// subject is what a photo shows, a product or a persona: its name for the log, and what
+// the system prompt is told about it.
+type subject struct {
+	title string
+	data  map[string]string
 }
 
 type summary struct {
@@ -70,7 +78,7 @@ func run(ctx context.Context, cfg config) (summary, error) {
 
 	if cfg.dryRun {
 		for _, j := range jobs {
-			fmt.Fprintf(cfg.out, "== %s (%s)\n%s\n", j.name, j.item.ItemName, j.prompt)
+			fmt.Fprintf(cfg.out, "== %s (%s)\n%s\n", j.name, j.title, j.prompt)
 		}
 
 		fmt.Fprintf(cfg.out, "dry run: %d to generate, %d already there\n", len(jobs), skipped)
@@ -108,10 +116,10 @@ func run(ctx context.Context, cfg config) (summary, error) {
 				mu.Lock()
 				if err != nil {
 					s.failed++
-					fmt.Fprintf(cfg.out, "failed    %s (%s): %v\n", j.name, j.item.ItemName, err)
+					fmt.Fprintf(cfg.out, "failed    %s (%s): %v\n", j.name, j.title, err)
 				} else {
 					s.generated++
-					fmt.Fprintf(cfg.out, "generated %s (%s) in %s\n", j.name, j.item.ItemName, time.Since(start).Round(time.Second))
+					fmt.Fprintf(cfg.out, "generated %s (%s) in %s\n", j.name, j.title, time.Since(start).Round(time.Second))
 				}
 				mu.Unlock()
 			}
@@ -147,10 +155,7 @@ func plan(cfg config) ([]job, int, error) {
 
 	slices.Sort(paths)
 
-	byName := map[string]catalog.Item{}
-	for _, item := range catalog.All() {
-		byName[strings.ToLower(item.ItemID)] = item
-	}
+	byName := subjects()
 
 	var (
 		jobs    []job
@@ -160,9 +165,9 @@ func plan(cfg config) ([]job, int, error) {
 	for _, path := range paths {
 		name := strings.TrimSuffix(filepath.Base(path), FragmentSuffix)
 
-		item, ok := byName[name]
+		sub, ok := byName[name]
 		if !ok {
-			return nil, 0, fmt.Errorf("%s: no product %s in the catalog", path, strings.ToUpper(name))
+			return nil, 0, fmt.Errorf("%s: no product or persona %s", path, name)
 		}
 
 		if cfg.only != "" {
@@ -186,33 +191,62 @@ func plan(cfg config) ([]job, int, error) {
 			return nil, 0, err
 		}
 
-		prompt, err := render(item, strings.TrimSpace(string(fragment)))
+		prompt, err := render(sub, strings.TrimSpace(string(fragment)))
 		if err != nil {
 			return nil, 0, fmt.Errorf("%s: %w", name, err)
 		}
 
-		jobs = append(jobs, job{name: name, item: item, prompt: prompt})
+		jobs = append(jobs, job{name: name, title: sub.title, prompt: prompt})
 	}
 
 	return jobs, skipped, nil
 }
 
-// render is the full prompt for one product: the system prompt around its fragment.
-func render(item catalog.Item, fragment string) (string, error) {
+// subjects is everything that can have a photo, by image name: every product, with its
+// kind, department, category and occasion, and every persona, with her description.
+func subjects() map[string]subject {
+	out := map[string]subject{}
+
+	for _, item := range catalog.All() {
+		out[imageName(item.ImagePath())] = subject{title: item.ItemName, data: map[string]string{
+			"Name":       item.ItemName,
+			"Kind":       kinds[item.Category()],
+			"Department": item.ItemCategory,
+			"Category":   item.Category(),
+			"Occasion":   item.Occasion(),
+		}}
+	}
+
+	for _, p := range persona.All() {
+		out[imageName(p.ImagePath())] = subject{title: p.Name, data: map[string]string{
+			"Name":        p.Name,
+			"Kind":        "persona",
+			"Description": p.Description,
+		}}
+	}
+
+	return out
+}
+
+// imageName is an image's name without its directory and extension: images/dress_01.svg
+// is dress_01.
+func imageName(path string) string {
+	return strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
+}
+
+// render is the full prompt for one photo: the system prompt around its fragment.
+func render(sub subject, fragment string) (string, error) {
 	if fragment == "" {
 		return "", errors.New("empty prompt fragment")
 	}
 
-	var b strings.Builder
+	data := map[string]string{"Fragment": fragment}
+	for k, v := range sub.data {
+		data[k] = v
+	}
 
-	err := system.Execute(&b, map[string]string{
-		"Name":       item.ItemName,
-		"Kind":       kinds[item.Category()],
-		"Department": item.ItemCategory,
-		"Category":   item.Category(),
-		"Occasion":   item.Occasion(),
-		"Fragment":   fragment,
-	})
+	var b strings.Builder
+	err := system.Execute(&b, data)
 
 	return strings.TrimSpace(b.String()), err
 }

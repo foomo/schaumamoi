@@ -37,8 +37,9 @@ const image = (path?: string) => (path ? images[`../../../.exhibits/${path}`] : 
 const photos = import.meta.glob('../../../.exhibits/images/*.jpg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
 const hasPhotos = Object.keys(photos).length > 0
 const showPhotos = ref(true)
-const picture = (path: string) =>
-	(showPhotos.value && photos[`../../../.exhibits/${path.replace(/\.svg$/, '.jpg')}`]) || image(path)
+const photo = (path: string) => photos[`../../../.exhibits/${path.replace(/\.svg$/, '.jpg')}`]
+const isPhoto = (path: string) => showPhotos.value && !!photo(path)
+const picture = (path: string) => (isPhoto(path) ? photo(path) : image(path))
 
 const shop = ref<Shop>()
 const failed = ref<string>()
@@ -201,7 +202,9 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 						:title="p.description"
 						@click="load(p.name)"
 					>
-						<img v-if="p.image" :src="image(p.image)" :alt="p.name">
+						<span v-if="p.image" class="face" :class="{ photo: isPhoto(p.image) }">
+							<img :src="picture(p.image)" :alt="p.name" :title="`${p.name}, ${p.description}`">
+						</span>
 						<span v-else class="nobody">?</span>
 						<b>{{ p.name }}</b>
 					</button>
@@ -286,7 +289,10 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 .persona { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 10px; border-radius: 10px; border: 2px solid transparent; font-size: 13px; color: var(--vp-c-text-2); }
 .persona:hover { background: var(--vp-c-bg-soft); }
 .persona.active { border-color: var(--vp-c-brand-1); color: var(--vp-c-text-1); }
-.persona img, .persona .nobody { width: 56px; height: 56px; border-radius: 50%; }
+.persona .face, .persona .nobody { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; display: block; }
+.persona .face img { width: 100%; height: 100%; display: block; }
+/* a persona photo is her whole figure at home: the chip zooms in on head and shoulders */
+.persona .face.photo img { width: 190%; height: auto; max-width: none; margin: -8% 0 0 -45%; }
 .persona .nobody { display: grid; place-items: center; background: var(--vp-c-bg-soft); font-size: 24px; color: var(--vp-c-text-3); }
 .note { color: var(--vp-c-text-2); font-size: 14px; margin: 8px 0 16px; }
 

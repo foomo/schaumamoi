@@ -112,19 +112,27 @@ func TestPlaygroundImages(t *testing.T) {
 
 	for _, item := range catalog.All() {
 		require.NoError(t, docs.Image(item.ImagePath(), []byte(item.SVG())))
-
-		photo := strings.TrimSuffix(item.ImagePath(), ".svg") + ".jpg"
-
-		jpg, err := os.ReadFile(filepath.Join("..", "mock", mock.FixtureDir, filepath.FromSlash(photo)))
-		if errors.Is(err, fs.ErrNotExist) {
-			continue
-		}
-
-		require.NoError(t, err)
-		require.NoError(t, docs.Image(photo, jpg))
+		copyPhoto(t, item.ImagePath())
 	}
 
 	for _, p := range persona.All() {
 		require.NoError(t, docs.Image(p.ImagePath(), []byte(p.SVG())))
+		copyPhoto(t, p.ImagePath())
 	}
+}
+
+// copyPhoto copies the photo that stands in for a drawing, if the photos command has made
+// one, from the mock's testdata to the docs, next to the drawing.
+func copyPhoto(t *testing.T, drawing string) {
+	t.Helper()
+
+	photo := strings.TrimSuffix(drawing, ".svg") + ".jpg"
+
+	jpg, err := os.ReadFile(filepath.Join("..", "mock", mock.FixtureDir, filepath.FromSlash(photo)))
+	if errors.Is(err, fs.ErrNotExist) {
+		return
+	}
+
+	require.NoError(t, err)
+	require.NoError(t, docs.Image(photo, jpg))
 }

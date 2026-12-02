@@ -8,6 +8,7 @@ import (
 
 	"github.com/foomo/schaumamoi/pkg/internal/mock"
 	"github.com/foomo/schaumamoi/pkg/internal/mock/catalog"
+	"github.com/foomo/schaumamoi/pkg/internal/mock/persona"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -16,21 +17,30 @@ import (
 // images/<id>.prompt-fragment.md. The photos command wraps each one in its system prompt.
 const fragmentSuffix = ".prompt-fragment.md"
 
-// TestPromptFragments: every product has a prompt fragment for its photo, written by hand
-// and never generated, and there is none for a product the catalog does not have.
+// TestPromptFragments: every product and every persona has a prompt fragment for its photo,
+// written by hand and never generated, and there is none for anything else.
 func TestPromptFragments(t *testing.T) {
 	t.Parallel()
 
 	dir := filepath.Join(mock.FixtureDir, catalog.ImageDir)
 	want := map[string]bool{}
 
+	var images []string
 	for _, item := range catalog.All() {
-		name := strings.TrimSuffix(filepath.Base(item.ImagePath()), ".svg")
+		images = append(images, item.ImagePath())
+	}
+
+	for _, p := range persona.All() {
+		images = append(images, p.ImagePath())
+	}
+
+	for _, image := range images {
+		name := strings.TrimSuffix(filepath.Base(image), ".svg")
 		want[name] = true
 
 		fragment, err := os.ReadFile(filepath.Join(dir, name+fragmentSuffix))
-		require.NoError(t, err, "%s (%s) has no prompt fragment", item.ItemID, item.ItemName)
-		assert.NotEmpty(t, strings.TrimSpace(string(fragment)), "%s's prompt fragment is empty", item.ItemID)
+		require.NoError(t, err, "%s has no prompt fragment", name)
+		assert.NotEmpty(t, strings.TrimSpace(string(fragment)), "%s's prompt fragment is empty", name)
 	}
 
 	found, err := filepath.Glob(filepath.Join(dir, "*"+fragmentSuffix))
@@ -38,6 +48,6 @@ func TestPromptFragments(t *testing.T) {
 
 	for _, path := range found {
 		name := strings.TrimSuffix(filepath.Base(path), fragmentSuffix)
-		assert.True(t, want[name], "%s is the prompt fragment of no product", filepath.Base(path))
+		assert.True(t, want[name], "%s is the prompt fragment of no product or persona", filepath.Base(path))
 	}
 }

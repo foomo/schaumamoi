@@ -302,5 +302,23 @@ func TestUnknownFragmentFails(t *testing.T) {
 	cfg.dryRun = true
 
 	_, err := run(context.Background(), cfg)
-	require.ErrorContains(t, err, "no product DRESS_99")
+	require.ErrorContains(t, err, "no product or persona dress_99")
+}
+
+// TestPersonaPrompts: a persona is photographed whole, at home in her own room, not as a
+// product on a backdrop.
+func TestPersonaPrompts(t *testing.T) {
+	t.Parallel()
+
+	f := newFake(t)
+	cfg, out := testConfig(f, images(t, "persona_kate"))
+	cfg.dryRun = true
+
+	_, err := run(context.Background(), cfg)
+	require.NoError(t, err)
+	assert.Contains(t, out.String(), "== persona_kate (Kate)")
+	assert.Contains(t, out.String(), "full-body portrait photograph of Kate, a 50 year old conservative lawyer")
+	assert.Contains(t, out.String(), "her own home")
+	assert.Contains(t, out.String(), "Kate: A plain test product, persona_kate.")
+	assert.NotContains(t, out.String(), "product photograph")
 }
