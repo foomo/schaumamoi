@@ -1,11 +1,6 @@
 package playground_test
 
 import (
-	"errors"
-	"io/fs"
-	"os"
-	"path/filepath"
-	"strings"
 	"testing"
 
 	"github.com/foomo/schaumamoi/pkg/internal/docs"
@@ -104,35 +99,26 @@ func TestDataIsComplete(t *testing.T) {
 }
 
 // TestPlaygroundImages writes the images the playground shows, so the page does not
-// depend on the catalog's and personas' exhibits having run. The drawings come from
-// the code; the photos, where the photos command has made one, are copied from the mock's
-// testdata, next to the drawing they stand in for.
+// depend on the catalog's and personas' exhibits having run: every product's photo and
+// drawing, and every persona's photo.
 func TestPlaygroundImages(t *testing.T) {
 	t.Parallel()
 
 	for _, item := range catalog.All() {
-		require.NoError(t, docs.Image(item.ImagePath(), []byte(item.SVG())))
+		require.NoError(t, docs.Image(item.DrawingPath(), []byte(item.SVG())))
 		copyPhoto(t, item.ImagePath())
 	}
 
 	for _, p := range persona.All() {
-		require.NoError(t, docs.Image(p.ImagePath(), []byte(p.SVG())))
 		copyPhoto(t, p.ImagePath())
 	}
 }
 
-// copyPhoto copies the photo that stands in for a drawing, if the photos command has made
-// one, from the mock's testdata to the docs, next to the drawing.
-func copyPhoto(t *testing.T, drawing string) {
+// copyPhoto copies a committed photo from the mock's testdata to the docs.
+func copyPhoto(t *testing.T, path string) {
 	t.Helper()
 
-	photo := strings.TrimSuffix(drawing, ".svg") + ".jpg"
-
-	jpg, err := os.ReadFile(filepath.Join("..", "mock", mock.FixtureDir, filepath.FromSlash(photo)))
-	if errors.Is(err, fs.ErrNotExist) {
-		return
-	}
-
-	require.NoError(t, err)
-	require.NoError(t, docs.Image(photo, jpg))
+	photo, err := mock.Photo(path)
+	require.NoError(t, err, "%s is missing: run mise run photos", path)
+	require.NoError(t, docs.Image(path, photo))
 }

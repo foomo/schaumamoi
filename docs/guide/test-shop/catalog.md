@@ -58,37 +58,27 @@ industrial, whatever home decoration does. The exhibit above shows every departm
 base weights and every category's own, next to its products;
 [Personalization](../personalization#weights-per-category) explains how they are scaled.
 
-## Images
-
-Every product draws its own picture: `Item.SVG()`, written to
-`pkg/internal/mock/testdata/images` (`dress_01.svg`, `trousers_01.svg`, `home_01.svg`
-…) with the fixtures. Nothing is drawn per id. A dress hangs on a shoulder hanger: its
-hem comes from its length, its waist, flare, sleeves and neckline from its attractor.
-Trousers hang from a clip hanger: the leg length comes from the length facet, the leg
-width from the attractor (palazzo wide, cigarette tapered). Colour comes from the
-variant, and the fabric finish (sequins, velvet, silk, tulle, print, check, brocade,
-denim, pleats, pockets) from the material the description names. Home pieces stand on
-their own: the shape comes from the category, the form from the copy (a pendant hangs,
-a ginger jar has its lid) and so does the finish (tassels, cable knit, a pleated shade,
-swirled glass). Change the data and the picture follows.
-
 ## Photos
 
-The drawings can be joined by photorealistic photos, generated on
-[Replicate](https://replicate.com) with `google/nano-banana-2.1`. Every product has a
-prompt fragment next to its drawing, `testdata/images/<id>.prompt-fragment.md`: a few
-sentences of what the photo shows, written by hand from the product's description and
-vector, and kept (`go generate` never touches them; `TestPromptFragments` checks that every
-product has one). Where the copy names a shape the drawing can't show, such as an arc floor
-lamp or a round cushion, the fragment follows the copy.
+Every product and every persona is shown by a photorealistic photo, generated on
+[Replicate](https://replicate.com) with `google/nano-banana-2.1` and committed as it
+was delivered: `Item.ImagePath()` and `Persona.ImagePath()` (`dress_01.jpg`,
+`persona_kate.jpg` …, in `pkg/internal/mock/testdata/images`). `TestPhotos` checks that
+none is missing.
+
+Each photo has a prompt fragment next to it, `<name>.prompt-fragment.md`: a few sentences
+of what the photo shows, written by hand and kept (`go generate` never touches them;
+`TestPromptFragments` checks that everything has one). A product's fragment is written from
+its description and vector, so a photo that looks wrong for its copy points at its
+fragment. A persona's says how she looks, what she wears (her favourite piece) and her room
+(her favourite cushion, lamp and vase).
 
 `pkg/internal/mock/photos` is the command that makes them. Its `prompt.tmpl` is the one
 system prompt: it wraps each fragment into the full prompt, and says how every photo looks.
 Fashion is worn by a model on a plain backdrop tinted by occasion, never on a hanger; home
-pieces stand alone. The personas have fragments too (`persona_kate.prompt-fragment.md` …):
-each is photographed whole, at home, wearing her favourite piece in a room with her
-favourite cushion, lamp and vase, and looking like her avatar. For every fragment without a `.jpg` next to it, it generates one, eight
-at a time, and writes it there; run it again and it picks up where it left off.
+pieces stand alone; a persona is photographed whole, at home. For every fragment without a
+`.jpg` next to it, it generates one, eight at a time, and writes it there; run it again and
+it picks up where it left off. To redo a photo, delete it and run the command again.
 
 ```sh
 mise run photos -- --dry-run --limit 3          # print three full prompts, call nothing
@@ -102,6 +92,18 @@ REPLICATE_API_TOKEN=r8_… mise run photos        # everything still missing
 `.mise.local.toml` under `[env]`. Before generating anything, the command reads the model's
 input schema and stops if it doesn't take the prompt, aspect ratio and format it sends.
 
-The photos are committed as Replicate delivers them. The exhibits keep the drawings; the
-[playground](/playground) shows the photos, with a switch back to the drawings, and a
-product without a photo yet keeps its drawing either way.
+## Drawings
+
+Every product also draws its own picture: `Item.SVG()`, written to `Item.DrawingPath()`
+(`dress_01.svg` …) with the fixtures. The [playground](/playground) can switch to them;
+the exhibits show the photos. Nothing is drawn per id. A dress hangs on a shoulder hanger:
+its hem comes from its length, its waist, flare, sleeves and neckline from its attractor.
+Trousers hang from a clip hanger: the leg length comes from the length facet, the leg
+width from the attractor (palazzo wide, cigarette tapered). Colour comes from the
+variant, and the fabric finish (sequins, velvet, silk, tulle, print, check, brocade,
+denim, pleats, pockets) from the material the description names. Home pieces stand on
+their own: the shape comes from the category, the form from the copy (a pendant hangs,
+a ginger jar has its lid) and so does the finish (tassels, cable knit, a pleated shade,
+swirled glass). Change the data and the drawing follows. Where the copy names a shape the
+drawing can't show, such as an arc floor lamp or a round cushion, the photo follows the
+copy.

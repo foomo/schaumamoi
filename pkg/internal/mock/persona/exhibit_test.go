@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/foomo/schaumamoi/pkg/internal/docs"
+	"github.com/foomo/schaumamoi/pkg/internal/mock"
 	"github.com/foomo/schaumamoi/pkg/internal/mock/catalog"
 	"github.com/foomo/schaumamoi/pkg/internal/mock/persona"
 	"github.com/foomo/schaumamoi/pkg/personalization"
@@ -41,7 +42,7 @@ type (
 
 // TestExhibit writes the personas exhibit (every persona's taste, the occasion it
 // browses, its favourite in every category) and the rankings exhibit (how each ranks the
-// whole catalog). It also writes the avatars every page shows.
+// whole catalog). It also copies the persona photos every page shows.
 func TestExhibit(t *testing.T) {
 	t.Parallel()
 
@@ -60,7 +61,9 @@ func TestExhibit(t *testing.T) {
 		})
 		rankings = append(rankings, rankingReport{Persona: p, Ranking: ranking})
 
-		require.NoError(t, docs.Image(p.ImagePath(), []byte(p.SVG())))
+		photo, err := mock.Photo(p.ImagePath())
+		require.NoError(t, err, "%s has no photo: run mise run photos", p.Name)
+		require.NoError(t, docs.Image(p.ImagePath(), photo))
 	}
 
 	require.NoError(t, docs.Exhibit("personas", map[string]any{

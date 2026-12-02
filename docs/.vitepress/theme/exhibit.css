@@ -38,8 +38,10 @@
 /* in a horizontal slider the persona stays put and the products scroll underneath it */
 .exhibit .row > .who { position: sticky; left: 0; z-index: 2; align-self: stretch; padding-right: 10px;
   background: var(--card); box-shadow: 8px 0 8px -8px rgba(0, 0, 0, 0.25); }
-.exhibit .who img, .exhibit img.avatar { width: 88px; height: 88px; border-radius: 50%; display: block; margin: 0 auto 4px; }
-.exhibit img.avatar.small { width: 44px; height: 44px; display: inline-block; margin: 0; vertical-align: middle; }
+/* the personas are photos, whole-body portraits at home, 3:4: always shown whole, in a rectangle */
+.exhibit .who img, .exhibit img.avatar { width: 66px; height: 88px; object-fit: cover; border-radius: 6px; display: block; margin: 0 auto 4px; }
+.exhibit img.avatar.small { width: 33px; height: 44px; border-radius: 4px; display: inline-block; margin: 0; vertical-align: middle; }
+.exhibit img.avatar.portrait { width: 100%; max-width: 240px; height: auto; aspect-ratio: 3 / 4; border-radius: 8px; margin: 0 auto 8px; }
 .exhibit .thumb { flex: 0 0 84px; text-align: center; font-size: 12px; color: var(--muted); }
 .exhibit .thumb img { width: 84px; height: 112px; border-radius: 6px; display: block; border: 2px solid transparent; }
 .exhibit .thumb.top img { border-color: var(--accent); }
@@ -85,7 +87,7 @@
 .exhibit .flow .arrow { align-self: center; }
 .exhibit table.trace td { font-size: 12px; white-space: nowrap; }
 .exhibit .phases { display: flex; gap: 6px; flex-wrap: wrap; }
-.exhibit .phase { display: flex; gap: 6px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 22px; padding: 2px 10px 2px 2px; font-size: 12px; }
+.exhibit .phase { display: flex; gap: 6px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 2px 10px 2px 2px; font-size: 12px; }
 .exhibit .sims { display: flex; gap: 8px; }
 .exhibit .sim { text-align: center; font-size: 11px; color: var(--muted); }
 .exhibit .sim.best { color: var(--fg); font-weight: 600; }

@@ -48,8 +48,9 @@ pick that is not the favourite feeds back into the ranking: Sofia lands on the s
 cocktail dress on her first visit and the shop shows it first for a while, until she finds
 her way to the tulle ballgown.
 
-## Avatars
+## Photos
 
-`Persona.SVG()` draws an avatar (`persona_kate.svg` …) next to the product images. A
-persona's hairstyle and accessories come from its taste vector, and it wears the colour
-of its top-match product.
+Every persona is shown by a photo (`persona_kate.jpg` …): a whole-body portrait at home,
+wearing her favourite piece, in a room with her favourite cushion, lamp and vase. Like the
+product photos it is made by the photos command from a prompt fragment
+(`persona_kate.prompt-fragment.md`), see [Photos](./catalog#photos).

@@ -35,7 +35,7 @@ func TestPromptFragments(t *testing.T) {
 	}
 
 	for _, image := range images {
-		name := strings.TrimSuffix(filepath.Base(image), ".svg")
+		name := strings.TrimSuffix(filepath.Base(image), filepath.Ext(image))
 		want[name] = true
 
 		fragment, err := os.ReadFile(filepath.Join(dir, name+fragmentSuffix))
@@ -49,5 +49,26 @@ func TestPromptFragments(t *testing.T) {
 	for _, path := range found {
 		name := strings.TrimSuffix(filepath.Base(path), fragmentSuffix)
 		assert.True(t, want[name], "%s is the prompt fragment of no product or persona", filepath.Base(path))
+	}
+}
+
+// TestPhotos: every product and every persona has its photo, a JPEG, where ImagePath says.
+// The docs show nothing else.
+func TestPhotos(t *testing.T) {
+	t.Parallel()
+
+	var paths []string
+	for _, item := range catalog.All() {
+		paths = append(paths, item.ImagePath())
+	}
+
+	for _, p := range persona.All() {
+		paths = append(paths, p.ImagePath())
+	}
+
+	for _, path := range paths {
+		photo, err := mock.Photo(path)
+		require.NoError(t, err, "%s is missing: run mise run photos", path)
+		assert.True(t, len(photo) > 3 && photo[0] == 0xff && photo[1] == 0xd8 && photo[2] == 0xff, "%s is not a JPEG", path)
 	}
 }

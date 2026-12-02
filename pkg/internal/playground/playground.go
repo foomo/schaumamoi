@@ -44,7 +44,8 @@ type (
 		Brand       string                 `json:"brand"`
 		Description string                 `json:"description"`
 		Attractor   personalization.Vector `json:"attractor"`
-		Image       string                 `json:"image"`
+		Image       string                 `json:"image"`   // the photo
+		Drawing     string                 `json:"drawing"` // the SVG the code draws
 	}
 
 	// Persona is a shopper whose taste the playground can load.
@@ -87,7 +88,7 @@ func Data() Shop {
 		s.Items = append(s.Items, Item{
 			ID: item.ItemID, Name: item.ItemName, Department: department, Category: category,
 			Price: item.Price, Colour: item.ItemVariant, Brand: item.ItemBrand,
-			Description: item.Description, Attractor: item.Attractor, Image: item.ImagePath(),
+			Description: item.Description, Attractor: item.Attractor, Image: item.ImagePath(), Drawing: item.DrawingPath(),
 		})
 
 		if departments[department] == nil {

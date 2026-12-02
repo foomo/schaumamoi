@@ -12,7 +12,7 @@ industrial) come from the personas' own vectors, the shared ones carry over from
 <div class="grid">
 {{range .Personas}}
   <div class="card">
-    <img class="avatar" src="{{img .Persona.ImagePath}}" alt="{{.Persona.Name}}">
+    <img class="avatar portrait" src="{{img .Persona.ImagePath}}" alt="{{.Persona.Name}}">
     <h3 style="text-align:center">{{.Persona.Name}}</h3>
     <p class="meta" style="text-align:center">{{.Persona.Description}} · browses <b>{{.Occasion}}</b></p>
     {{taste .Persona.Affinity}}

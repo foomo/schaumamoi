@@ -12,8 +12,14 @@ import (
 // ImageDir is the directory the generated images live in, relative to mock.FixtureDir.
 const ImageDir = "images"
 
-// ImagePath is where the item's product shot is written, relative to mock.FixtureDir.
-func (i Item) ImagePath() string { return ImageDir + "/" + strings.ToLower(i.ItemID) + ".svg" }
+// ImagePath is where the item's product photo is, relative to mock.FixtureDir: made by the
+// photos command from images/<id>.prompt-fragment.md, and committed. It is the picture the
+// docs show.
+func (i Item) ImagePath() string { return ImageDir + "/" + strings.ToLower(i.ItemID) + ".jpg" }
+
+// DrawingPath is where the item's drawing, SVG(), is written with the fixtures, relative to
+// mock.FixtureDir: the picture the code makes, which the playground can switch to.
+func (i Item) DrawingPath() string { return ImageDir + "/" + strings.ToLower(i.ItemID) + ".svg" }
 
 // Swatches maps every colour variant in the catalog to the fill its image is drawn in.
 // TestSwatchesCoverCatalog keeps the two in step.

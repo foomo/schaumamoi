@@ -1,7 +1,7 @@
 {{define "body"}}
 <p class="lede">Shown by <code>TestExhibit</code> in <code>pkg/internal/mock/catalog</code>: the {{.Count}} products the
-shop sells, in its category tree. Every picture is drawn from the data it illustrates, so a product that looks wrong for
-its copy points at a vector, not at the drawing.</p>
+shop sells, in its category tree. Every photo is generated from a prompt fragment written from the product's copy and
+vector, so a product that looks wrong for its copy points at its fragment.</p>
 <nav><a href="#catalog-tree">Category tree</a><a href="#catalog-dimensions">Dimensions</a><a href="#all-products">All Products</a>{{range .Departments}}<a href="#{{.ID}}">{{.Name}}</a>{{range .Categories}}<a href="#{{lower .Name}}">{{.Name}}</a>{{end}}{{end}}</nav>
 
 <h2 id="catalog-tree">Category tree</h2>

@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/foomo/schaumamoi/pkg/internal/docs"
+	"github.com/foomo/schaumamoi/pkg/internal/mock"
 	"github.com/foomo/schaumamoi/pkg/internal/mock/catalog"
 	"github.com/foomo/schaumamoi/pkg/personalization"
 	"github.com/stretchr/testify/require"
@@ -74,7 +75,9 @@ func TestExhibit(t *testing.T) {
 	}
 
 	for _, item := range catalog.All() {
-		require.NoError(t, docs.Image(item.ImagePath(), []byte(item.SVG())))
+		photo, err := mock.Photo(item.ImagePath())
+		require.NoError(t, err, "%s has no photo: run mise run photos", item.ItemID)
+		require.NoError(t, docs.Image(item.ImagePath(), photo))
 	}
 
 	require.NoError(t, docs.Exhibit("catalog", map[string]any{
