@@ -44,6 +44,29 @@ var Swatches = map[string]string{
 	"cream":      "#efe6d2",
 	"mustard":    "#d4a017",
 	"terracotta": "#c2643c",
+
+	// added with the larger catalog, for any rail
+	"ivory":     "#f4efe1",
+	"white":     "#f7f7f5",
+	"red":       "#b3202c",
+	"ruby":      "#8e1330",
+	"coral":     "#e9765b",
+	"peach":     "#f2b89a",
+	"fuchsia":   "#c2287c",
+	"lilac":     "#b9a3d4",
+	"cobalt":    "#1f4fa8",
+	"sapphire":  "#173a7a",
+	"teal":      "#1e7376",
+	"mint":      "#a8d8c0",
+	"forest":    "#2c4a33",
+	"sage":      "#9cae8c",
+	"ochre":     "#c08a2e",
+	"rust":      "#9a4a26",
+	"chocolate": "#4a2e22",
+	"taupe":     "#8b7d6b",
+	"stone":     "#bdb6a8",
+	"copper":    "#b0683a",
+	"bronze":    "#8a6a3a",
 }
 
 // backdrops tint each section of the shop, so a product shot says which rail it hangs on.
