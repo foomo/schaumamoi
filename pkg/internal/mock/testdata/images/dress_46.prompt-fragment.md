@@ -1,0 +1,1 @@
+A jet-black one-shoulder gown in heavy matte crepe, with a single long sculpted sleeve on one side and the other shoulder bare. The bodice is sharply sculpted and the skirt falls in a narrow straight line to the floor; dramatic, with no decoration.

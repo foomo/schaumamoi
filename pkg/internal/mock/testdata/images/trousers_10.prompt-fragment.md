@@ -1,0 +1,1 @@
+Heather grey jersey joggers, ankle length, with a soft elasticated waistband and a visible drawstring, a relaxed tapered leg and ribbed cuffs gathered at the ankle. Clean and plain with no prints, stripes or trim: comfort first.

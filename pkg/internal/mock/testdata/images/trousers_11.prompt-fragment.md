@@ -1,0 +1,1 @@
+Loose olive green linen trousers, full length, with a gathered drawstring waist and a relaxed wide leg that falls in soft natural creases. The slubby washed linen looks airy and easy: bohemian summer wear, simply made.

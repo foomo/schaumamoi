@@ -1,0 +1,1 @@
+A bright cobalt blue mini dress covered in square mirror sequins laid in a tight geometric grid, sleeveless with a V-neckline and a straight, sharp shift line ending high above the knee. Graphic and glittering, with no softening details.

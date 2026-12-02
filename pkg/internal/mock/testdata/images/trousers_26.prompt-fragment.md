@@ -1,0 +1,1 @@
+Rich chocolate brown wool trousers, cropped at the ankle bone, with a high waist, belt loops and a straight leg with a pressed crease. Neat turn-up cuffs finish each hem: retro tailoring on a classic line.

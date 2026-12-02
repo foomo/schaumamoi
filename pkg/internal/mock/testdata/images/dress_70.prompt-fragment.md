@@ -1,0 +1,1 @@
+A khaki beige cotton twill cargo mini dress with short sleeves, a round neckline and large bellows patch pockets on the hips. A drawcord gathers the waist in a straight, utilitarian line ending above the knee; edgy and practical.

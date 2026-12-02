@@ -1,0 +1,1 @@
+Warm taupe wool flannel trousers, full length, with a mid-high waist, belt loops and a single front pleat on each side. The straight leg carries a soft pressed crease; the brushed matte flannel is plain and quiet: classic tailoring.

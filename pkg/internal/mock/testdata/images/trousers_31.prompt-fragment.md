@@ -1,0 +1,1 @@
+Olive green cotton twill utility trousers, ankle length, with a mid-high waist, belt loops and flat patch pockets on the thighs. The leg is cut straight and cinched in at the ankle: utilitarian, modern office wear with an edge.

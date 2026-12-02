@@ -1,0 +1,1 @@
+Black jersey track pants, ankle length, with an elasticated drawstring waistband, a slim tapered leg and ribbed cuffs at the ankle. A single white stripe runs down each outside seam; otherwise plain: sporty and minimal.

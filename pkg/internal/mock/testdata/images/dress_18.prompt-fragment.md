@@ -1,0 +1,1 @@
+A deep indigo blue denim pinafore-style midi dress with short sleeves, a square bib front and two large patch pockets on the skirt. Straight and sturdy with contrast topstitching and metal buttons at the shoulders; utilitarian and slightly playful.

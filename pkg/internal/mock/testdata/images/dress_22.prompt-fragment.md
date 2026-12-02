@@ -1,0 +1,1 @@
+A stone beige midi dress in thick, smooth bonded jersey, with short sleeves and a high funnel neck. Straight-cut with clean vertical panel seams and a sharp, architectural line, no trim, no waist detail; cool and minimal.

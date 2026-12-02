@@ -1,0 +1,1 @@
+An olive green cotton twill midi boiler dress with short sleeves, a pointed collar, a button front and several patch pockets on chest and hips. A straight, workwear line with contrast topstitching; utilitarian and slightly edgy.

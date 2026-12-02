@@ -1,0 +1,1 @@
+Stark bright white trousers in smooth bonded crepe, ankle length, high-waisted with a flat front and a slim straight leg. A blade-sharp pressed crease runs down each leg, with no pockets or trim: hard-edged, modern and minimal.

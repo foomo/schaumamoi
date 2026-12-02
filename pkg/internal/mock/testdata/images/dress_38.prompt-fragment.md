@@ -1,0 +1,1 @@
+A jet-black tuxedo dress cut as a mini, with long tailored sleeves, sharp padded shoulders and glossy black satin shawl lapels framing a deep V. Crisp suiting wool in a straight, structured line ending above the knee, with a single button closure.

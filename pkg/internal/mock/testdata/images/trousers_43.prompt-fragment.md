@@ -1,0 +1,1 @@
+Black tuxedo culottes, high-waisted and cropped at mid-calf, with a wide but crisp straight-cut leg and a narrow glossy satin stripe down each outside seam. Otherwise completely plain: sharp, minimal and modern evening wear.

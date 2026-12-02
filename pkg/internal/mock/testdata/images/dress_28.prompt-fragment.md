@@ -1,0 +1,1 @@
+A taupe grey-brown maxi dress in heavy matte crepe, with a high round neckline and sleeves interrupted by a sharp geometric cutout baring one shoulder. Hard angular panel seams run down a straight, narrow line to the ankle; edgy and modern, no ornament.

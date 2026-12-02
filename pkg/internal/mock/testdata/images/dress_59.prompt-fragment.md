@@ -1,0 +1,1 @@
+A mint green and white gingham midi sundress in cotton, sleeveless with a V-neckline and a row of small buttons down the front. Fitted at the waist, the skirt flares gently below the knee; sweet, retro and romantic.

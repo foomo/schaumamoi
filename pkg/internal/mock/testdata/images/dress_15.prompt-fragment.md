@@ -1,0 +1,1 @@
+An emerald green midi dress in lustrous liquid satin, sleeveless with a soft draped V-neckline and a fitted, gathered waist. The skirt falls in gentle bias-draped folds with a soft flare to mid-calf; elegant, with no frills or trim.

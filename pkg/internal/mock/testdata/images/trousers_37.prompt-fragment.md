@@ -1,0 +1,1 @@
+Deep emerald green satin palazzo trousers, high-waisted and full length, with extremely wide, fluid legs that swish and pool at the floor. The liquid satin has a glossy sheen in its folds: glamorous, romantic evening wear.

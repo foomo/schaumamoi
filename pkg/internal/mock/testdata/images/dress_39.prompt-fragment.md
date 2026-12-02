@@ -1,0 +1,1 @@
+A floor-length bronze sequin gown, sleeveless with a V-neckline, densely beaded and sequinned from neckline to hem with a warm metallic shimmer. Fitted at the waist, the skirt flares into a sweeping fall to the floor; opulent red-carpet glamour.

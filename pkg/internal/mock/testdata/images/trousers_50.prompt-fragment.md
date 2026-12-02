@@ -1,0 +1,1 @@
+Soft rose pink satin culottes with gentle soft pleats at the waist, high-waisted, wide and cropped at mid-calf. The satin has a soft sheen and falls in flowing folds: pretty, feminine and romantic, with no hard edges.

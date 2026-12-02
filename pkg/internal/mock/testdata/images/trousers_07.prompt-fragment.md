@@ -1,0 +1,1 @@
+Black full-length tuxedo trousers in fine wool, high-waisted with a clean flat front and a slim straight leg. A narrow glossy black satin stripe runs down each outside seam; otherwise plain and sharp, modern eveningwear.

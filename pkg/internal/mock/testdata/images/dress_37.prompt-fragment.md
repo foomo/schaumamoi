@@ -1,0 +1,1 @@
+A vivid scarlet red midi dress, sleeveless with a V-neckline and a fitted bodice, the skirt built entirely of tiered flamenco ruffles cascading to the hem. Full, layered and flouncing, each tier edged in a frilled ruffle; loud and romantic.

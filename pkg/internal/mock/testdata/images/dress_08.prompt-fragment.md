@@ -1,0 +1,1 @@
+A floor-length blush pink tulle ballgown with a strapless sweetheart neckline and a closely fitted bodice nipped in at a tiny waist. Below it billows an enormous full skirt of many layered tulle petticoats, soft, airy and lavishly romantic.

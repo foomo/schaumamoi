@@ -1,0 +1,1 @@
+Warm camel full-length wide-leg trousers in fluid crepe, high-waisted with a smooth waistband. The leg flows loose and wide from the hip to the floor in a soft seventies line, gently draping and moving: softly feminine office wear.

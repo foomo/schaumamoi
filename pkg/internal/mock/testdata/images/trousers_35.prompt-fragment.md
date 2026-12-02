@@ -1,0 +1,1 @@
+Charcoal grey faux leather trousers, slim and cropped above the ankle, high-waisted with a flat front and a pressed crease down each leg. The surface has a soft matte-to-satin leather sheen; no trim: edgy, modern and minimal.

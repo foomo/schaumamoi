@@ -1,0 +1,1 @@
+A copper flapper mini dress covered in dense copper bugle beads and sequins in art-deco patterns, sleeveless with a V-neckline. A straight bodice falls to a dropped waist at the hips, and rows of beaded fringe swing at the short hem; twenties glamour.

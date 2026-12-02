@@ -1,0 +1,1 @@
+A modern arc floor lamp: a heavy round black base, a slim black steel stem sweeping up and over in a wide arc, ending in a black metal dome shade with a warm glow beneath. Graphic and a little industrial.

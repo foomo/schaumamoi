@@ -1,0 +1,1 @@
+A vivid fuchsia pink midi wrap dress in soft jersey, sleeveless with a crossover V-neckline and a fabric tie at the closely fitted waist. The skirt falls in a soft line just below the knee; bold colour, no trim.

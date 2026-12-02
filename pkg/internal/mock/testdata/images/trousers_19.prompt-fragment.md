@@ -1,0 +1,1 @@
+Light stone-beige cotton twill trousers, cropped at mid-calf, with a high waist, a flat front and a straight leg. A pressed crease runs down each leg; no pleats, trim or shine: clean, modern office wear.

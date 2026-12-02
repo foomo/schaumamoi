@@ -1,0 +1,1 @@
+A blush pink mini party dress, sleeveless with a V-neckline and a fitted bodice nipped in at the waist. The short flared skirt ends in a deep, fluffy hem of soft blush ostrich feathers; playful and glamorous.

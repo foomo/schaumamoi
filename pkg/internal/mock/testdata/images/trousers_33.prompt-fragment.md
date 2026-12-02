@@ -1,0 +1,1 @@
+Deep forest green wool trousers, full length, with a flat front, a mid-high waist with belt loops and a straight leg with a pressed crease. Plain and well-made: classic, retro-leaning tailoring in a rich colour.

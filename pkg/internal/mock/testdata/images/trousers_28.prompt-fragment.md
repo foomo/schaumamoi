@@ -1,0 +1,1 @@
+Vivid cobalt blue tapered trousers, ankle length, high-waisted with a flat front. The leg narrows towards the ankle with a sharp pressed crease down each leg; no pattern or trim: modern tailoring in a bold block of colour.

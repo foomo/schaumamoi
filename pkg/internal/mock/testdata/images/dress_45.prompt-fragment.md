@@ -1,0 +1,1 @@
+A vivid fuchsia pink satin mini dress with short puffed sleeves and a V-neckline, fitted at the waist with a short, lightly flared skirt above the knee. High-shine satin in a single saturated colour, playful and bold.

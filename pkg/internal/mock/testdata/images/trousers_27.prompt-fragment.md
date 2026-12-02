@@ -1,0 +1,1 @@
+Soft ivory wool trousers, full length, high-waisted with a neat waistband and a wide, pressed leg that falls straight to the floor with a crease down the front. Light and clean: feminine, classic tailoring with a modern touch.

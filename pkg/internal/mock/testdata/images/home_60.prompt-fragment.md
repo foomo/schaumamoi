@@ -1,0 +1,1 @@
+A tall straight cylinder vase in blackened charcoal iron, a dark matte forged surface with faint hammer marks, rows of round rivets along its seams and a riveted band at the rim. Industrial and edgy, like an old workshop piece.

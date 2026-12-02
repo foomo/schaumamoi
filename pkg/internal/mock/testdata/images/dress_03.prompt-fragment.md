@@ -1,0 +1,1 @@
+A severe jet-black floor-length column dress in heavy matte crepe, with long narrow sleeves, a high round neckline and a perfectly straight, narrow line to the ankle. Sharp architectural panel seams run down the body, the edges are crisp and hard, and there is no ornament at all.

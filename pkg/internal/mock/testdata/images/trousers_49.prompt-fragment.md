@@ -1,0 +1,1 @@
+Deep navy crepe trousers, full length, high-waisted with a flat front and a straight leg with a sharp pressed crease. Plain and quiet, no trim or shine: a classic, structured choice for a formal evening.

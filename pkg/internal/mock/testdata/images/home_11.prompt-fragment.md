@@ -1,0 +1,1 @@
+A traditional porcelain ginger jar with a rounded shoulder and a domed lid with a small knob, painted in navy cobalt blue on white with floral sprays and a band at the shoulder. Classic and old-fashioned.

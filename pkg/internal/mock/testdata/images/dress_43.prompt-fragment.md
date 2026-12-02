@@ -1,0 +1,1 @@
+An ochre yellow maxi dress in lightweight flowing cotton voile, sleeveless with a V-neckline set in a yoke embroidered with multicoloured flowers. The loose skirt falls in airy folds to the ankle and ends in a long swinging fringe at the hem; bohemian and free.

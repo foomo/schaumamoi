@@ -1,0 +1,1 @@
+Rich sapphire blue crepe trousers, full length, high-waisted with double front pleats on each side and a fluid straight leg with a soft pressed crease. The fabric drapes smoothly without trim: modern, minimal tailoring with a feminine line.

@@ -1,0 +1,1 @@
+A rose pink midi tea dress printed with small dusky floral sprigs, sleeveless with a soft sweetheart neckline, a closely fitted bodice and a defined waist. The skirt flares gently and swings below the knee in a nostalgic forties line, with lightweight flowing crepe and fabric-covered buttons.

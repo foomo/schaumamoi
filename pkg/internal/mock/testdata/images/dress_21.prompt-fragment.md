@@ -1,0 +1,1 @@
+A sapphire blue midi dress in smooth crepe, with short sleeves, a high round neckline and a fitted bodice. A crisp structured peplum flares out at the defined waist above a straight pencil skirt that falls below the knee; polished and ladylike.

@@ -1,0 +1,1 @@
+A deep burgundy midi wrap dress in fluid matte crepe, sleeveless, with a crossover V-neckline and a self tie at the softly fitted waist. The skirt falls in a gently swaying seventies line just below the knee, soft and feminine without any trim.

@@ -1,0 +1,1 @@
+A floor-length ruby red jacquard gown woven with a rich tonal damask pattern, with elbow-length sleeves, a round neckline and a stiff structured bodice. From the fitted waist a full skirt falls to the floor in heavy folds; old-world ballroom opulence.

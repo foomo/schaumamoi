@@ -1,0 +1,1 @@
+A handmade sage green stoneware vase with a rounded belly, sloping shoulder and short narrow neck, a matte glaze flecked with dark speckles, stopping above an unglazed raw clay foot. Natural, calm and quietly irregular.

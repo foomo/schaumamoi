@@ -1,0 +1,1 @@
+Charcoal grey wool trousers, full length, high-waisted with a clean flat front and a crisp wide leg that falls straight to the floor. A single sharp pressed crease runs down the front of each leg; no trim or pattern: precise, modern tailoring.

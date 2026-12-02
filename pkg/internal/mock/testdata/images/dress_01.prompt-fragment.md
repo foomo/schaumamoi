@@ -1,0 +1,1 @@
+A sharply tailored deep navy midi sheath dress in smooth wool crepe, with short structured sleeves, a high round neckline and a straight pencil line falling just below the knee. Classic and conservative, with clean darts and no ornament.

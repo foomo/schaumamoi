@@ -1,0 +1,1 @@
+Ivory satin track-style trousers, ankle length, with a soft waistband, a slim tapered leg and gathered cuffs at the ankle. A contrasting stripe runs down each outside seam and the satin has a gentle sheen: sporty, modern eveningwear.

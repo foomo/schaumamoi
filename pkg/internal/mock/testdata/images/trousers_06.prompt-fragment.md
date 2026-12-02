@@ -1,0 +1,1 @@
+Rich plum velvet palazzo trousers, high-waisted with a soft waistband, the legs extremely wide and floor-sweeping so the fabric pools and sways. The deep plush pile catches a soft sheen in the folds: rich, romantic evening wear.

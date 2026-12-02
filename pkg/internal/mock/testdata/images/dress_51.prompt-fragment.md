@@ -1,0 +1,1 @@
+A silver lamé midi dress with a liquid metallic shine, sleeveless with a V-neckline and a clean, gently fitted line. A sheer silver cape falls from the shoulders down the back to mid-calf; modern and bold, with no frills.

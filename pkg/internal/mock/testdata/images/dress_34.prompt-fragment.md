@@ -1,0 +1,1 @@
+A teal blue-green midi dress, sleeveless with a high straight neck, in smooth matte crepe. A softly fitted bodice meets a skirt of fine knife pleats that falls with gentle movement to mid-calf; understated and clean, no trim.

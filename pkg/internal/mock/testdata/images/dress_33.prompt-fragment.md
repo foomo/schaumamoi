@@ -1,0 +1,1 @@
+A metallic silver mini dress in a stiff, slightly glossy technical fabric, with short structured sleeves and a high round neckline. An exposed chunky zip runs straight down the centre front and sharp panel seams define a straight, boxy line; edgy and modern.

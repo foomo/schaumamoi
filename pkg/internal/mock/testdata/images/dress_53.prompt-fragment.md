@@ -1,0 +1,1 @@
+A peach midi dress in sheer floral-printed organza over a lining, with a strapless sweetheart neckline and a fitted bodice cinched at the waist. The lightweight, crisp skirt flares softly to mid-calf, scattered with soft peach and pink blooms; romantic and vintage.

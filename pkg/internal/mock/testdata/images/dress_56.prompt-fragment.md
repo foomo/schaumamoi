@@ -1,0 +1,1 @@
+A cream cotton prairie maxi dress, sleeveless with a ruffle-edged V-neckline and a smocked bodice. The skirt falls in tiered, gathered layers to the ankle with a soft, flowing volume; bohemian, romantic and a little retro.

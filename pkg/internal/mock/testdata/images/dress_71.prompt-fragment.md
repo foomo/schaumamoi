@@ -1,0 +1,1 @@
+A blush pink mini dress in white-on-blush broderie anglaise cotton with eyelet embroidery, sleeveless with a soft sweetheart neckline and a fitted bodice. The short skirt flares gently and ends in a frilled ruffle at the hem; sweet and romantic.

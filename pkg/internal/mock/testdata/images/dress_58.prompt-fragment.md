@@ -1,0 +1,1 @@
+An oversized jet-black sweatshirt hoodie dress cut as a mini, with long dropped-shoulder sleeves, a drawstring hood and a kangaroo pocket. Boxy and straight with no waist, ribbed cuffs and hem; edgy streetwear, not fitted at all.

@@ -1,0 +1,1 @@
+Full-length flared trousers covered head to toe in shimmering silver sequins, high-waisted and fitted through the hip and thigh, then flaring out dramatically from the knee to a wide hem that covers the feet. Loud, glittering seventies disco glamour.

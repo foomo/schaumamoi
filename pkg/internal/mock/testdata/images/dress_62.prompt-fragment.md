@@ -1,0 +1,1 @@
+A charcoal grey sleeveless maxi dress in fine ribbed jersey, with a straight neckline and a narrow column line to the ankle. Plain and close-fitting with no waist, seams or trim; minimal and quietly edgy.

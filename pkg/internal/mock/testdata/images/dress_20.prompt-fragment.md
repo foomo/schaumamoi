@@ -1,0 +1,1 @@
+A bright white asymmetric mini dress in crisp bonded crepe, with short structured sleeves and a high round neckline. Clean angular seams cut across the body and the hem is cut away on a steep diagonal, shorter on one side; modern and minimal with no trim.

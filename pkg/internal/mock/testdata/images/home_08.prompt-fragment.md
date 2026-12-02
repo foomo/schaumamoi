@@ -1,0 +1,1 @@
+A glamorous table lamp with a faceted cut-crystal base that sparkles, on a small metal foot, under a tapering pale champagne silk shade, switched on with a warm glow. Opulent and romantic, richly decorative.

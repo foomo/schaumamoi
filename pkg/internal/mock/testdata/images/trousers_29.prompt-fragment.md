@@ -1,0 +1,1 @@
+Slim cropped trousers in a rust and cream check, ending above the ankle, with a high waist and belt loops. The warm rust check on a cream ground is clearly visible across the leg: retro suiting, a little bold and colourful.

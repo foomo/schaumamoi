@@ -1,0 +1,1 @@
+A navy and white Breton striped midi dress in soft cotton jersey, with short sleeves, a round boat neckline and horizontal stripes all over. A straight, easy line to below the knee; classic and nautical, no trim.

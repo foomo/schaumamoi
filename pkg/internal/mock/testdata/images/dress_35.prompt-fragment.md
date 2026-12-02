@@ -1,0 +1,1 @@
+A khaki beige ankle-length trench dress in crisp cotton gabardine, with short sleeves, a wide notched collar and a double-breasted button front. A matching belt is buckled at the waist and the long skirt falls straight; classic utility detailing with storm flap and topstitching.

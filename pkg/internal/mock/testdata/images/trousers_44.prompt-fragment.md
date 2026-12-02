@@ -1,0 +1,1 @@
+Soft blush pink lace trousers layered over a silk lining, high-waisted, wide and floor-length. The delicate floral lace is clearly visible over the smooth silk, the legs falling in soft, flowing folds: opulent, romantic and very feminine.

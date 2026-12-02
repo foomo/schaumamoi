@@ -1,0 +1,1 @@
+A champagne silk midi slip dress, cut on the bias so it skims the body, with a straight neckline on thin spaghetti straps and a gently softened waist. The skirt falls with a slight swing to mid-calf; a soft pale gold sheen, clean seams and no ornament whatsoever.

@@ -1,0 +1,1 @@
+A lilac midi dress with a strapless sweetheart neckline and a closely fitted satin bodice cinched at the waist. Below, a soft full skirt of several layers of airy lilac tulle floats to mid-calf; romantic and feminine.

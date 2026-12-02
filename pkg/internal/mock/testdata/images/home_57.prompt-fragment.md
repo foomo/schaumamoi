@@ -1,0 +1,1 @@
+A curvy earthenware vase with a full belly and a flared tulip-like neck, glossy white painted in cobalt blue with Delft-style floral sprays and a blue band at the shoulder. Classic, traditional and a little colourful.

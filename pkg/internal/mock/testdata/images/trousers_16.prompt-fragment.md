@@ -1,0 +1,1 @@
+Pale champagne satin cigarette trousers, ankle length, high-waisted with a flat front and a slim, straight leg. The fabric has a soft lustrous sheen and a pressed crease runs down each leg; no pockets or trim: sleek, minimal evening wear.

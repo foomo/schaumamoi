@@ -1,0 +1,1 @@
+A teal sleeveless maxi dress in soft cotton jersey, with a straight neckline and a simple, slightly relaxed column line to the ankle. Completely plain, no seams or trim; modern and simple in a saturated blue-green.

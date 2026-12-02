@@ -1,0 +1,1 @@
+A floor-length emerald green velvet gown with a rich, deep sheen, sleeveless with a V-neckline and a fitted bodice. From the defined waist a full, heavy skirt falls in soft folds to the floor; classic gala glamour in a saturated jewel green.

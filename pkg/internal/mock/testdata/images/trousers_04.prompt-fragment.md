@@ -1,0 +1,1 @@
+Full-length grey straight-leg trousers in wool suiting with a Prince of Wales check: a fine charcoal check overlaid with a wider pale grey grid and a faint hint of colour in the overcheck. Mid-to-high waist with belt loops and a pressed crease down each leg: traditional, structured tailoring.

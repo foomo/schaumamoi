@@ -1,0 +1,1 @@
+A lilac mini dress in lightweight cotton printed with small multicoloured flowers, sleeveless with a soft V-neckline and an elasticated smocked bodice. Fitted at the waist, the short skirt flares gently above the knee; sweet, romantic and a little retro.

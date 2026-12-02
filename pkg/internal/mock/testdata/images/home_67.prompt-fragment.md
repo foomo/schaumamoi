@@ -1,0 +1,1 @@
+A lopsided, imperfect stoneware vase with a rounded belly and short neck, in a rust orange glaze that runs and drips unevenly, stopping above an unglazed raw clay foot. Bohemian, natural and a little wild.

@@ -1,0 +1,1 @@
+Deep navy full-length wool trousers with a high waist, a neat waistband with belt loops and two front pleats at each side. The straight leg falls to the floor with a sharply pressed crease down the front: classic, structured boardroom tailoring without any trim.

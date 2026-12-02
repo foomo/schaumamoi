@@ -1,0 +1,1 @@
+Full-length khaki cotton cargo trousers with a utility cut: a mid-rise waistband with belt loops, a straight, slightly roomy leg and large flapped patch pockets on the outside of each thigh. Practical, sturdy and a bit tough.

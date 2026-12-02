@@ -1,0 +1,1 @@
+Bronze jacquard trousers, slim to the ankle, high-waisted with front pleats and a pressed crease. The woven jacquard pattern shows tone-on-tone with a metallic glint: structured, opulent occasion wear with a classic line.

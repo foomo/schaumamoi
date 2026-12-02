@@ -1,0 +1,1 @@
+A deep plum purple velvet mini dress with a soft sheen, sleeveless with a wrap front forming a V-neckline and gathered at the fitted waist. The short skirt flares softly above the knee; romantic and a little opulent.

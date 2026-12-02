@@ -1,0 +1,1 @@
+A pure white floor-length silk column dress, sleeveless with a straight neckline, falling in a narrow, unbroken line to the floor. A single clean vertical seam runs down the front; matte-sheen silk with no ornament, gathers or trim.

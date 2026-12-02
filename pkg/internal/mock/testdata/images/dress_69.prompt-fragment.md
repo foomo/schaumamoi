@@ -1,0 +1,1 @@
+A bright cobalt blue midi swing dress printed with white polka dots, sleeveless with a V-neckline and a fitted bodice nipped in at the waist. A full fifties circle skirt swings out to below the knee; bold, retro and feminine.

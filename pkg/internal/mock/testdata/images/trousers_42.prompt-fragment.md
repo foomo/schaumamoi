@@ -1,0 +1,1 @@
+Shimmering copper lamé trousers with crisp knife pleats from the waistband, cropped above the ankle. The metallic fabric catches the light along every pleat: retro shimmer for the dance floor, bold and a little opulent.

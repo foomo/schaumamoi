@@ -1,0 +1,1 @@
+A loose stone beige maxi dress in soft crinkled cotton gauze, unlined, with short relaxed sleeves and a plain round neckline. Straight and unfitted, it falls in easy folds to the ankle with no trim or embellishment; minimal and bohemian.

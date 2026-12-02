@@ -1,0 +1,1 @@
+A hand-thrown sand beige stoneware vase with a rounded belly and a short narrow neck, a matte speckled glaze with gentle throwing marks, stopping above an unglazed raw clay foot. Quiet, natural and minimal.

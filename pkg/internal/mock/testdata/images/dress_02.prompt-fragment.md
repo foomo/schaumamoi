@@ -1,0 +1,1 @@
+A charcoal grey midi shift dress in fine matte wool, with short set-in sleeves, a high round neckline and a straight, gently skimming sixties line that falls past the knee. Understated and tidy, with clean darts, no waist seam and no trim.

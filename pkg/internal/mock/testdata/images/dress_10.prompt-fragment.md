@@ -1,0 +1,1 @@
+A soft heather grey mini dress in cotton jersey, cut like a long t-shirt with short sleeves and a plain crew neckline. Straight and loose through the body with no waist, ending mid-thigh; completely plain, no seams or trim to speak of.

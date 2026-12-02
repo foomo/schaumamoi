@@ -1,0 +1,1 @@
+A short gold mini dress covered all over in densely packed shimmering gold sequins, sleeveless with a plunging V-neckline, a fitted waist and a flared skirt that ends high on the thigh. Loud, glittering and fully embellished from neckline to hem.

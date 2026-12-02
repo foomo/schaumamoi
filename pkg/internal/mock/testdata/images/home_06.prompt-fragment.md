@@ -1,0 +1,1 @@
+A raw grey concrete pendant lamp: a simple dome shade with a faintly pitted, unpolished surface, hanging from a thin straight black fabric cord, a warm glow beneath the rim. Industrial, severe and modern, with no ornament.

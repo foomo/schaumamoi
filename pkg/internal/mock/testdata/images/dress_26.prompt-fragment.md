@@ -1,0 +1,1 @@
+A loose, flowing ochre yellow maxi kaftan in lightweight crepe, printed all over with a colourful folk pattern in rust, teal and cream. Sleeveless with a deep V-neckline, unstructured and uncinched, falling in easy volume to the ankle.

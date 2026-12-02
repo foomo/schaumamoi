@@ -1,0 +1,1 @@
+A rust orange maxi dress in fluid jersey, sleeveless, with a long pointed collar opening into a deep V-neckline. Softly fitted at the waist, the skirt flows in a long seventies line to the ankle; bold warm colour, no other trim.

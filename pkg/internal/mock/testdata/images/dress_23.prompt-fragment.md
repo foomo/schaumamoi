@@ -1,0 +1,1 @@
+A camel brown midi coat dress in dense wool, with short sleeves, a wide notched collar and two rows of large buttons down the double-breasted front. Tailored close through the body with a straight skirt to below the knee; classic and crisp.

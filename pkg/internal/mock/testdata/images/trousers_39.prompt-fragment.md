@@ -1,0 +1,1 @@
+Rich ruby red brocade culottes, high-waisted, wide and cropped at mid-calf, woven all over with an ornate raised pattern of lighter and darker red with gold glints. Opulent, retro and colourful, anything but minimal.

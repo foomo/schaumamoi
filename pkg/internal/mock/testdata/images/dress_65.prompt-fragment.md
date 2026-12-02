@@ -1,0 +1,1 @@
+A bright red tartan mini dress in wool-blend check with black and green lines, sleeveless with a V-neckline and a straight bodice. The short skirt is cut in kilt-style knife pleats with a buckle strap at one side; punk-retro and bold.

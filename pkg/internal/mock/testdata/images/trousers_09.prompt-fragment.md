@@ -1,0 +1,1 @@
+Full-length straight-leg jeans in mid-blue indigo denim with a classic five-pocket layout, belt loops, a button fly and orange-tan topstitching. A mid-rise, plain everyday fit with no rips or distressing.

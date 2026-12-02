@@ -1,0 +1,1 @@
+A teal maxi dress in lightweight flowing rayon, printed all over with bold tropical leaves and flowers in pink, yellow and green, with a halter neck tied behind the neck forming a V. Softly gathered at the waist, the skirt falls loose and swaying to the ankle.

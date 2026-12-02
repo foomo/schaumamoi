@@ -1,0 +1,1 @@
+Mustard yellow joggers, ankle length, with an elasticated drawstring waist and ribbed cuffs, covered in a loud graphic all-over print in black and bright colours. Bold and colourful with an edge, anything but minimal.

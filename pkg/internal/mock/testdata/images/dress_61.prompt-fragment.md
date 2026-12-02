@@ -1,0 +1,1 @@
+A mustard yellow maxi dress in lightweight cotton, printed all over with large bright lemons and green leaves, sleeveless with a V-neckline. Softly gathered at the waist, the skirt falls loose and easy to the ankle; loud, colourful holiday wear.

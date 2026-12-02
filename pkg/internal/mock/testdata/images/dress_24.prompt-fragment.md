@@ -1,0 +1,1 @@
+An ivory floor-length column dress in heavy matte crepe, with short sleeves, a high round neckline and a narrow straight line to the ankle. Long clean seams run down the body and there is no ornament at all; modern and minimal.

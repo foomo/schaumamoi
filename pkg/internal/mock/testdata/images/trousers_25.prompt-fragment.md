@@ -1,0 +1,1 @@
+Black stretch suiting trousers, ankle length, high-waisted with a flat front and a slim straight leg. A hard pressed crease runs down each leg and the front hems are cut into a short vertical split: edgy, sharp and modern.

@@ -1,0 +1,1 @@
+Deep burgundy cigarette trousers, cropped above the ankle, high-waisted with a flat front and a slim straight leg with a neat pressed crease. Polished wool-blend suiting, no trim: classic, feminine and a little bold.

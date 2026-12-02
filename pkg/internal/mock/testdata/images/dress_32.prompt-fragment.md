@@ -1,0 +1,1 @@
+A deep plum purple tweed mini dress with short sleeves and a high round neckline, edged in braided trim along the neckline, sleeves and hem. A neat row of ornate buttons runs down the front of a tailored, slightly A-line sixties shape ending above the knee.

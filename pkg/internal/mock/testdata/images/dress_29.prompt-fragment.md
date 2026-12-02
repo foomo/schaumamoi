@@ -1,0 +1,1 @@
+A sage green ankle-length shirtwaist maxi dress in soft cotton, sleeveless, with an open pointed collar forming a V-neckline and a row of buttons running all the way to the hem. Lightly defined waist and a straight relaxed skirt; classic, slightly retro, no trim.

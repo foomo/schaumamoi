@@ -1,0 +1,1 @@
+Soft sage green crepe culottes with gentle front pleats, high-waisted, the legs wide and cropped at mid-calf. The fabric falls in soft folds and moves easily: gentle, feminine office wear with a retro air.

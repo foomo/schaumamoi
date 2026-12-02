@@ -1,0 +1,1 @@
+A loose ankle-length smock dress in sand beige washed linen, with short relaxed sleeves and a round neckline gathered into a yoke. The body falls in soft, easy volume to the ankle with a gentle, flowing swing; plain fabric with a natural slubby texture and no trim.

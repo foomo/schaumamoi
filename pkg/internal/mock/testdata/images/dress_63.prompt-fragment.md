@@ -1,0 +1,1 @@
+A soft sage green cotton midi wrap dress, sleeveless with a crossover V-neckline and a fabric tie at the fitted waist. The skirt falls soft and flowing below the knee with an easy sway; relaxed and feminine, no trim.

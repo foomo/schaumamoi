@@ -1,0 +1,1 @@
+A bright cobalt blue A-line mini dress in firm crepe, sleeveless with a high neckline finished in a small rounded collar. A mod sixties shape with a lightly defined waist and a short skirt ending above the knee; bold and saturated, otherwise plain.

@@ -1,0 +1,1 @@
+Slim cropped trousers in ornate gold brocade woven with a small raised lozenge pattern in lighter and darker gold, ending above the ankle. High waist, a neat waistband and a sharp, tailored straight line: lavish fabric on a structured cut.

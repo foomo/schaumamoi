@@ -1,0 +1,1 @@
+A deep forest green midi polo dress in cotton piqué, with short sleeves, a ribbed polo collar and a short button placket. A straight, sporty line with a ribbed hem detail, falling below the knee; classic and preppy, no other trim.

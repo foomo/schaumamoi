@@ -1,0 +1,1 @@
+Charcoal grey wool trousers with a fine chalk pinstripe, full length, high-waisted with belt loops and double front pleats. The straight leg has a pressed crease and finishes in deep turn-up cuffs at the hem: old-school City tailoring.

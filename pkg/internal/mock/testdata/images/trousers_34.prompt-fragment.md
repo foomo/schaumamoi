@@ -1,0 +1,1 @@
+Soft lilac crepe barrel trousers, ankle length, high-waisted, with a curved leg that bows out at the knee and tapers back in at the ankle. Clean and seamless with no trim: bold, colourful and fashion-forward.

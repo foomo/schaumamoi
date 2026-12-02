@@ -1,0 +1,1 @@
+A camel brown midi shirt dress in sturdy cotton twill, with short sleeves, a pointed shirt collar and a row of buttons down the front. A matching fabric self belt is tied at the waist and the skirt falls straight to below the knee; classic and practical, otherwise plain.

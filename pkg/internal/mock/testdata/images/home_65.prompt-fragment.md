@@ -1,0 +1,1 @@
+A large porcelain jar with rounded shoulders in rich glossy sapphire blue, crowned with a domed lid and round knob, gilded gold bands at the rim and on the lid. Classic and opulent, a bold museum piece.

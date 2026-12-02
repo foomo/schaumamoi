@@ -1,0 +1,1 @@
+A cream silk midi dress with a soft V-neckline finished in a long tied pussy-bow, sleeveless, with a gently fitted waist. The fluid skirt falls in soft folds below the knee with a slight sway; classic, romantic and feminine.

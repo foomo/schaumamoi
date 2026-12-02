@@ -1,0 +1,1 @@
+A deep navy midi pencil dress in fine pinstripe wool suiting, with thin chalk-white pinstripes, short sleeves with sharp padded shoulders and a high round neckline. The line is closely tailored and straight to just below the knee, with crisp darts and no ornament.

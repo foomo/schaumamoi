@@ -1,0 +1,1 @@
+A charcoal grey double-breasted blazer dress cut as a mini, with long tailored sleeves, sharp padded shoulders, notched lapels and two rows of buttons. Crisp suiting wool in a straight, structured line ending above the knee, with no other ornament.

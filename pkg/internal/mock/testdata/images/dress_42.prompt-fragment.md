@@ -1,0 +1,1 @@
+A bright coral cocktail mini dress in crisp cotton sateen, sleeveless with a V-neckline and a fitted bodice nipped in at the waist. A full fifties circle skirt puffs out above the knee; cheerful, retro and colourful, with no other trim.

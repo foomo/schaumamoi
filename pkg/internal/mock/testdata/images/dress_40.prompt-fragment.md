@@ -1,0 +1,1 @@
+A sapphire blue midi dress in plush velvet with a rich sheen, with long fitted sleeves and a high round neckline. A tailored bodice and a straight skirt to below the knee; classic and structured, rich fabric but no frills.

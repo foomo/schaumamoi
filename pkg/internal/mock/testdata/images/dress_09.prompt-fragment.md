@@ -1,0 +1,1 @@
+A sky-blue midi shirt dress in crisp cotton poplin, with short sleeves, a pointed shirt collar and a neat row of small buttons down the front. The line is straight and practical with only a slight waist definition; plain, with no trim.

@@ -1,0 +1,1 @@
+Deep sapphire blue velvet cigarette trousers, ankle length, high-waisted with a flat front and a slim straight leg with a neat pressed crease. The plush velvet shows a soft sheen: rich fabric on a clean, classic line.

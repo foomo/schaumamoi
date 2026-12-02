@@ -1,0 +1,1 @@
+Deep burgundy velvet trousers, full length, high-waisted and fitted through the hip and thigh, then flaring out from the knee to a wide hem over the feet. The plush pile glows wine-red in the folds: seventies evening glamour.

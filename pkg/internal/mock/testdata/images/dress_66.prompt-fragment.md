@@ -1,0 +1,1 @@
+A rust orange maxi dress made of patchwork panels in mixed prints: paisley, kilim geometrics and florals in rust, mustard, teal and plum. Sleeveless with a V-neckline, softly gathered at the waist and falling loose to the ankle; busy, bohemian and colourful.

@@ -1,0 +1,1 @@
+Navy wool suiting trousers, full length, with a mid-to-high waist, belt loops and a flat front. The straight leg carries a neatly pressed crease from waist to hem: classic, dependable tailoring with no embellishment.

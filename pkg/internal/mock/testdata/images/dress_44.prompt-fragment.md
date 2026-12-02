@@ -1,0 +1,1 @@
+An ivory lace midi dress with a strapless sweetheart neckline and a closely fitted bodice cinched at the waist. The scalloped floral lace skirt flares softly to mid-calf; romantic, feminine and classic.

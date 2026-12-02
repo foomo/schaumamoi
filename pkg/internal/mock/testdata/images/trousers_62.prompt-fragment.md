@@ -1,0 +1,1 @@
+Charcoal grey jersey sweatpants, full length, with an elasticated waist and drawstring and a wide, straight leg that falls loosely to the floor without cuffs. Plain and soft: minimal, modern loungewear.

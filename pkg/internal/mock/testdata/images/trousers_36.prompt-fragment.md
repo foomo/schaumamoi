@@ -1,0 +1,1 @@
+Warm bronze-brown herringbone tweed trousers, full length, high-waisted with belt loops and front pleats. The straight leg carries a pressed crease and the textured zigzag weave is clearly visible: country-house tailoring.
