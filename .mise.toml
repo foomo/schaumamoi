@@ -15,14 +15,23 @@ description = "Run the tests, which write the exhibits into docs/.exhibits"
 # -count=1: a cached test run would skip writing its pages
 run = "go test -count=1 ./..."
 
+[tasks."docs:wasm"]
+description = "Build the playground: the test shop's ranking as WebAssembly, into docs/.exhibits"
+# wasm_exec.js is the glue between the browser and the Go runtime; it must match the
+# toolchain that built the .wasm, so it is copied from it rather than kept in the repo
+run = [
+  "GOOS=js GOARCH=wasm go build -trimpath -ldflags=-s -o docs/.exhibits/playground.wasm ./pkg/internal/playground/wasm",
+  "cp \"$(go env GOROOT)/lib/wasm/wasm_exec.js\" docs/.exhibits/wasm_exec.js",
+]
+
 [tasks.docs]
 description = "Build the documentation site into docs/.vitepress/dist"
-depends = ["docs:generate"]
+depends = ["docs:generate", "docs:wasm"]
 dir = "docs"
 run = ["bun install --frozen-lockfile", "bun run build"]
 
 [tasks."docs:dev"]
 description = "Serve the documentation site with live reload"
-depends = ["docs:generate"]
+depends = ["docs:generate", "docs:wasm"]
 dir = "docs"
 run = ["bun install --frozen-lockfile", "bun run dev --host"]
