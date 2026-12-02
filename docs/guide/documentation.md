@@ -26,10 +26,8 @@ resolve against that page.
 | [Rankings](/guide/test-shop/rankings), on the guide page | how each persona ranks the whole catalog |
 | [Shop](/exhibits/shop) | every category as a new shopper sees it, and ranked by what one visit taught the shop |
 | [Journeys](/exhibits/journeys) | journeys step by step, months of visits, and the shop's final rankings |
-| [Distillery](/guide/distillery#how-the-still-works-step-by-step), on the guide page | how a still works, step by step: one visit traced through the affinity and popularity stills, in contrast |
+| [Distillery](/guide/distillery#how-the-still-works-step-by-step), on the guide page | how a still works, step by step: one visit traced through the affinity still's cut and infusers, and what it distills from the visit and from a month |
 | [Affinity still](/exhibits/affinity) | what the affinity still reads (sessions, months, drift, detour, consent), how its vector fades and follows a changing intent (as `TestIntentPicksUpQuickly` checks it), and drawing off |
-| [Popularity still](/exhibits/popularity) | the whole test shop's traffic ranked by popularity, with the default fade and without, and what a shorter window draws off |
-| [Coviews still](/exhibits/coviews) | which products the whole test shop's traffic viewed together, visit by visit, and what each persona's favourite was viewed with |
 
 The fragments are git-ignored. They are test output, deterministic but rebuilt on every
 run, so they never go stale in version control.
