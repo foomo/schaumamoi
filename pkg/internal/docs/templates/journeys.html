@@ -1,6 +1,8 @@
 {{define "persona"}}<div class="persona-head"><img class="avatar" src="{{img .ImagePath}}" alt="{{.Name}}"><div><b>{{.Name}}</b><p class="meta">{{.Description}}</p></div></div>{{end}}
 
 {{define "body"}}
+{{- /* unstringified, an attribute Vue does not know, keeps Vue from joining the cards into one static string, which
+   would be built from one concatenation per image import: thousands deep, too deep for Rollup to parse. */ -}}
 <h1>Journeys</h1>
 <p class="lede">Shown by <code>TestExhibit</code> in <code>pkg/internal/mock/journeys</code>: each persona taken through
 the shop. The persona picks; the shop ranks every category by the vector the shopper's events add up to so far. Visits are
@@ -15,7 +17,7 @@ by what carries over from fashion through shared dimensions, and the category of
 products, with nothing opened. On every other category listing the persona opens something it likes from the first few positions:
 not always the first, not always its favourite.</p>
 {{range .Journeys}}
-  <div class="card journey">
+  <div class="card journey" unstringified>
   {{template "persona" .Persona}}
   <div class="row">
     {{range $i, $s := .Journey}}
@@ -35,7 +37,7 @@ The line under each visit is the shop learning: how many interactions the landin
 — and where the product the shopper ends on ranked there, overall and on its own rail. Where it is not first overall, the
 thumbnail beside it is what the shop put first instead.</p>
 {{range .Journeys}}
-  <div class="card journey">
+  <div class="card journey" unstringified>
   {{template "persona" .Persona}}
   <div class="row">
     {{range .Month}}
@@ -54,7 +56,7 @@ each category — read per category, each should come first among its category's
 {{range .Journeys}}
   {{$p := .Persona}}
   {{range .Final}}
-  <div class="card journey">
+  <div class="card journey" unstringified>
     {{template "persona" $p}}
     <p class="meta"><b>{{.Label}}</b> · {{.Signals}} interactions</p>
     <div class="row">
