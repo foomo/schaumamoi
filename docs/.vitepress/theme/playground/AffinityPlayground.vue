@@ -277,13 +277,15 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 .tree .department { margin-top: 10px; font-weight: 600; color: var(--vp-c-text-1); }
 .tree .category { padding-left: 22px; }
 
-.personas { display: flex; gap: 10px; flex-wrap: wrap; }
-.persona { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 10px; border-radius: 10px; border: 2px solid transparent; font-size: 13px; color: var(--vp-c-text-2); }
-.persona:hover { background: var(--vp-c-bg-soft); }
-.persona.active { border-color: var(--vp-c-brand-1); color: var(--vp-c-text-1); }
+/* the personas, as large as the products below: the same grid, the same 3:4 pictures */
+.personas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.persona { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 0; border: 0; font-size: 13px; color: var(--vp-c-text-2); text-align: left; }
+.persona:hover .face, .persona:hover .nobody { opacity: .85; }
+.persona.active { color: var(--vp-c-text-1); }
+.persona.active .face, .persona.active .nobody { outline: 3px solid var(--vp-c-brand-1); outline-offset: 2px; }
 /* a persona photo is her whole figure at home, shown whole, 3:4 */
-.persona .face, .persona .nobody { width: 60px; height: 80px; border-radius: 6px; object-fit: cover; display: block; }
-.persona .nobody { display: grid; place-items: center; background: var(--vp-c-bg-soft); font-size: 24px; color: var(--vp-c-text-3); }
+.persona .face, .persona .nobody { width: 100%; aspect-ratio: 3 / 4; border-radius: 8px; object-fit: cover; display: block; }
+.persona .nobody { display: grid; place-items: center; background: var(--vp-c-bg-soft); font-size: 48px; color: var(--vp-c-text-3); }
 .note { color: var(--vp-c-text-2); font-size: 14px; margin: 8px 0 16px; }
 
 .vector { border: 1px solid var(--vp-c-divider); border-radius: 10px; padding: 12px 16px; background: var(--vp-c-bg-soft); }
@@ -346,6 +348,6 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 	.tree .department { margin-top: 0; }
 	.tree .category { padding-left: 10px; }
 	.slider { grid-template-columns: 100px minmax(0, 1fr) 40px; }
-	.grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+	.grid, .personas { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
 }
 </style>

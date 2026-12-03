@@ -47,9 +47,17 @@
 .exhibit .thumb.top img { border-color: var(--accent); }
 .exhibit .thumb b { color: var(--fg); display: block; }
 .exhibit .step { flex: 0 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
-.exhibit .step .thumbs { display: flex; gap: 4px; flex-wrap: wrap; max-width: 260px; }
-.exhibit .step .thumbs img { width: 40px; height: 53px; border-radius: 4px; }
-.exhibit .step .thumbs img.big { width: 84px; height: 112px; }
+/* a step's products: three to a row, about five rows tall, then scrolling */
+.exhibit .step .thumbs { display: grid; grid-template-columns: repeat(3, 60px); gap: 4px; max-height: calc(5 * 80px + 4 * 4px); overflow-y: auto; padding-right: 2px; }
+.exhibit .step .thumbs img { width: 60px; height: 80px; object-fit: cover; border-radius: 4px; display: block; }
+.exhibit .step .thumbs img.big { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 3 / 4; }
+
+/* a persona above what she did: her photo, her name and who she is */
+.exhibit .card.journey + .card.journey { margin-top: 12px; }
+.exhibit .persona-head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.exhibit .persona-head img.avatar { width: 90px; height: 120px; margin: 0; flex: 0 0 auto; }
+.exhibit .persona-head b { font-size: 16px; }
+.exhibit .persona-head p { margin: 2px 0 0; }
 .exhibit .step h4 { margin: 0 0 6px; font-size: 12px; font-weight: 600; font-family: ui-monospace, monospace; }
 .exhibit .arrow { align-self: center; color: var(--muted); font-size: 18px; }
 .exhibit .muted { color: var(--muted); }

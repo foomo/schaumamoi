@@ -1,3 +1,5 @@
+{{define "persona"}}<div class="persona-head"><img class="avatar" src="{{img .ImagePath}}" alt="{{.Name}}"><div><b>{{.Name}}</b><p class="meta">{{.Description}}</p></div></div>{{end}}
+
 {{define "body"}}
 <h1>Journeys</h1>
 <p class="lede">Shown by <code>TestExhibit</code> in <code>pkg/internal/mock/journeys</code>: each persona taken through
@@ -13,14 +15,16 @@ by what carries over from fashion through shared dimensions, and the category of
 products, with nothing opened. On every other category listing the persona opens something it likes from the first few positions:
 not always the first, not always its favourite.</p>
 {{range .Journeys}}
-  <div class="row card">
-    <div class="who"><img src="{{img .Persona.ImagePath}}" alt="{{.Persona.Name}}"><b>{{.Persona.Name}}</b></div>
+  <div class="card journey">
+  {{template "persona" .Persona}}
+  <div class="row">
     {{range $i, $s := .Journey}}
       {{if $i}}<div class="arrow">→</div>{{end}}
       <div class="step"><h4>{{$s.Name}}</h4>{{with $s.ListID}}<div class="meta"><code>{{.}}</code>{{with $s.Facets}} · {{.}}{{end}}</div>{{end}}<div class="thumbs">
         {{range $s.Items}}<img {{if eq (len $s.Items) 1}}class="big" {{end}}src="{{img .ImagePath}}" alt="{{.ItemName}}" title="{{.ItemName}} ({{.ItemID}})">{{end}}
       </div></div>
     {{end}}
+  </div>
   </div>
 {{end}}
 
@@ -31,12 +35,14 @@ The line under each visit is the shop learning: how many interactions the landin
 — and where the product the shopper ends on ranked there, overall and on its own rail. Where it is not first overall, the
 thumbnail beside it is what the shop put first instead.</p>
 {{range .Journeys}}
-  <div class="row card">
-    <div class="who"><img src="{{img .Persona.ImagePath}}" alt="{{.Persona.Name}}"><b>{{.Persona.Name}}</b></div>
+  <div class="card journey">
+  {{template "persona" .Persona}}
+  <div class="row">
     {{range .Month}}
       <div class="thumb{{if .Bought}} top{{end}}"><img src="{{img .Item.ImagePath}}" alt="{{.Item.ItemName}}" title="{{.Item.ItemID}}"><b>{{.Item.ItemName}}</b>{{if .Bought}}bought{{else}}viewed{{end}} · {{date .At}}<br>{{if .Signals}}{{.Signals}} interactions{{else}}neutral{{end}} · #{{.Rank}}{{if ne .Rank 1}} (#{{.RailRank}} on rail){{end}}</div>
       {{if ne .Rank 1}}<div class="thumb" style="opacity:.75"><img src="{{img .LandingTop.ImagePath}}" alt="{{.LandingTop.ItemName}}" title="{{.LandingTop.ItemID}}"><b>{{.LandingTop.ItemName}}</b>shop's #1</div>{{end}}
     {{end}}
+  </div>
   </div>
 {{end}}
 
@@ -48,9 +54,10 @@ each category — read per category, each should come first among its category's
 {{range .Journeys}}
   {{$p := .Persona}}
   {{range .Final}}
-  <div class="card" style="margin-top:12px">
+  <div class="card journey">
+    {{template "persona" $p}}
+    <p class="meta"><b>{{.Label}}</b> · {{.Signals}} interactions</p>
     <div class="row">
-      <div class="who"><img src="{{img $p.ImagePath}}" alt="{{$p.Name}}"><b>{{$p.Name}}</b><br><span class="muted">{{.Label}}<br>{{.Signals}} interactions</span></div>
       {{range .Items}}<div class="thumb{{if .Favourite}} top{{end}}"><img src="{{img .Item.ImagePath}}" alt="{{.Item.ItemName}}" title="{{.Item.ItemID}} · {{.Item.Category}}"><b>#{{.Rank}} {{.Item.ItemName}}</b>{{score .Score}}</div>{{end}}
     </div>
   </div>
