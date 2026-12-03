@@ -40,8 +40,9 @@ by `pkg/internal/docs/chart.go`, with a crosshair readout and a table view.
 
 The [playground](/playground) ranks the test shop in the browser with the shop's own Go
 code. `pkg/internal/playground` holds what it needs, `Data` (tree, products, personas,
-dimensions, weights) and `Rank` (`shop.Category` sorted by affinity), and its tests check
-that `Rank` is the shop's ranking for every persona and every category.
+dimensions, weights), `Rank` (`shop.Category` sorted by affinity) and `Blend` (a taste made of
+products, the weighted average of their vectors, for the playground's "From products" tab),
+and its tests check that `Rank` is the shop's ranking for every persona and every category.
 `pkg/internal/playground/wasm` exposes both to JavaScript, and `mise run docs:wasm` compiles
 it to `docs/.exhibits/playground.wasm` (`GOOS=js GOARCH=wasm`), next to the `wasm_exec.js`
 of the same toolchain. The page is a Vue component in the theme,

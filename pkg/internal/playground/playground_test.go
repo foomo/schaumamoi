@@ -122,3 +122,53 @@ func copyPhoto(t *testing.T, path string) {
 	require.NoError(t, err, "%s is missing: run mise run photos", path)
 	require.NoError(t, docs.Image(path, photo))
 }
+
+// TestBlend: a taste made of products is the weighted average of their attractors: one
+// product is its own attractor, two at equal weight meet halfway, a weight of zero leaves a
+// product out, and no weight at all leaves the taste empty.
+func TestBlend(t *testing.T) {
+	t.Parallel()
+
+	a, b := catalog.Dresses()[0], catalog.Trousers()[9]
+
+	one, err := playground.Blend(map[string]float64{a.ItemID: 0.4})
+	require.NoError(t, err)
+	sameVector(t, a.Attractor, one, "one product, whatever its weight, is its own attractor")
+
+	half, err := playground.Blend(map[string]float64{a.ItemID: 1, b.ItemID: 1})
+	require.NoError(t, err)
+
+	for _, d := range []personalization.Dimension{"business", "casual", "minimalistic"} {
+		assert.InDelta(t, float64(a.Attractor[d]+b.Attractor[d])/2, float64(half[d]), 1e-6, "%s meets halfway", d)
+	}
+
+	quarter, err := playground.Blend(map[string]float64{a.ItemID: 3, b.ItemID: 1})
+	require.NoError(t, err)
+	assert.InDelta(t, float64(3*a.Attractor["business"]+b.Attractor["business"])/4, float64(quarter["business"]), 1e-6)
+
+	left, err := playground.Blend(map[string]float64{a.ItemID: 1, b.ItemID: 0})
+	require.NoError(t, err)
+	sameVector(t, a.Attractor, left, "a weight of zero leaves a product out")
+
+	empty, err := playground.Blend(map[string]float64{a.ItemID: 0})
+	require.NoError(t, err)
+	assert.Empty(t, empty)
+
+	none, err := playground.Blend(nil)
+	require.NoError(t, err)
+	assert.Empty(t, none)
+
+	_, err = playground.Blend(map[string]float64{"DRESS_99": 1})
+	require.Error(t, err)
+}
+
+// sameVector asserts two vectors name the same dimensions with values equal to float32 noise.
+func sameVector(t *testing.T, want, got personalization.Vector, msg string) {
+	t.Helper()
+
+	require.Len(t, got, len(want), msg)
+
+	for d, v := range want {
+		assert.InDelta(t, float64(v), float64(got[d]), 1e-6, "%s: %s", msg, d)
+	}
+}

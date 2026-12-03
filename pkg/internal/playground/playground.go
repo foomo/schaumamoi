@@ -165,3 +165,46 @@ func known(path string) bool {
 
 	return false
 }
+
+// Blend is a taste made of products: the weighted average of their attractors, each
+// product counting by its weight. It interpolates between the products, so every value
+// stays within the range their attractors span. Weights below zero count as zero; with no
+// weight at all the taste is empty, a shopper the shop knows nothing about. An id the
+// catalog does not have is an error.
+func Blend(weights map[string]float64) (personalization.Vector, error) {
+	byID := map[string]catalog.Item{}
+	for _, item := range catalog.All() {
+		byID[item.ItemID] = item
+	}
+
+	var total float64
+
+	sum := map[personalization.Dimension]float64{}
+
+	for _, id := range slices.Sorted(maps.Keys(weights)) {
+		item, ok := byID[id]
+		if !ok {
+			return nil, fmt.Errorf("playground: no product %q", id)
+		}
+
+		w := max(weights[id], 0)
+		total += w
+
+		for d, v := range item.Attractor {
+			sum[d] += w * float64(v)
+		}
+	}
+
+	out := personalization.Vector{}
+	if total == 0 {
+		return out, nil
+	}
+
+	for d, v := range sum {
+		if v != 0 {
+			out[d] = personalization.Value(v / total)
+		}
+	}
+
+	return out, nil
+}

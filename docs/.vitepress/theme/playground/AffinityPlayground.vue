@@ -25,7 +25,7 @@ interface Ranked { id: string; score: number }
 // what wasm_exec.js and the Go program put on the window
 const go = () => window as unknown as {
 	Go?: new () => { importObject: WebAssembly.Imports; run(i: WebAssembly.Instance): Promise<void> }
-	schaumamoi?: { data(): string; rank(path: string, vector: string): string }
+	schaumamoi?: { data(): string; rank(path: string, vector: string): string; blend(weights: string): string }
 }
 
 // the pictures the tests copy into the docs, bundled by Vite: every product's and persona's
@@ -40,6 +40,11 @@ const failed = ref<string>()
 const path = ref('')
 const personaName = ref('Kate')
 const vector = reactive<Vector>({})
+
+// where the vector comes from: a persona, edited dimension by dimension, or products the
+// shopper picks from the listings, blended by Go into the weighted average of their vectors
+const mode = ref<'personas' | 'products'>('personas')
+const chosen = ref<{ id: string; weight: number }[]>([])
 
 const persona = computed(() => shop.value?.personas.find((p) => p.name === personaName.value))
 const items = computed(() => new Map(shop.value?.items.map((i) => [i.id, i])))
@@ -110,6 +115,30 @@ function attractor(item: Item) {
 			return { name, value, fit: t * value > 0 ? 'agrees' : t * value < 0 ? 'disagrees' : 'silent' }
 		})
 }
+
+// switching tabs starts over: back to the persona's vector, or to an empty pick of products
+function switchMode(m: 'personas' | 'products') {
+	if (mode.value === m) return
+	mode.value = m
+	chosen.value = []
+	if (m === 'personas') reset()
+	else blend()
+}
+
+const isChosen = (id: string) => chosen.value.some((c) => c.id === id)
+function toggleChosen(id: string) {
+	chosen.value = isChosen(id) ? chosen.value.filter((c) => c.id !== id) : [...chosen.value, { id, weight: 1 }]
+}
+
+// the vector the picked products make, from Go: every slider set, to 0 where they say nothing
+function blend() {
+	const weights: Record<string, number> = {}
+	for (const c of chosen.value) weights[c.id] = c.weight
+	const out = JSON.parse(go().schaumamoi!.blend(JSON.stringify(weights)))
+	if (out.error) { failed.value = out.error; return }
+	for (const d of shop.value?.dimensions ?? []) vector[d.name] = out[d.name] ?? 0
+}
+watch(chosen, () => { if (mode.value === 'products') blend() }, { deep: true })
 
 function load(name: string) {
 	personaName.value = name
@@ -187,6 +216,12 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 			</nav>
 
 			<main>
+				<div class="tabs" role="tablist" aria-label="Where the vector comes from">
+					<button role="tab" :aria-selected="mode === 'personas'" :class="{ active: mode === 'personas' }" @click="switchMode('personas')">Personas</button>
+					<button role="tab" :aria-selected="mode === 'products'" :class="{ active: mode === 'products' }" @click="switchMode('products')">From products</button>
+				</div>
+
+				<template v-if="mode === 'personas'">
 				<section class="personas" aria-label="Persona">
 					<button
 						v-for="p in shop.personas"
@@ -205,12 +240,37 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 					<b>{{ persona?.name }}</b>: {{ persona?.description }}. Nothing on this page is tracked: choosing a persona or
 					moving a slider sends no event, it only re-ranks the listing.
 				</p>
+				</template>
+
+				<template v-else>
+				<section class="personas chosen" aria-label="Products the vector is made of">
+					<div v-if="!chosen.length" class="empty">
+						<b>Make a taste out of products.</b>
+						Add products from any listing below with <span class="plus">+</span>: the vector becomes the weighted average of
+						their vectors, and every listing re-ranks by it. Give each a weight to lean towards it.
+					</div>
+					<div v-for="c in chosen" :key="c.id" class="persona pick">
+						<img class="face" :src="picture(items.get(c.id)!)" :alt="items.get(c.id)!.name" :title="items.get(c.id)!.description">
+						<button class="remove" :title="`remove ${items.get(c.id)!.name}`" @click="toggleChosen(c.id)">×</button>
+						<b>{{ items.get(c.id)!.name }}</b>
+						<label class="weight">
+							<input v-model.number="c.weight" type="range" min="0" max="1" step="0.01" :aria-label="`weight of ${items.get(c.id)!.name}`">
+							<span>{{ c.weight.toFixed(2) }}</span>
+						</label>
+					</div>
+				</section>
+				<p class="note">
+					{{ chosen.length ? `Blended from ${chosen.length} product${chosen.length === 1 ? '' : 's'}, by weight.` : 'Nothing picked yet: an empty vector, the catalog order.' }}
+					Nothing on this page is tracked: picking a product sends no event, it only re-ranks the listing.
+				</p>
+				</template>
 
 				<details class="vector" open>
 					<summary>
 						Personalization vector
-						<span v-if="modified" class="modified">modified</span>
-						<button v-if="modified" class="reset" @click.prevent="reset">reset to {{ persona?.name }}</button>
+						<span v-if="mode === 'products'" class="modified">blended from the products above</span>
+						<span v-else-if="modified" class="modified">modified</span>
+						<button v-if="mode === 'personas' && modified" class="reset" @click.prevent="reset">reset to {{ persona?.name }}</button>
 					</summary>
 					<p class="hint">
 						Highlighted: what {{ node?.name }} weighs{{ categories.length === 1 ? ', with its weight' : '' }}. Dimmed
@@ -220,7 +280,7 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 						<h4>{{ label }}</h4>
 						<label v-for="d in dims" :key="d.name" class="slider" :class="{ weighed: weighed.has(d.name) }">
 							<span class="name">{{ d.name }}<small v-if="weighed.get(d.name) !== undefined"> ×{{ weighed.get(d.name)!.toFixed(2) }}</small></span>
-							<input v-model.number="vector[d.name]" type="range" min="-1" max="1" step="0.01">
+							<input v-model.number="vector[d.name]" type="range" min="-1" max="1" step="0.01" :disabled="mode === 'products'">
 							<span class="value">{{ (vector[d.name] ?? 0).toFixed(2) }}</span>
 						</label>
 					</div>
@@ -246,6 +306,7 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 				<TransitionGroup name="rank" tag="ol" class="grid" :class="{ vectors: showVectors }">
 					<li v-for="(r, i) in ranked" :key="r.id" class="card" :title="r.item.description">
 						<span class="rank">{{ i + 1 }}</span>
+						<button v-if="mode === 'products'" class="add" :class="{ added: isChosen(r.id) }" :title="isChosen(r.id) ? `remove ${r.item.name} from the taste` : `add ${r.item.name} to the taste`" @click="toggleChosen(r.id)">{{ isChosen(r.id) ? '✓' : '+' }}</button>
 						<img :src="picture(r.item)" :alt="r.item.name" loading="lazy">
 						<b>{{ r.item.name }}</b>
 						<span class="meta">{{ r.item.category }} · {{ price(r.item.price) }}</span>
@@ -277,6 +338,12 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 .tree .department { margin-top: 10px; font-weight: 600; color: var(--vp-c-text-1); }
 .tree .category { padding-left: 22px; }
 
+/* where the vector comes from: personas, or products picked from the listings */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--vp-c-divider); margin-bottom: 16px; }
+.tabs button { padding: 8px 14px; font-size: 14px; font-weight: 600; color: var(--vp-c-text-2); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button:hover { color: var(--vp-c-text-1); }
+.tabs button.active { color: var(--vp-c-brand-1); border-bottom-color: var(--vp-c-brand-1); }
+
 /* the personas, as large as the products below: the same grid, the same 3:4 pictures */
 .personas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
 .persona { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 0; border: 0; font-size: 13px; color: var(--vp-c-text-2); text-align: left; }
@@ -286,6 +353,18 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 /* a persona photo is her whole figure at home, shown whole, 3:4 */
 .persona .face, .persona .nobody { width: 100%; aspect-ratio: 3 / 4; border-radius: 8px; object-fit: cover; display: block; }
 .persona .nobody { display: grid; place-items: center; background: var(--vp-c-bg-soft); font-size: 48px; color: var(--vp-c-text-3); }
+/* the products a taste is made of, each with its weight */
+.chosen .empty { grid-column: 1 / -1; padding: 28px 24px; border: 2px dashed var(--vp-c-divider); border-radius: 10px; color: var(--vp-c-text-2); font-size: 14px; line-height: 1.6; text-align: center; }
+.chosen .empty b { display: block; color: var(--vp-c-text-1); font-size: 16px; margin-bottom: 4px; }
+.plus { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--vp-c-brand-1); color: var(--vp-c-white, #fff); font-weight: 700; line-height: 1; }
+.pick { position: relative; }
+.pick .remove { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; background: var(--vp-c-bg); color: var(--vp-c-text-1); font-size: 18px; line-height: 1; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
+.pick .remove:hover { color: var(--vp-c-danger-1); }
+.weight { display: grid; grid-template-columns: minmax(0, 1fr) 36px; align-items: center; gap: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.weight input { width: 100%; accent-color: var(--vp-c-brand-1); }
+.weight span { text-align: right; }
+.slider input:disabled { cursor: default; }
+
 .note { color: var(--vp-c-text-2); font-size: 14px; margin: 8px 0 16px; }
 
 .vector { border: 1px solid var(--vp-c-divider); border-radius: 10px; padding: 12px 16px; background: var(--vp-c-bg-soft); }
@@ -334,6 +413,9 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 .card b { color: var(--vp-c-text-1); line-height: 1.3; margin-top: 4px; }
 .card .meta { color: var(--vp-c-text-2); }
 .card .score { font-variant-numeric: tabular-nums; color: var(--vp-c-brand-1); }
+.card .add { position: absolute; top: 6px; right: 6px; z-index: 1; width: 30px; height: 30px; border-radius: 50%; background: var(--vp-c-brand-1); color: var(--vp-c-white, #fff); font-size: 20px; font-weight: 700; line-height: 1; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.card .add.added { background: var(--vp-c-bg); color: var(--vp-c-brand-1); font-size: 16px; }
+.card .add:hover { transform: scale(1.08); }
 .card .rank { position: absolute; top: 6px; left: 6px; min-width: 24px; padding: 0 6px; border-radius: 999px; background: var(--vp-c-bg); color: var(--vp-c-text-1); font-size: 12px; font-weight: 600; text-align: center; }
 
 /* the re-sort, animated: Vue moves each card from where it was to where it is (FLIP) */
