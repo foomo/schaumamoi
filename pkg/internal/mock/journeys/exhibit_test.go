@@ -1,10 +1,8 @@
 package journeys_test
 
 import (
-	"fmt"
 	"path/filepath"
 	"slices"
-	"strings"
 	"testing"
 	"time"
 
@@ -163,19 +161,6 @@ func steps(t *testing.T, events []sesamy.Event[any]) []step {
 		s := step{Name: e.Name, ListID: p.ItemListID, Signals: p.TasteSignals}
 		if p.FilterOccasion != "" {
 			s.Facets = p.FilterOccasion
-		}
-
-		if e.Name == sesamy.EventNameViewItemList {
-			ranking := "neutral ranking"
-			switch p.TasteSignals {
-			case 0:
-			case 1:
-				ranking = "ranked by 1 interaction"
-			default:
-				ranking = fmt.Sprintf("ranked by %d interactions", p.TasteSignals)
-			}
-
-			s.Facets = strings.TrimPrefix(s.Facets+", "+ranking, ", ")
 		}
 
 		for _, item := range p.Items {

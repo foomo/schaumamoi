@@ -252,7 +252,7 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 					<div v-for="c in chosen" :key="c.id" class="persona pick">
 						<img class="face" :src="picture(items.get(c.id)!)" :alt="items.get(c.id)!.name" :title="items.get(c.id)!.description">
 						<button class="remove" :title="`remove ${items.get(c.id)!.name}`" @click="toggleChosen(c.id)">×</button>
-						<b>{{ items.get(c.id)!.name }}</b>
+						<b :title="items.get(c.id)!.name">{{ items.get(c.id)!.name }}</b>
 						<label class="weight">
 							<input v-model.number="c.weight" type="range" min="0" max="1" step="0.01" :aria-label="`weight of ${items.get(c.id)!.name}`">
 							<span>{{ c.weight.toFixed(2) }}</span>
@@ -357,7 +357,9 @@ const price = (v: number) => new Intl.NumberFormat('en-IE', { style: 'currency',
 .chosen .empty { grid-column: 1 / -1; padding: 28px 24px; border: 2px dashed var(--vp-c-divider); border-radius: 10px; color: var(--vp-c-text-2); font-size: 14px; line-height: 1.6; text-align: center; }
 .chosen .empty b { display: block; color: var(--vp-c-text-1); font-size: 16px; margin-bottom: 4px; }
 .plus { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--vp-c-brand-1); color: var(--vp-c-white, #fff); font-weight: 700; line-height: 1; }
-.pick { position: relative; }
+.pick { position: relative; min-width: 0; }
+/* a picked product's name on one line, cut short with an ellipsis; the full name on hover */
+.pick b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pick .remove { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; background: var(--vp-c-bg); color: var(--vp-c-text-1); font-size: 18px; line-height: 1; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
 .pick .remove:hover { color: var(--vp-c-danger-1); }
 .weight { display: grid; grid-template-columns: minmax(0, 1fr) 36px; align-items: center; gap: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
